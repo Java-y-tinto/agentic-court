@@ -9,8 +9,8 @@
   no need to give the sandbox network access.
 - **Approval at the boundary, not per tool call.** Human approval is reserved for actions
   that touch the host. Actions contained by the sandbox are the security control in
-  themselves (flipping `run_python` / `run_shell` to `AUTO_ALLOW` is the remaining Phase 1
-  step — they still prompt today). Egress is the exception to a per-call prompt:
+  themselves: sandboxed tools run `AUTO_ALLOW`, with the shell blocklist as a logged
+  `AUTO_DENY` defense-in-depth layer. Egress is the exception to a per-call prompt:
   approving every web search is impractical friction for a day-to-day agent, so web
   search runs host-side under **hard controls** — credential-blind, search-only (no
   arbitrary URL fetch/POST), per-session rate-limited, and logged — with a hardened
@@ -37,18 +37,18 @@
 - [x] Day-to-day agent that delegates complex tasks to the tribunal (`delegate_to_tribunal`); tribunal embedded as a checkpointer-less subgraph so its interrupts surface at the top level, sharing one sandbox session (`src/agent/`)
 - [x] Human-in-the-loop governance with interrupt / approve flow
 - [x] Single governance policy shared by the agent and the tribunal (`src/tools/policy.py`)
-- [x] Tool registry: `run_python`, `run_shell`, `web_search`
+- [x] Tool registry: `run_python`, `run_shell`, `web_search` (superseded — the registry is now discovered per session from the MCP skill servers; see Dynamic MCP tooling under Phase 1)
 - [x] Host-side web search (Tavily backend, pluggable): credential-blind, search-only, per-session rate-limited, logged; `AUTO_ALLOW` under hard controls rather than a per-call approval gate (`src/modules/web_search.py`)
 - [x] Shell-command regex blocklist enforced as `AUTO_DENY` governance rules
 - [x] Structured logging: per-run timestamped files, DEBUG to file / INFO to console
 - [x] Governance phase 1: `PolicyEngine` with per-tool `Rule` lists and `AUTO_ALLOW` / `REQUIRE_APPROVAL` / `AUTO_DENY` verdicts
-- [x] Docker sandbox — one container per tribunal session, `workspace/<session_id>` mount only, no network (`src/modules/sandbox.py`)
+- [x] Docker sandbox — one container per tribunal session, `workspace/<session_id>` as the only writable mount (skills, their envs, and uv's interpreters mount read-only), no network (`src/modules/sandbox.py`)
 - [x] gVisor runtime (`runsc`) as default; `SANDBOX_RUNTIME=runc` escape hatch for dev
 - [x] Container hardening: non-root user, `cap_drop=ALL`, `no-new-privileges`, read-only rootfs, tmpfs `/tmp`, resource limits
 - [x] Two-phase governance node (interrupts before execution — no double-execution on LangGraph replay)
-- [x] Configurable via env vars: `OLLAMA_MODEL`, `OLLAMA_BASE_URL`, `JUDGE_MODEL`, `MAX_ITERATIONS`, `MAX_WEB_SEARCHES`
+- [x] Configurable via env vars: `OLLAMA_MODEL`, `OLLAMA_BASE_URL`, `JUDGE_MODEL`, `MAX_ITERATIONS`, `MAX_WEB_SEARCHES`, `SANDBOX_RUNTIME` (plus `TAVILY_API_KEY` in `.env`, host-side only)
 - [x] Gradio approval-flow UI prototype — chat + Approve/Reject buttons over the same graph, per-session sandbox lifecycle (`app.py`)
-- [x] Test suite: policy engine, blocklist, verdict parsing/routing, agent routing, web search (`uv run pytest`)
+- [x] Test suite: policy engine, blocklist, verdict parsing/routing, agent routing, web search, skill grouping/mounts (`uv run pytest`)
 
 ---
 
@@ -56,13 +56,21 @@
 _Goal: something you can demo and use for real tasks. The core loop, sandbox, governance,
 host-side web search, and a Gradio approval UI are done (see above); what remains:_
 
-- [ ] **Move the approval boundary** — flip `run_python` / `run_shell` to `AUTO_ALLOW`
+- [x] **Move the approval boundary** — flipped `run_python` / `run_shell` to `AUTO_ALLOW`
   - The sandbox is the security control; approving commands inside it adds friction, not security
   - Regex blocklist stays as a logged `AUTO_DENY` defense-in-depth layer
-  - `REQUIRE_APPROVAL` becomes the policy for boundary-crossing tools only
+  - `REQUIRE_APPROVAL` is now reserved for boundary-crossing tools only
 
-- [ ] **File tools** — `read_file`, `write_file`, `list_dir`
-  - Execute inside the sandbox, scoped to `/workspace`; structured tools are more reliable for small models than shell one-liners
+- [x] **Dynamic MCP tooling** — replaced the hard-coded LangChain tools with MCP skills
+  - Each file in `src/MCP/skills/` declares its deps in a PEP 723 header and exposes `register(mcp)`; `run_python`/`run_shell` moved into `skills/execution.py`
+  - uv builds one isolated env per distinct declaration (skills with identical deps share an env + server process, so N skills ≠ N processes; a skill that changes its deps is isolated automatically instead of breaking the others)
+  - Envs are built host-side on uv-managed interpreters and mounted read-only, with `/opt/mcp`, into the no-network sandbox; one loader server per group over `docker exec` stdio
+  - Agent, tribunal worker, and governance policy discover the toolset per session — dropping a skill file in adds its tools on the next session
+
+- [x] **File tools** — `read_file`, `write_file`, `list_dir` as the `files.py` skill
+  - Execute inside the sandbox, scoped to `/workspace` (path-escape check per tool); structured tools are more reliable for small models than shell one-liners
+  - `pdf.py` skill (`read_pdf`) declares `pypdf` in its PEP 723 header — first proof of the per-skill dependency model: it got its own uv env + server process automatically
+  - `load_image` (host-side, `src/tools/load_image.py`): reads an image from the workspace mount and returns an `image_url` content block that langchain-ollama passes to the model; offered only when the model reports the `vision` capability (`ollama show`), symlink-safe (resolves before the containment check, since it runs host-side over an agent-writable directory)
 
 - [ ] **Finish the Gradio UI** — the approval gate and chat exist; still to add:
   - Agent / worker / inspector / judge turns visible in real time (currently only the final reply is shown)
@@ -110,3 +118,32 @@ _Goal: production-quality UI replacing Gradio for the thesis deliverable_
   - Rust backend manages the Python orchestrator's process lifecycle and streams its events to the UI
   - Smaller binary and attack surface than Electron — directly relevant for a security-focused project
   - Replaces Gradio; all UI features carried over (drag-and-drop, approval buttons, symlink-safe output handling)
+
+---
+
+## Future — Boundary skills (host-side API connectors)
+_Goal: connect the agent to external web services/APIs by expanding the skill system
+across the container/host boundary, without weakening the egress model_
+
+- [ ] **Second skill class, same contract** — a separate directory (e.g. `src/MCP/boundary/`)
+  of PEP 723 + `register(mcp)` files, served by MCP servers running **on the host** instead
+  of inside the container. The directory is the policy signal: never mixed with
+  `src/MCP/skills/`, whose tools stay sandboxed
+  - Plumbing is already directory-agnostic: `group_skills(skills_dir=...)` / `prepare_envs`
+    reuse as-is for env grouping; `MCPSession` reuses as-is minus the `docker exec` prefix
+  - Connector SDKs and credentials live in the host-side group env / server process
+    (`.env`), so credential blindness is preserved — the agent sees tool schemas and
+    results, never a key
+- [ ] **Policy: `REQUIRE_APPROVAL` by default** — tools discovered from boundary servers
+  default to per-call approval in `build_policy` (vs `AUTO_ALLOW` for sandbox skills):
+  read-write egress is exactly the exfiltration channel HITL exists for
+  - Per-tool `AUTO_ALLOW` under hard controls (rate limit + logging, mirroring
+    `web_search`) only for read-only operations that can't carry workspace data out
+  - Results are untrusted data, same as search snippets — hardened prompts apply
+- [ ] **Design rule: narrow, typed operations** — `github_create_issue(title, body)`,
+  never a generic `http_request(url, method, body)`. A generic fetch tool maximizes the
+  exfiltration surface and produces approval prompts a human can't meaningfully review;
+  per-service operations keep each prompt auditable
+- [ ] **Migrate `web_search`** — once boundary skills exist, the Tavily connector becomes
+  the first one (its hard-controls policy carries over), removing the last hard-coded tool
+  from `src/tools/policy.py`

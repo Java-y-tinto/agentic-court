@@ -28,8 +28,8 @@ tribunal:  START → worker → [governance] → inspector → judge → accept 
 Tool calls are intercepted by a **governance layer** before execution:
 
 1. A static security filter blocks known-dangerous shell patterns (fork bombs, reverse shells, disk writes, privilege escalation, piping URLs to shells) without asking.
-2. Sandboxed tool calls (`run_python` / `run_shell`) are paused with LangGraph `interrupt`, shown to the user, and only executed on explicit approval.
-3. `web_search` is the exception: it runs host-side under hard controls — credential-blind, search-only, per-session rate-limited, and logged — rather than a per-call prompt, since approving every query is impractical for a day-to-day agent.
+2. Tool calls contained by the sandbox run without a prompt — the container is the security control, and approving commands inside it adds friction, not safety.
+3. Human approval (LangGraph `interrupt`) is reserved for boundary-crossing tools — anything that touches the host. Egress is the exception to a per-call prompt: `web_search` runs host-side under hard controls — credential-blind, search-only, per-session rate-limited, and logged.
 
 No agent ever holds credentials or host paths directly.
 
@@ -44,6 +44,7 @@ No agent ever holds credentials or host paths directly.
 | **Python security layer** | Pre-sandbox shell-command validation (regex blocklist) | Implemented |
 | **Docker** | Per-session container sandbox for tool execution | Implemented |
 | **gVisor** | Container runtime with kernel syscall interception | Implemented (`scripts/setup-gvisor.sh`) |
+| **MCP** | Dynamic sandbox tooling — drop-in skills in `src/MCP/skills/`, one isolated uv env + stdio server per dependency group, mounted read-only into the container | Implemented |
 | **Tavily** | Host-side web search backend — credential-blind, rate-limited, pluggable (SearXNG / DuckDuckGo drop in) | Implemented |
 | **Gradio** | Web UI for the approval flow and conversation (`app.py`) | Prototype |
 | **ChromaDB** | Local vector store for session memory and RAG | Planned |
@@ -60,9 +61,12 @@ No agent ever holds credentials or host paths directly.
 src/
 ├── agent/        — day-to-day agent: state, agent node, tools, graph (the main.py entry point)
 ├── tribunal/     — worker / inspector / judge / escalate nodes, state, and graph
-├── tools/        — capability layer shared by both: sandbox tools, web search,
-│                   shell blocklist, and the single-source-of-truth governance policy
-├── modules/      — governance node, gVisor sandbox, host-side web search, logger
+├── tools/        — capability layer shared by both: discovered sandbox tools, web search,
+│                   image loading, shell blocklist, and the single-source-of-truth governance policy
+├── modules/      — governance node, gVisor sandbox, skill env manager + MCP client,
+│                   host-side web search, logger
+├── MCP/          — dynamic tooling, mounted read-only into the sandbox: skills/ (PEP 723
+│                   header + register(mcp) per file) and the generic group server
 └── classes/      — Verdict enum, Rule / Tool dataclasses, ToolCall, PolicyEngine
 ```
 
@@ -99,17 +103,21 @@ uv run python main.py
 uv run python app.py
 ```
 
-When the agent (or a delegated worker) requests a sandboxed tool call, you are prompted to approve or reject it before it executes inside the session's container.
+Sandboxed tool calls execute inside the session's container without a prompt; you are asked for approval only when a tool would cross the host boundary.
 
 ---
 
 ## Tools
 
+Sandbox tools are MCP **skills**: each file in `src/MCP/skills/` declares its dependencies in a PEP 723 header and registers its tools with `register(mcp)`. uv builds one isolated env per distinct declaration (skills with identical deps share an env and a server process), mounted read-only into the container — dropping a new skill file in adds its tools on the next session, without touching the main project's dependencies.
+
 | Tool | Available to | Description |
 |------|-------------|-------------|
-| `run_python` | Agent, worker | Executes a Python snippet inside the session sandbox container (user approval) |
-| `run_shell` | Agent, worker | Executes a shell command inside the session sandbox (regex blocklist + user approval) |
+| `run_python` / `run_shell` | Agent, worker | Execute code / commands inside the session sandbox (`execution.py` skill; shell regex blocklist as logged defense-in-depth) |
+| `read_file` / `write_file` / `list_dir` | Agent, worker | Structured file access scoped to `/workspace` (`files.py` skill) |
+| `read_pdf` | Agent, worker | PDF text extraction (`pdf.py` skill — declares `pypdf`, so it gets its own env automatically) |
 | `web_search` | Agent, worker | Host-side web search — credential-blind, search-only, rate-limited, logged; no per-call prompt |
+| `load_image` | Agent, worker | Loads a workspace image into the model's context; offered only when the configured model reports the `vision` capability |
 | `delegate_to_tribunal` | Agent | Hands a single self-contained task to the worker / inspector / judge tribunal |
 
 Sandboxed tools run in a gVisor container with no network access. The only surface shared with the host is the session workspace (`workspace/<session_id>/`, mounted at `/workspace` inside the container): drop input files there before or during the task, and collect any output files the agent produces from the same directory. The container is destroyed when the task ends; the workspace directory persists.
@@ -122,8 +130,8 @@ For development without gVisor, `SANDBOX_RUNTIME=runc uv run python main.py` fal
 
 | Phase | Goal | Key items |
 |-------|------|-----------|
-| **Done** | Core platform | Agent + tribunal loop, gVisor sandbox, governance, host-side web search, Gradio approval prototype |
-| **1** | Finish prototype | Auto-allow sandboxed tools, file tools, real-time turn streaming + file drag-and-drop in the UI |
+| **Done** | Core platform | Agent + tribunal loop, gVisor sandbox, governance, MCP skill system (auto-allowed sandbox tools, file/PDF/image tools), host-side web search, Gradio approval prototype |
+| **1** | Finish prototype | Real-time turn streaming + file drag-and-drop in the UI |
 | **2** | Memory & persistence | ChromaDB session vectors, optional Redis checkpointer |
 | **3** | Evaluation | Benchmark suite, single-agent baseline, metrics export |
 | **4** | Desktop app | Tauri UI replacing Gradio |

@@ -1,7 +1,7 @@
 [project]
 name = "agentic-court"
 version = "0.1.0"
-description = "Add your description here"
+description = "SentinelAI — a local, security-first multi-agent platform: day-to-day agent + adversarial tribunal in gVisor sandboxes"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -9,6 +9,7 @@ dependencies = [
     "gradio>=6.9.0",
     "langchain-ollama>=1.0.1",
     "langgraph>=1.1.2",
+    "mcp>=1.28.1",
     "python-dotenv>=1.2.2",
     "tavily>=1.1.0",
 ]

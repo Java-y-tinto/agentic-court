@@ -1,21 +1,15 @@
-from langchain_core.tools import tool
+"""Sandbox tooling, discovered dynamically from the MCP skill servers running
+inside the active sandbox (one isolated server per file in src/MCP/skills/,
+mounted read-only at /opt/mcp). Nothing is hard-coded here: dropping a new
+skill file into src/MCP/skills/ adds its tools to the agent and the tribunal
+worker on the next session."""
 
 from src.modules.sandbox import get_active
 
 
-@tool
-def run_python(code: str) -> str:
-    """Execute Python code inside the session sandbox. Use print() to produce output.
-    Files written to /workspace are visible to the user; there is no network access."""
-    return get_active().run_python(code)
-
-
-@tool
-def run_shell(command: str) -> str:
-    """Execute a shell command inside the session sandbox. The working directory
-    /workspace is shared with the user for inputs and outputs; there is no network access."""
-    return get_active().run_shell(command)
-
-
-# Sandboxed execution tools, shared by the agent and the tribunal worker.
-SANDBOX_TOOLS = [run_python, run_shell]
+def sandbox_tool_schemas() -> list[dict]:
+    """Tool schemas in the shape bind_tools accepts, one per discovered MCP tool."""
+    return [
+        {"name": t.name, "description": t.description or "", "parameters": t.inputSchema}
+        for t in get_active().skills.tools()
+    ]

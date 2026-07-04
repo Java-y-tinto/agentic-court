@@ -41,3 +41,31 @@ def test_falls_back_to_default():
 def test_auto_allow_default():
     verdict, _ = _engine().evaluate(ToolCall(name="free", args={}))
     assert verdict == Verdict.AUTO_ALLOW
+
+
+# --- build_policy: the sandbox is the control, so sandboxed MCP tools auto-allow ---
+
+def test_sandboxed_tools_auto_allow_by_default():
+    from src.tools.policy import build_policy
+
+    engine = build_policy(["run_python", "run_shell"])
+    for name in ("run_python", "run_shell"):
+        verdict, _ = engine.evaluate(ToolCall(name=name, args={"code": "print(1)"}))
+        assert verdict == Verdict.AUTO_ALLOW, name
+
+
+def test_shell_blocklist_still_denies_over_auto_allow_default():
+    from src.tools.policy import build_policy
+
+    engine = build_policy(["run_shell"])
+    verdict, reason = engine.evaluate(ToolCall(name="run_shell", args={"command": "sudo rm -rf /"}))
+    assert verdict == Verdict.AUTO_DENY
+    assert reason  # a blocklist reason, not the default fallback
+
+
+def test_undiscovered_tool_is_denied():
+    from src.tools.policy import build_policy
+
+    # A tool the session's MCP servers did not announce is not in the registry
+    verdict, _ = build_policy(["run_python"]).evaluate(ToolCall(name="run_shell", args={}))
+    assert verdict == Verdict.AUTO_DENY

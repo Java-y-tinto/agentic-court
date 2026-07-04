@@ -80,7 +80,7 @@ class WebSearch:
         self._token = _active.set(self)
         return self
 
-    def __exit__(self, *exc: object) -> bool:
+    def __exit__(self, *_: object) -> bool:
         _active.reset(self._token)
         return False
 

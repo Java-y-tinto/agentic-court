@@ -1,6 +1,7 @@
 from langchain_core.tools import tool
 
-from src.tools.sandbox_tools import run_python, run_shell
+from src.tools.load_image import vision_tools
+from src.tools.sandbox_tools import sandbox_tool_schemas
 from src.tools.web_search import web_search
 
 # Threshold below which the model should just answer / use a sandbox tool, and
@@ -22,7 +23,10 @@ def delegate_to_tribunal(task: str) -> str:
     raise RuntimeError("delegate_to_tribunal must be handled by the delegate node")
 
 
-# run_python / run_shell are the same sandboxed tools the tribunal worker uses;
-# the agent is contained and governed identically — it is not a trusted layer.
-# web_search is a boundary tool run host-side by governance (see src/tools/policy.py).
-AGENT_TOOLS = [run_python, run_shell, web_search, delegate_to_tribunal]
+def agent_tools() -> list:
+    """The agent's toolset for the active session: sandboxed skills discovered
+    from the MCP servers (the agent is contained and governed identically to the
+    tribunal — it is not a trusted layer) plus the host-side boundary tools:
+    web_search, run by governance, and the delegation pseudo-tool. Resolved per
+    call because the skill registry only exists while a sandbox is active."""
+    return [*sandbox_tool_schemas(), web_search, *vision_tools(), delegate_to_tribunal]

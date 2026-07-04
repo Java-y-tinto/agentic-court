@@ -5,13 +5,12 @@ from langchain_ollama import ChatOllama
 from src.modules.logger import logger
 
 from .state import AgentState
-from .tools import AGENT_TOOLS
+from .tools import agent_tools
 
 _MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5")
 _BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 
 _llm = ChatOllama(model=_MODEL, base_url=_BASE_URL)
-_llm_with_tools = _llm.bind_tools(AGENT_TOOLS)
 
 _AGENT_SYSTEM = (
     "You are a capable day-to-day assistant. Hold a normal conversation and "
@@ -24,7 +23,9 @@ _AGENT_SYSTEM = (
     "- web_search: search the web for current or external information. It is "
     "search-only — it cannot fetch arbitrary URLs or send data anywhere.\n"
     "- delegate_to_tribunal: hand off a single, self-contained task to an "
-    "adversarial worker/inspector/judge tribunal that reviews its own work.\n\n"
+    "adversarial worker/inspector/judge tribunal that reviews its own work.\n"
+    "- Any other tools in your list are sandboxed skills; they run inside the "
+    "same isolated container.\n\n"
     "Do simple, low-risk work yourself with run_python/run_shell. Delegate to the "
     "tribunal when a task is complex, multi-step, error-prone, or correctness-"
     "critical enough to warrant adversarial review. When you delegate, describe "
@@ -42,7 +43,9 @@ _AGENT_SYSTEM = (
 
 def agent(state: AgentState) -> dict:
     messages = [{"role": "system", "content": _AGENT_SYSTEM}, *state["messages"]]
-    response = _llm_with_tools.invoke(messages)
+    # Bound per call, not at import: the toolset is discovered from the active
+    # sandbox's MCP skill servers, which only exist once a session has started.
+    response = _llm.bind_tools(agent_tools()).invoke(messages)
     if getattr(response, "tool_calls", None):
         logger.info("Agent — requested %d tool call(s)", len(response.tool_calls))
     else:

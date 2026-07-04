@@ -2,7 +2,8 @@
 Shell-command regex blocklist, enforced as AUTO_DENY governance rules (see
 src/tools/policy.py). Defense-in-depth on top of the sandbox, not a substitute
 for it — it only filters the legible path (run_shell), not e.g. os.system from
-run_python, which still requires user approval.
+run_python. Both tools are auto-allowed (the sandbox is the control); this
+blocklist is a logged AUTO_DENY layer on the run_shell path only.
 """
 
 # (pattern, reason) pairs; matched case-insensitively against the tool-call args

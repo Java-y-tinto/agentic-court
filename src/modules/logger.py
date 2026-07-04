@@ -23,7 +23,8 @@ class _ColorFormatter(logging.Formatter):
         return result
 
 
-_LOG_DIR = Path(__file__).parent.parent / "logs"
+# Repo-root logs/, not src/ — logs are artifacts, they don't live in source
+_LOG_DIR = Path(__file__).resolve().parents[2] / "logs"
 _LOG_DIR.mkdir(exist_ok=True)
 
 _run_ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")

@@ -64,17 +64,28 @@ def test_context_sets_and_resets_active():
 
 # --- governance policy: both the agent and the tribunal can web search ---------
 
-def test_agent_and_tribunal_governance_allow_web_search():
+def _stub_active_sandbox(monkeypatch, tool_names=()):
+    """Stand in for get_active(): a sandbox whose MCP servers announced tool_names."""
+    from types import SimpleNamespace
+
+    tools = [SimpleNamespace(name=n, description="", inputSchema={}) for n in tool_names]
+    sandbox = SimpleNamespace(skills=SimpleNamespace(tools=lambda: tools))
+    monkeypatch.setattr("src.tools.policy.get_active", lambda: sandbox)
+
+
+def test_agent_and_tribunal_governance_allow_web_search(monkeypatch):
     from src.agent.graph import _governance as agent_gov
     from src.tribunal.graph import _governance as tribunal_gov
 
+    _stub_active_sandbox(monkeypatch)  # web_search is host-side, in the policy regardless
     call = ToolCall(name="web_search", args={"query": "x"})
-    assert agent_gov._policy.evaluate(call)[0] == Verdict.AUTO_ALLOW
-    assert tribunal_gov._policy.evaluate(call)[0] == Verdict.AUTO_ALLOW
+    assert agent_gov._policy_provider().evaluate(call)[0] == Verdict.AUTO_ALLOW
+    assert tribunal_gov._policy_provider().evaluate(call)[0] == Verdict.AUTO_ALLOW
 
 
-def test_unregistered_tool_is_still_denied():
+def test_unregistered_tool_is_still_denied(monkeypatch):
     from src.tribunal.graph import _governance as tribunal_gov
 
-    verdict, _ = tribunal_gov._policy.evaluate(ToolCall(name="rm_rf", args={}))
+    _stub_active_sandbox(monkeypatch, tool_names=("run_python",))
+    verdict, _ = tribunal_gov._policy_provider().evaluate(ToolCall(name="rm_rf", args={}))
     assert verdict == Verdict.AUTO_DENY
