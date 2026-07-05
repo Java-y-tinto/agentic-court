@@ -72,10 +72,10 @@ host-side web search, and a Gradio approval UI are done (see above); what remain
   - `pdf.py` skill (`read_pdf`) declares `pypdf` in its PEP 723 header — first proof of the per-skill dependency model: it got its own uv env + server process automatically
   - `load_image` (host-side, `src/tools/load_image.py`): reads an image from the workspace mount and returns an `image_url` content block that langchain-ollama passes to the model; offered only when the model reports the `vision` capability (`ollama show`), symlink-safe (resolves before the containment check, since it runs host-side over an agent-writable directory)
 
-- [ ] **Finish the Gradio UI** — the approval gate and chat exist; still to add:
-  - Agent / worker / inspector / judge turns visible in real time (currently only the final reply is shown)
-  - Drag-and-drop file input → copy into `workspace/<session_id>/`
-  - Output listing/download skipping symlinks (agent could plant links to host paths)
+- [x] **Finish the Gradio UI** — chat + approval gate, plus:
+  - Agent / worker / inspector / judge turns stream into the chat in real time as collapsible steps (`app.stream` with `subgraphs=True`; the run is pinned to one thread so the sandbox ContextVars hold, events cross back over a queue)
+  - Drag-and-drop file input (`gr.MultimodalTextbox`) → copied into `workspace/<session_id>/`, announced to the agent in the prompt
+  - Workspace file listing/download panel, symlinks skipped (agent could plant links to host paths)
 
 ---
 

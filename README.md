@@ -46,7 +46,7 @@ No agent ever holds credentials or host paths directly.
 | **gVisor** | Container runtime with kernel syscall interception | Implemented (`scripts/setup-gvisor.sh`) |
 | **MCP** | Dynamic sandbox tooling — drop-in skills in `src/MCP/skills/`, one isolated uv env + stdio server per dependency group, mounted read-only into the container | Implemented |
 | **Tavily** | Host-side web search backend — credential-blind, rate-limited, pluggable (SearXNG / DuckDuckGo drop in) | Implemented |
-| **Gradio** | Web UI for the approval flow and conversation (`app.py`) | Prototype |
+| **Gradio** | Web UI (`app.py`) — chat with live agent/tribunal turns, approval gate, drag-and-drop file input, symlink-safe workspace downloads | Implemented (prototype until Tauri) |
 | **ChromaDB** | Local vector store for session memory and RAG | Planned |
 | **Redis** | Optional checkpointer to persist state across restarts (replaces `MemorySaver`) | Planned |
 | **Tauri** | Desktop UI (Rust backend + native WebView) — replaces Gradio for the final deliverable | Planned |

@@ -34,7 +34,9 @@ def _uv(*args: str) -> str:
     # only-managed: env interpreters must live under `uv python dir` (mounted
     # read-only into the sandbox), never a system python the container lacks
     env = {**os.environ, "UV_PYTHON_PREFERENCE": "only-managed"}
-    result = subprocess.run(["uv", *args], env=env, check=True, capture_output=True, text=True)
+    # --no-color: stdout is parsed (python dir → a mount path); FORCE_COLOR et al.
+    # would otherwise embed ANSI codes in it even though stdout is a pipe
+    result = subprocess.run(["uv", "--no-color", *args], env=env, check=True, capture_output=True, text=True)
     return result.stdout.strip()
 
 
