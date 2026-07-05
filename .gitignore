@@ -24,3 +24,4 @@ workspace/
 # Claude Code project instructions — local only
 CLAUDE.md
 .skill-envs/
+.memory/

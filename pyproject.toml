@@ -5,6 +5,7 @@ description = "SentinelAI — a local, security-first multi-agent platform: day-
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "chromadb>=1.5.9",
     "docker>=7.1.0",
     "gradio>=6.9.0",
     "langchain-ollama>=1.0.1",

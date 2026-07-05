@@ -83,14 +83,29 @@ host-side web search, and a Gradio approval UI are done (see above); what remain
 ## Phase 2 — Memory and persistence
 _Goal: agents that improve over sessions_
 
-- [ ] **ChromaDB session memory** — store task/output/critique vectors
-  - Worker can retrieve similar past solutions as context
-  - Inspector can retrieve past critique patterns
-  - Fully local, no cloud dependency
+- [x] **ChromaDB long-term memory** (`src/modules/memory.py`) — host-side, shared across
+  sessions (deliberately not per-session state; persistence is the point), embedded
+  `PersistentClient` at `MEMORY_DIR` (default `.memory/`), Ollama embeddings
+  (`EMBEDDING_MODEL`, default `nomic-embed-text`), fully local
+  - Two collections embedding the *task* text: `solutions` (tribunal-accepted outputs +
+    the agent's tool-backed answers, tagged `source=tribunal|agent`) and `critiques`
+    (inspector critiques that led to retry/escalate)
+  - Recall: the tribunal worker and the surface agent retrieve similar past solutions;
+    the inspector retrieves past flaw patterns. Recalls are filtered by a cosine-distance
+    ceiling (novel tasks inject nothing), capped in size, and injected as explicitly
+    delimited **untrusted reference data** — recalled entries are model-generated text,
+    i.e. a cross-session prompt-injection persistence channel; the store is never mounted
+    into the sandbox and only the orchestrator's judge/agent hooks write to it
+  - Every memory operation degrades to a logged no-op on backend failure; `MEMORY=off`
+    disables the store entirely (the phase-3 memory-off baseline)
 
-- [ ] **(Optional) Redis checkpointer** — replace `MemorySaver` to persist tribunal
-  state across process restarts. No longer required: agents stay in-process under
-  host-trusted orchestration
+- [x] **Rolling conversation compression** — when the agent transcript exceeds
+  `MAX_CONTEXT_TOKENS` (default 8000, ~4 chars/token estimate), turns before the current
+  one are LLM-summarized into `AgentState.summary` and removed from `messages`
+  (`RemoveMessage`), so recalled memory and long conversations can't crowd out the task
+
+- [x] ~~**(Optional) Redis checkpointer**~~ — skipped: agents stay in-process under
+  host-trusted orchestration, so `MemorySaver` suffices
 
 ---
 

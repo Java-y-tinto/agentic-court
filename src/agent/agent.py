@@ -1,5 +1,10 @@
+import os
+
+from langchain_core.messages import RemoveMessage
+
 from src.modules.logger import logger
-from src.modules.models import chat_model
+from src.modules.memory import format_recalls, get_memory
+from src.modules.models import active_selection, chat_model
 
 from .state import AgentState
 from .tools import agent_tools
@@ -33,15 +38,97 @@ _AGENT_SYSTEM = (
     "When you have the answer, reply directly with no tool call."
 )
 
+# Rough transcript budget (~4 chars/token heuristic — exact counts are
+# model-specific). Above it, turns before the current one are folded into a
+# rolling summary so the conversation can grow without eating the window.
+_MAX_CONTEXT_TOKENS = int(os.getenv("MAX_CONTEXT_TOKENS", "8000"))
+
+_SUMMARIZE_SYSTEM = (
+    "Compress the following conversation into a concise briefing for the "
+    "assistant's own future reference. Preserve what the user asked for, what "
+    "was done and its outcome, key facts and values, file paths in /workspace, "
+    "and any unresolved threads. Plain text, no preamble."
+)
+
+
+def _text(content) -> str:
+    """Message content as plain text (multimodal content is a block list)."""
+    if isinstance(content, str):
+        return content
+    return " ".join(b.get("text", "") for b in content if isinstance(b, dict))
+
+
+def _estimate_tokens(messages: list) -> int:
+    return sum(len(str(getattr(m, "content", ""))) for m in messages) // 4
+
+
+def _last_human_index(messages: list) -> int:
+    for i in range(len(messages) - 1, -1, -1):
+        if getattr(messages[i], "type", None) == "human":
+            return i
+    return 0
+
+
+def _summarize(summary: str, old: list) -> str:
+    transcript = "\n".join(
+        f"{getattr(m, 'type', '?')}: {_text(getattr(m, 'content', ''))}" for m in old
+    )
+    if summary:
+        transcript = f"Previous summary:\n{summary}\n\nContinued conversation:\n{transcript}"
+    response = chat_model("agent").invoke(
+        [{"role": "system", "content": _SUMMARIZE_SYSTEM}, {"role": "user", "content": transcript}]
+    )
+    return _text(response.content)
+
 
 def agent(state: AgentState) -> dict:
-    messages = [{"role": "system", "content": _AGENT_SYSTEM}, *state["messages"]]
+    messages = list(state["messages"])
+    summary = state.get("summary", "")
+    updates: dict = {}
+
+    # Compression: when the transcript outgrows the budget, fold every turn
+    # before the current one into the rolling summary and delete its messages.
+    # The cut is at the last human message, so an in-flight tool cycle is never
+    # split from its AIMessage.
+    removals: list[RemoveMessage] = []
+    if _estimate_tokens(messages) > _MAX_CONTEXT_TOKENS:
+        cut = _last_human_index(messages)
+        if cut:
+            summary = _summarize(summary, messages[:cut])
+            removals = [RemoveMessage(id=m.id) for m in messages[:cut]]
+            messages = messages[cut:]
+            updates["summary"] = summary
+            logger.info("Agent — compressed %d message(s) into summary", len(removals))
+
+    task = _text(messages[_last_human_index(messages)].content) if messages else ""
+
+    llm_messages: list = [{"role": "system", "content": _AGENT_SYSTEM}]
+    if summary:
+        llm_messages.append({"role": "system", "content": f"Summary of the earlier conversation:\n{summary}"})
+    if task:
+        recall_block = format_recalls(get_memory().recall_solutions(task), "Past solution")
+        if recall_block:
+            llm_messages.append({"role": "system", "content": recall_block})
+    llm_messages += messages
+
     # Both resolved per call, not at import: the toolset is discovered from the
     # active sandbox's MCP skill servers and the model from the session's
     # selection — neither exists until a session has started.
-    response = chat_model("agent").bind_tools(agent_tools()).invoke(messages)
+    response = chat_model("agent").bind_tools(agent_tools()).invoke(llm_messages)
     if getattr(response, "tool_calls", None):
         logger.info("Agent — requested %d tool call(s)", len(response.tool_calls))
     else:
         logger.debug("Agent — final answer: %s", response.content)
-    return {"messages": [response]}
+        # Store completed work, not chit-chat: only turns that involved tool
+        # activity (sandbox calls, web search, delegation) are worth recalling.
+        turn = messages[_last_human_index(messages):]
+        turn_used_tools = any(
+            getattr(m, "tool_calls", None) or getattr(m, "type", None) == "tool" for m in turn
+        )
+        if task and turn_used_tools:
+            get_memory().record_solution(
+                task, _text(response.content), source="agent", model=active_selection().model
+            )
+
+    updates["messages"] = [*removals, response]
+    return updates

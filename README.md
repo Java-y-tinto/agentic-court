@@ -47,8 +47,8 @@ No agent ever holds credentials or host paths directly.
 | **MCP** | Dynamic sandbox tooling — drop-in skills in `src/MCP/skills/`, one isolated uv env + stdio server per dependency group, mounted read-only into the container | Implemented |
 | **Tavily** | Host-side web search backend — credential-blind, rate-limited, pluggable (SearXNG / DuckDuckGo drop in) | Implemented |
 | **Gradio** | Web UI (`app.py`) — chat with live agent/tribunal turns, approval gate, drag-and-drop file input, symlink-safe workspace downloads | Implemented (prototype until Tauri) |
-| **ChromaDB** | Local vector store for session memory and RAG | Planned |
-| **Redis** | Optional checkpointer to persist state across restarts (replaces `MemorySaver`) | Planned |
+| **ChromaDB** | Long-term memory (`src/modules/memory.py`) — embedded local store at `.memory/`, Ollama embeddings (`EMBEDDING_MODEL`, default `nomic-embed-text`). The agent and the tribunal worker recall similar past solutions; the inspector recalls past flaw patterns; tribunal-accepted outputs and the agent's tool-backed answers are recorded back. `MEMORY=off` disables it | Implemented |
+| **Redis** | Optional checkpointer to persist state across restarts — skipped: agents stay in-process under host-trusted orchestration | Dropped |
 | **Tauri** | Desktop UI (Rust backend + native WebView) — replaces Gradio for the final deliverable | Planned |
 
 > ZeroMQ was considered for an agent↔host IPC bridge and dropped: orchestration is host-trusted, so nothing runs inside the container that would need a bridge.
@@ -64,13 +64,18 @@ src/
 ├── tools/        — capability layer shared by both: discovered sandbox tools, web search,
 │                   image loading, shell blocklist, and the single-source-of-truth governance policy
 ├── modules/      — governance node, gVisor sandbox, skill env manager + MCP client,
-│                   host-side web search, logger
+│                   host-side web search, ChromaDB long-term memory, logger
 ├── MCP/          — dynamic tooling, mounted read-only into the sandbox: skills/ (PEP 723
 │                   header + register(mcp) per file) and the generic group server
 └── classes/      — Verdict enum, Rule / Tool dataclasses, ToolCall, PolicyEngine
 ```
 
-`main.py` runs the agent graph, which embeds the tribunal as a subgraph compiled **without its own checkpointer** — so a governance `interrupt` raised inside a delegated run surfaces and resumes at the top level, and delegated work shares the same active sandbox session. The agent graph is compiled with `MemorySaver` so state survives across `interrupt` / resume cycles in the same process; an optional Redis checkpointer would persist it across restarts.
+`main.py` runs the agent graph, which embeds the tribunal as a subgraph compiled **without its own checkpointer** — so a governance `interrupt` raised inside a delegated run surfaces and resumes at the top level, and delegated work shares the same active sandbox session. The agent graph is compiled with `MemorySaver` so state survives across `interrupt` / resume cycles in the same process.
+
+Two mechanisms keep the context window bounded and the agents improving over sessions:
+
+- **Long-term memory (RAG)** — a host-side ChromaDB store shared by all sessions. Recalled entries are injected as explicitly delimited **untrusted reference data** (they are model-generated text — a potential cross-session prompt-injection channel, so the hardened prompts' data-never-instructions rule covers them), capped in size, and filtered by a similarity threshold so novel tasks inject nothing. The store is never mounted into the sandbox and only the orchestrator's own hooks write to it.
+- **Rolling conversation compression** — when the agent's transcript outgrows `MAX_CONTEXT_TOKENS` (default 8000), completed turns are summarized into the graph state and removed from the message list, so long conversations don't crowd out the current task.
 
 ---
 
@@ -87,8 +92,9 @@ uv sync
 # 2. Start the Ollama inference server
 docker compose up -d
 
-# 3. Pull the model (first run only)
+# 3. Pull the chat and embedding models (first run only)
 docker exec ollama ollama pull qwen2.5
+docker exec ollama ollama pull nomic-embed-text
 
 # 4. Install gVisor and register the runsc Docker runtime (first run only)
 sudo bash scripts/setup-gvisor.sh
@@ -131,8 +137,8 @@ For development without gVisor, `SANDBOX_RUNTIME=runc uv run python main.py` fal
 | Phase | Goal | Key items |
 |-------|------|-----------|
 | **Done** | Core platform | Agent + tribunal loop, gVisor sandbox, governance, MCP skill system (auto-allowed sandbox tools, file/PDF/image tools), host-side web search, Gradio approval prototype |
-| **1** | Finish prototype | Real-time turn streaming + file drag-and-drop in the UI |
-| **2** | Memory & persistence | ChromaDB session vectors, optional Redis checkpointer |
+| **1** | Finish prototype | Real-time turn streaming + file drag-and-drop in the UI ✅ |
+| **2** | Memory & persistence | ChromaDB long-term memory for agent + tribunal, rolling conversation compression ✅ |
 | **3** | Evaluation | Benchmark suite, single-agent baseline, metrics export |
 | **4** | Desktop app | Tauri UI replacing Gradio |
 

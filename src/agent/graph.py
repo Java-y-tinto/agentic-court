@@ -34,6 +34,7 @@ def _tribunal_init(task: str) -> dict:
         "iterations": 0,
         "max_iterations": _MAX_ITERATIONS,
         "cycle_start": 0,
+        "memory_context": "",
     }
 
 

@@ -9,3 +9,4 @@ class TribunalState(MessagesState):
     iterations: int
     max_iterations: int
     cycle_start: int            # index into messages where the current worker cycle began
+    memory_context: str         # recalled past solutions, queried once on first worker entry

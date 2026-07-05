@@ -1,7 +1,8 @@
 import re
 
 from src.modules.logger import logger
-from src.modules.models import chat_model
+from src.modules.memory import format_recalls, get_memory
+from src.modules.models import active_selection, chat_model
 
 from src.tools.load_image import vision_tools
 from src.tools.sandbox_tools import sandbox_tool_schemas
@@ -56,6 +57,8 @@ _JUDGE_SYSTEM = (
 
 def _task_content(state: TribunalState) -> str:
     content = state["task"]
+    if state.get("memory_context"):
+        content += f"\n\n{state['memory_context']}"
     if state.get("iterations", 0) > 0 and state.get("inspector_critique"):
         content += f"\n\nYour previous output:\n{state['worker_output']}"
         content += f"\n\nInspector critique:\n{state['inspector_critique']}"
@@ -73,6 +76,15 @@ def _current_cycle_messages(messages: list) -> list:
 def worker(state: TribunalState) -> dict:
     all_messages = state.get("messages", [])
     is_continuation = bool(all_messages) and getattr(all_messages[-1], "type", None) == "tool"
+
+    # One recall per run, on the first entry; the block rides in state so tool
+    # continuations and retry cycles reuse it without re-querying.
+    memory_update: dict = {}
+    if not is_continuation and not state.get("iterations", 0):
+        block = format_recalls(get_memory().recall_solutions(state["task"]), "Accepted solution")
+        if block:
+            memory_update = {"memory_context": block}
+            state = {**state, "memory_context": block}
 
     if is_continuation:
         llm_messages = [
@@ -94,6 +106,7 @@ def worker(state: TribunalState) -> dict:
     updates: dict = {
         "messages": [response],
         "iterations": state.get("iterations", 0) + iterations_delta,
+        **memory_update,
     }
     if not is_continuation:
         updates["cycle_start"] = len(all_messages)
@@ -124,9 +137,13 @@ def inspector(state: TribunalState) -> dict:
             f"Actions the worker executed in the sandbox:\n{trace}\n\n"
             f"Worker's final answer:\n{state['worker_output']}"
         )
+    user_content = f"Task:\n{state['task']}\n\nSolution:\n{solution}"
+    patterns = format_recalls(get_memory().recall_critiques(state["task"]), "Flaw found")
+    if patterns:
+        user_content += f"\n\n{patterns}"
     messages = [
         {"role": "system", "content": _INSPECTOR_SYSTEM},
-        {"role": "user", "content": f"Task:\n{state['task']}\n\nSolution:\n{solution}"},
+        {"role": "user", "content": user_content},
     ]
     response = chat_model("inspector").invoke(messages)
     logger.debug("Inspector — critique: %s", response.content)
@@ -164,6 +181,18 @@ def judge(state: TribunalState) -> dict:
     response = chat_model("judge").invoke(messages)
     verdict = parse_verdict(response.content)
     logger.info("Judge — verdict: %s", verdict)
+
+    # Memory writes: accepted solutions are the vetted knowledge future workers
+    # recall; retry/escalate critiques are the flaw patterns future inspectors
+    # recall. Accepted-cycle critiques ("it's correct") would be noise.
+    if verdict == "accept":
+        get_memory().record_solution(
+            state["task"], state["worker_output"], source="tribunal",
+            model=active_selection().model, iterations=state.get("iterations", 0),
+        )
+    elif state.get("inspector_critique"):
+        get_memory().record_critique(state["task"], state["inspector_critique"], verdict)
+
     return {"judge_verdict": verdict}
 
 
