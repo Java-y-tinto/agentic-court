@@ -1,7 +1,8 @@
 import pytest
+from langchain_core.messages import AIMessage, ToolMessage
 
 from src.tribunal.agents import parse_verdict
-from src.tribunal.graph import _route_verdict
+from src.tribunal.graph import _MAX_TOOL_ROUNDS, _after_worker, _route_verdict
 
 
 @pytest.mark.parametrize("text,expected", [
@@ -42,3 +43,38 @@ def test_retry_past_budget_escalates():
 
 def test_explicit_escalate():
     assert _route_verdict(_state("escalate", 1)) == "escalate"
+
+
+def _tool_round(n):
+    """One worker↔governance round-trip: a tool-calling AI message + its result."""
+    return [
+        AIMessage(content="", tool_calls=[{"name": "run_python", "args": {"code": "x"}, "id": f"c{n}"}]),
+        ToolMessage(content="Command ran with no output.", tool_call_id=f"c{n}", name="run_python"),
+    ]
+
+
+def _looping_state(rounds, cycle_start=0):
+    """A cycle ending on a fresh tool call after `rounds` completed round-trips."""
+    messages = [m for n in range(rounds) for m in _tool_round(n)]
+    messages.append(AIMessage(content="", tool_calls=[{"name": "run_python", "args": {"code": "x"}, "id": "cn"}]))
+    return {"messages": messages, "cycle_start": cycle_start}
+
+
+def test_final_answer_goes_to_inspector():
+    assert _after_worker({"messages": [AIMessage(content="done")], "cycle_start": 0}) == "inspector"
+
+
+def test_tool_call_within_cap_goes_to_governance():
+    assert _after_worker(_looping_state(rounds=1)) == "governance"
+
+
+def test_tool_round_cap_cuts_cycle_to_inspector():
+    # The regression this guards: a model re-issuing the same silent call forever.
+    assert _after_worker(_looping_state(rounds=_MAX_TOOL_ROUNDS)) == "inspector"
+
+
+def test_tool_round_cap_counts_only_the_current_cycle():
+    # Rounds spent in earlier cycles (before cycle_start) don't count against this one.
+    state = _looping_state(rounds=_MAX_TOOL_ROUNDS)
+    state["cycle_start"] = len(state["messages"]) - 1
+    assert _after_worker(state) == "governance"

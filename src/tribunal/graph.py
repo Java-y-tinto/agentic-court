@@ -1,6 +1,9 @@
+import os
+
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from src.modules.logger import logger
 from src.tools.policy import default_governance
 
 from .agents import escalate, inspector, judge, worker
@@ -10,12 +13,28 @@ from .state import TribunalState
 # so the worker can research and the inspector can adversarially check its findings.
 _governance = default_governance()
 
+# Hard ceiling on worker ↔ governance round-trips within one cycle. A model that
+# keeps re-issuing the same call (e.g. code with no print, so every result is
+# empty) would otherwise loop forever — observed with qwen2.5, and LangGraph's
+# recursion limit did not intervene. At the cap the cycle is cut to the
+# inspector, which critiques the incomplete work; the verdict path takes over.
+_MAX_TOOL_ROUNDS = int(os.getenv("MAX_TOOL_ROUNDS", "8"))
+
 
 def _after_worker(state: TribunalState) -> str:
     messages = state.get("messages", [])
-    if messages and getattr(messages[-1], "tool_calls", None):
-        return "governance"
-    return "inspector"
+    if not (messages and getattr(messages[-1], "tool_calls", None)):
+        return "inspector"
+    rounds = sum(
+        1 for m in messages[state.get("cycle_start", 0):] if getattr(m, "tool_calls", None)
+    )
+    if rounds > _MAX_TOOL_ROUNDS:
+        logger.warning(
+            "Worker — tool-round cap (%d) reached this cycle, cutting to inspector",
+            _MAX_TOOL_ROUNDS,
+        )
+        return "inspector"
+    return "governance"
 
 
 def _route_verdict(state: TribunalState) -> str:
