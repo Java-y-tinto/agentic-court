@@ -59,7 +59,8 @@ def test_worker_injects_recalled_solutions(monkeypatch):
     mem = FakeMemory(solutions=[_recalled("use sorted()")])
     llm = FakeLLM("done")
     monkeypatch.setattr(tagents, "get_memory", lambda: mem)
-    monkeypatch.setattr(tagents, "_worker_llm", lambda: llm)
+    monkeypatch.setattr(tagents, "_worker_tools", lambda: [])
+    monkeypatch.setattr(tagents, "_worker_llm", lambda tools: llm)
 
     updates = tagents.worker({"task": "sort a csv", "messages": [], "iterations": 0})
 
@@ -71,7 +72,8 @@ def test_worker_skips_recall_on_continuation(monkeypatch):
     mem = FakeMemory(solutions=[_recalled("use sorted()")])
     llm = FakeLLM("done")
     monkeypatch.setattr(tagents, "get_memory", lambda: mem)
-    monkeypatch.setattr(tagents, "_worker_llm", lambda: llm)
+    monkeypatch.setattr(tagents, "_worker_tools", lambda: [])
+    monkeypatch.setattr(tagents, "_worker_llm", lambda tools: llm)
     continuation = [AIMessage(content="", tool_calls=[{"name": "run_python", "args": {}, "id": "c1"}]),
                     ToolMessage(content="42", tool_call_id="c1")]
 
