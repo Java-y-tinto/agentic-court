@@ -163,3 +163,31 @@ across the container/host boundary, without weakening the egress model_
 - [ ] **Migrate `web_search`** — once boundary skills exist, the Tavily connector becomes
   the first one (its hard-controls policy carries over), removing the last hard-coded tool
   from `src/tools/policy.py`
+
+---
+
+## Future — Persistent and resumable chats
+_Goal: list past sessions and re-enter one with its conversation — and possibly its
+workspace — intact. Deliberately out of scope for the thesis prototype: it is a whole
+feature (persistence + registry + UI), not a retention tweak, and today's ephemeral
+model is the cleaner security story (the writable host↔agent surface lives exactly as
+long as the session)_
+
+- [ ] **Persistent checkpointer** — replace `MemorySaver` with a durable one (e.g.
+  `SqliteSaver`; the earlier Redis idea was dropped since agents stay in-process) so
+  graph state — conversation, rolling `summary`, pending interrupts — survives restarts
+- [ ] **Session registry + UI** — persist session metadata (id, title, model selection,
+  timestamps); list past chats in the UI and re-enter one, re-creating sandbox and
+  `WebSearch` for the resumed `thread_id`
+- [ ] **Workspace retention policy** — decide per-session whether to keep
+  `workspace/<session_id>/` for resumption. Security caveat to resolve first:
+  re-mounting an old workspace lets agent-written content from a past session (a
+  potential prompt-injection payload) re-enter a future session as raw files —
+  today that class of risk is confined to the memory layer, where recalls are
+  labeled untrusted, size-capped, and similarity-gated. Cheap standalone option:
+  archive outputs to `outputs/<session_id>/` on stop (host-side, never re-mounted),
+  which retains artifacts without touching the security model
+- [ ] **Deliberate document memory** (alternative to keeping files) — an explicit
+  "remember this document" action that summarizes and stores chosen content in
+  ChromaDB intentionally; never a shutdown hook that auto-ingests whatever the
+  session left on disk
