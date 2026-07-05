@@ -8,6 +8,7 @@
 # src/modules/skills.py and src/modules/mcp_client.py).
 
 import os
+import shutil
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
@@ -49,22 +50,35 @@ class SandboxNotActive(RuntimeError):
     pass
 
 
-def cleanup_stale_sandboxes() -> None:
-    """Remove session containers left over from a previous run (e.g. one killed
-    before it could stop its sandbox). Safe to call at startup; no-op if Docker
-    is unreachable or nothing is stale."""
+def cleanup_stale_sandboxes(workspace_root: Path | None = None) -> None:
+    """Remove session containers — and, when `workspace_root` is given, session
+    workspace directories — left over from a previous run (e.g. one killed
+    before it could stop its sandbox). Call at startup only: every entry under
+    the root is stale then, since no session is active yet."""
     try:
         client = docker.from_env()
         stale = client.containers.list(all=True, filters={"name": _NAME_PREFIX})
     except DockerException as exc:
         logger.warning("[Sandbox] Could not sweep stale sandboxes: %s", exc)
-        return
+        stale = []
     for container in stale:
         try:
             container.remove(force=True)
             logger.info("[Sandbox] Swept stale container %s", container.name)
         except APIError as exc:
             logger.warning("[Sandbox] Failed to remove %s: %s", container.name, exc)
+    if workspace_root is not None and workspace_root.exists():
+        for entry in workspace_root.iterdir():
+            if entry.is_dir() and not entry.is_symlink():
+                _remove_workspace(entry)
+
+
+def _remove_workspace(path: Path) -> None:
+    try:
+        shutil.rmtree(path)  # does not follow symlinks, so links can't reach host paths
+        logger.info("[Sandbox] Removed workspace %s", path)
+    except OSError as exc:
+        logger.warning("[Sandbox] Failed to remove workspace %s: %s", path, exc)
 
 
 # ContextVar instead of a module global so concurrent sessions (each entering
@@ -167,11 +181,10 @@ class Sandbox:
                 logger.warning(f"[Sandbox] Failed to remove container: {e}")
             finally:
                 self._container = None
-        try:
-            # rmdir only removes empty directories; session artifacts are kept
-            self._workspace.rmdir()
-        except OSError:
-            pass
+        # The workspace goes with the session: collect outputs (UI download
+        # panel / CLI) before the session ends.
+        if self._workspace.exists():
+            _remove_workspace(self._workspace)
 
     @contextmanager
     def activate(self):

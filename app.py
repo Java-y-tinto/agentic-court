@@ -431,7 +431,8 @@ def build_ui() -> gr.Blocks:
 
 
 if __name__ == "__main__":
-    cleanup_stale_sandboxes()  # clear any containers a previous run left behind
+    # Clear any containers and session workspaces a previous run left behind
+    cleanup_stale_sandboxes(workspace_root=_WORKSPACE_ROOT)
     atexit.register(_shutdown)
     signal.signal(signal.SIGTERM, _handle_sigterm)
     build_ui().launch()

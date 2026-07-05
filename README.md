@@ -126,7 +126,7 @@ Sandbox tools are MCP **skills**: each file in `src/MCP/skills/` declares its de
 | `load_image` | Agent, worker | Loads a workspace image into the model's context; offered only when the configured model reports the `vision` capability |
 | `delegate_to_tribunal` | Agent | Hands a single self-contained task to the worker / inspector / judge tribunal |
 
-Sandboxed tools run in a gVisor container with no network access. The only surface shared with the host is the session workspace (`workspace/<session_id>/`, mounted at `/workspace` inside the container): drop input files there before or during the task, and collect any output files the agent produces from the same directory. The container is destroyed when the task ends; the workspace directory persists.
+Sandboxed tools run in a gVisor container with no network access. The only surface shared with the host is the session workspace (`workspace/<session_id>/`, mounted at `/workspace` inside the container): drop input files there before or during the task, and collect any output files the agent produces from the same directory **before the session ends** (the Gradio UI's download panel serves them during the session). Container and workspace are both removed when the session ends, and a startup sweep clears anything a hard-killed run left behind.
 
 For development without gVisor, `SANDBOX_RUNTIME=runc uv run python main.py` falls back to the standard runtime (no kernel-level isolation).
 
