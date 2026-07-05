@@ -38,6 +38,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.types import Command
 
 from src.agent.graph import app
+from src.modules.models import ModelSelection, default_selection, use_models
 from src.modules.sandbox import Sandbox, cleanup_stale_sandboxes
 from src.modules.web_search import WebSearch
 
@@ -67,13 +68,15 @@ class Session:
         self.config = {"configurable": {"thread_id": self.id}}
         self.sandbox = Sandbox(self.id, _WORKSPACE_ROOT, runtime=_SANDBOX_RUNTIME)
         self.web_search = WebSearch(_MAX_WEB_SEARCHES)
+        self.selection = default_selection()  # updated from the UI on each submit
         self.sandbox.start()
         _live_sessions.add(self)
 
     @contextmanager
     def active(self):
-        """Bind this session's sandbox + web search for the current request."""
-        with self.sandbox.activate(), self.web_search.activate():
+        """Bind this session's sandbox, web search and model selection for the
+        current request."""
+        with self.sandbox.activate(), self.web_search.activate(), use_models(self.selection):
             yield
 
     def close(self) -> None:
@@ -187,6 +190,22 @@ def _render_update(namespace: tuple, update: dict) -> list[dict]:
     return steps
 
 
+# --- Model selection --------------------------------------------------------
+
+
+def _installed_ollama_models() -> list[str]:
+    """Locally installed Ollama models, as dropdown choices. API models are not
+    enumerable — they are typed as provider:model (the dropdowns accept custom
+    values). Empty if Ollama is unreachable."""
+    import ollama
+
+    try:
+        listed = ollama.Client(host=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")).list()
+        return sorted(m.model for m in listed.models)
+    except Exception:
+        return []
+
+
 # --- Workspace surface ----------------------------------------------------------
 
 
@@ -289,7 +308,21 @@ def _run(history: list[dict], session: Session, graph_input):
     yield _advance(history, session)
 
 
-def on_submit(message: dict, history: list[dict], session: Session | None):
+def _selection_from_ui(model_spec: str | None, judge_spec: str | None) -> ModelSelection:
+    """The dropdown values as a ModelSelection; blanks fall back to env defaults
+    (and a blank judge follows the chosen model, like JUDGE_MODEL does)."""
+    model = (model_spec or "").strip() or default_selection().model
+    judge = (judge_spec or "").strip() or model
+    return ModelSelection(model=model, judge=judge)
+
+
+def on_submit(
+    message: dict,
+    history: list[dict],
+    session: Session | None,
+    model_spec: str | None,
+    judge_spec: str | None,
+):
     text = (message.get("text") or "").strip()
     uploads = message.get("files") or []
     if not text and not uploads:
@@ -306,6 +339,10 @@ def on_submit(message: dict, history: list[dict], session: Session | None):
             ]
             yield history, None, gr.update(visible=False), "", gr.update(value=None), gr.skip()
             return
+
+    # Re-read on every turn: switching models mid-session takes effect on the
+    # next message. Approve/Reject resume with the same session's selection.
+    session.selection = _selection_from_ui(model_spec, judge_spec)
 
     added = _import_uploads(session, uploads)
     history = history + [{"role": "user", "content": text or f"(uploaded {', '.join(added)})"}]
@@ -365,11 +402,28 @@ def build_ui() -> gr.Blocks:
                     sources=["upload"],
                 )
             with gr.Column(scale=1):
+                defaults = default_selection()
+                local_models = _installed_ollama_models()
+                model_dd = gr.Dropdown(
+                    label="Model",
+                    choices=sorted({*local_models, defaults.model}),
+                    value=defaults.model,
+                    allow_custom_value=True,
+                    info="Bare names run on local Ollama; API models as provider:model "
+                         "(openai:…, anthropic:…, google:…, groq:…, mistral:…)",
+                )
+                judge_dd = gr.Dropdown(
+                    label="Judge model",
+                    choices=sorted({*local_models, defaults.judge}),
+                    value=defaults.judge,
+                    allow_custom_value=True,
+                    info="A different judge mitigates the tribunal grading its own work",
+                )
                 files_panel = gr.Files(label="Workspace files", interactive=False)
 
         outputs = [chatbot, session_state, approval_group, approval_text, msg, files_panel]
 
-        msg.submit(on_submit, [msg, chatbot, session_state], outputs)
+        msg.submit(on_submit, [msg, chatbot, session_state, model_dd, judge_dd], outputs)
         approve_btn.click(on_approve, [chatbot, session_state], outputs)
         reject_btn.click(on_reject, [chatbot, session_state], outputs)
 

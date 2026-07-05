@@ -14,6 +14,15 @@ dependencies = [
     "tavily>=1.1.0",
 ]
 
+# Cloud model providers are opt-in (local-first: only Ollama ships by default).
+# Install with e.g. `uv sync --extra openai`, then select "openai:gpt-4o-mini".
+[project.optional-dependencies]
+openai = ["langchain-openai"]
+anthropic = ["langchain-anthropic"]
+google = ["langchain-google-genai"]
+groq = ["langchain-groq"]
+mistral = ["langchain-mistralai"]
+
 [dependency-groups]
 dev = [
     "pytest>=9.0.3",

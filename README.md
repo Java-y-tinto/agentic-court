@@ -40,7 +40,7 @@ No agent ever holds credentials or host paths directly.
 | Component | Role | Status |
 |-----------|------|--------|
 | **LangGraph** | Agent + tribunal state machines — explicit, inspectable graphs | Implemented |
-| **Ollama** | Local LLM inference (`qwen2.5` by default, any model configurable) — no cloud APIs | Implemented |
+| **Ollama** | Local LLM inference (`qwen2.5` by default) — the local-first default of the model factory (`src/modules/models.py`), which also builds OpenAI/Anthropic/Google/Groq/Mistral models from `provider:model` specs via opt-in extras (`uv sync --extra openai`) | Implemented |
 | **Python security layer** | Pre-sandbox shell-command validation (regex blocklist) | Implemented |
 | **Docker** | Per-session container sandbox for tool execution | Implemented |
 | **gVisor** | Container runtime with kernel syscall interception | Implemented (`scripts/setup-gvisor.sh`) |

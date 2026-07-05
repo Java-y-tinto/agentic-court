@@ -1,16 +1,8 @@
-import os
-
-from langchain_ollama import ChatOllama
-
 from src.modules.logger import logger
+from src.modules.models import chat_model
 
 from .state import AgentState
 from .tools import agent_tools
-
-_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5")
-_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-
-_llm = ChatOllama(model=_MODEL, base_url=_BASE_URL)
 
 _AGENT_SYSTEM = (
     "You are a capable day-to-day assistant. Hold a normal conversation and "
@@ -44,9 +36,10 @@ _AGENT_SYSTEM = (
 
 def agent(state: AgentState) -> dict:
     messages = [{"role": "system", "content": _AGENT_SYSTEM}, *state["messages"]]
-    # Bound per call, not at import: the toolset is discovered from the active
-    # sandbox's MCP skill servers, which only exist once a session has started.
-    response = _llm.bind_tools(agent_tools()).invoke(messages)
+    # Both resolved per call, not at import: the toolset is discovered from the
+    # active sandbox's MCP skill servers and the model from the session's
+    # selection — neither exists until a session has started.
+    response = chat_model("agent").bind_tools(agent_tools()).invoke(messages)
     if getattr(response, "tool_calls", None):
         logger.info("Agent — requested %d tool call(s)", len(response.tool_calls))
     else:

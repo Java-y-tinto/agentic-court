@@ -12,6 +12,7 @@ from functools import cache
 from langchain_core.tools import tool
 
 from src.modules.logger import logger
+from src.modules.models import active_selection, parse_spec
 from src.modules.sandbox import get_active
 
 _MIME = {
@@ -63,7 +64,12 @@ def _supports_vision(model: str, base_url: str) -> bool:
 
 
 def vision_tools() -> list:
-    """[load_image] when the configured model reports vision capability, else []."""
-    model = os.getenv("OLLAMA_MODEL", "qwen2.5")
+    """[load_image] when the session's model can see images, else []. Ollama
+    reports capabilities, so ask it; other providers have no uniform capability
+    API — offer the tool and rely on the user having picked a multimodal model
+    (the flagship API chat models all are)."""
+    provider, model = parse_spec(active_selection().model)
+    if provider != "ollama":
+        return [load_image]
     base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     return [load_image] if _supports_vision(model, base_url) else []

@@ -1,9 +1,7 @@
-import os
 import re
 
-from langchain_ollama import ChatOllama
-
 from src.modules.logger import logger
+from src.modules.models import chat_model
 
 from src.tools.load_image import vision_tools
 from src.tools.sandbox_tools import sandbox_tool_schemas
@@ -11,20 +9,12 @@ from src.tools.web_search import web_search
 
 from .state import TribunalState
 
-_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5")
-_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-# A separate judge model mitigates self-evaluation bias (same model judging its
-# own output); defaults to the worker model.
-_JUDGE_MODEL = os.getenv("JUDGE_MODEL", _MODEL)
-
-_llm = ChatOllama(model=_MODEL, base_url=_BASE_URL)
-_judge_llm = ChatOllama(model=_JUDGE_MODEL, base_url=_BASE_URL)
-
 
 def _worker_llm():
-    # Bound per call, not at import: sandbox tools are discovered from the
-    # active session's MCP skill servers, which only exist at run time.
-    return _llm.bind_tools([*sandbox_tool_schemas(), web_search, *vision_tools()])
+    # Built per call, not at import: sandbox tools are discovered from the
+    # active session's MCP skill servers and the model comes from the session's
+    # selection — both exist only at run time.
+    return chat_model("worker").bind_tools([*sandbox_tool_schemas(), web_search, *vision_tools()])
 
 _WORKER_SYSTEM = (
     "You are a capable AI agent. Complete the task you are given. Use tools when "
@@ -138,7 +128,7 @@ def inspector(state: TribunalState) -> dict:
         {"role": "system", "content": _INSPECTOR_SYSTEM},
         {"role": "user", "content": f"Task:\n{state['task']}\n\nSolution:\n{solution}"},
     ]
-    response = _llm.invoke(messages)
+    response = chat_model("inspector").invoke(messages)
     logger.debug("Inspector — critique: %s", response.content)
     return {"inspector_critique": response.content}
 
@@ -171,7 +161,7 @@ def judge(state: TribunalState) -> dict:
             f"Critique:\n{state['inspector_critique']}"
         )},
     ]
-    response = _judge_llm.invoke(messages)
+    response = chat_model("judge").invoke(messages)
     verdict = parse_verdict(response.content)
     logger.info("Judge — verdict: %s", verdict)
     return {"judge_verdict": verdict}
