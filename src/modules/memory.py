@@ -26,6 +26,7 @@ from typing import Literal
 from uuid import uuid4
 
 from .logger import logger
+from .metrics import emit_memory
 
 # Cosine-distance ceiling: recalls farther than this are noise, not memories —
 # a novel task should inject nothing rather than garbage.
@@ -86,6 +87,7 @@ class Memory:
                 documents=[task],
                 metadatas=[{**metadata, "at": datetime.now(timezone.utc).isoformat()}],
             )
+            emit_memory(recorded=1)
             logger.info("[Memory] Recorded into %s (%d entries)", collection.name, collection.count())
         except Exception as exc:
             logger.warning("[Memory] Failed to record into %s: %s", collection.name, exc)
@@ -106,6 +108,7 @@ class Memory:
             if dist <= _MAX_DISTANCE
         ]
         if recalled:
+            emit_memory(recalled=len(recalled))
             logger.info("[Memory] Recalled %d entrie(s) from %s", len(recalled), collection.name)
         return recalled
 

@@ -68,7 +68,7 @@ def vision_tools() -> list:
     reports capabilities, so ask it; other providers have no uniform capability
     API — offer the tool and rely on the user having picked a multimodal model
     (the flagship API chat models all are)."""
-    provider, model = parse_spec(active_selection().model)
+    provider, model, _ = parse_spec(active_selection().model)
     if provider != "ollama":
         return [load_image]
     base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")

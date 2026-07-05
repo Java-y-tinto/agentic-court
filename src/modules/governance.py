@@ -12,6 +12,7 @@ from langgraph.types import interrupt  # Interrupt the graph and ask the user fo
 
 from src.classes import ToolCall, Verdict, PolicyEngine
 from .logger import logger
+from .metrics import emit_tool_call
 
 
 def _to_content(result) -> str | list:
@@ -52,17 +53,21 @@ class Governance:
 
     def _handle(self, policy: PolicyEngine, call: ToolCall, verdict: Verdict, reason: str, decision: str | None) -> str | list:
         if verdict == Verdict.AUTO_DENY:
+            emit_tool_call(call.name, "denied")
             logger.warning(f"[Governance] Blocked {call.name} for: {reason} | {call.to_json()}")
             return f"Blocked by Governance: {reason}"
 
         if verdict == Verdict.AUTO_ALLOW:
+            emit_tool_call(call.name, "allowed")
             logger.debug(f"[Governance] Auto-allowed {call.name} | {call.to_json()}")
             return _to_content(policy.get_fn(call.name)(**call.args))
 
         if decision.strip().lower() in ("yes", "y"):
+            emit_tool_call(call.name, "approved")
             result = _to_content(policy.get_fn(call.name)(**call.args))
             logger.info(f"[Governance] {call.name} approved | result: {str(result)[:200]}")
             return result
 
+        emit_tool_call(call.name, "rejected")
         logger.info(f"[Governance] {call.name} rejected by user")
         return "Tool execution rejected by user"

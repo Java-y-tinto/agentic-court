@@ -114,16 +114,29 @@ _Goal: empirical evidence for the thesis_
 
 - [ ] **Benchmark suite** — fixed set of tasks across complexity levels
   - Code tasks, reasoning tasks, ambiguous/underspecified tasks
+  - Started: `benchmarks/tasks.py` holds a starter set (2 per tier: simple / moderate /
+    complex / ambiguous) with objective `check(workspace, output)` graders where
+    possible; ambiguous tasks are graded manually from the harness's JSONL output.
+    Task selection and grading methodology remain thesis decisions to finalize
 
-- [ ] **Single-agent baseline** — same model, no tribunal, same tools
-  - Direct comparison for correctness, hallucination rate, iteration count, latency
+- [x] **Single-agent baseline** — same model, no tribunal, same tools
+  - `scripts/benchmark.py` runs task × condition × rep headless (sandbox tools are
+    AUTO_ALLOW, so no human in the loop); the `single` condition reuses the tribunal's
+    `worker` node + governance + tool-round cap with the inspector hand-off routed to END
+  - Memory is off by default (recalls would contaminate the comparison); `--memory on`
+    is the opt-in third condition with a cold store per run
+  - Model params are part of the spec: `--model "qwen2.5?temperature=0.2&num_ctx=8192"`
 
 - [ ] **Judge-model bias control** — run benchmarks with `JUDGE_MODEL` different from
   the worker model; report agreement between judge models on a sample
+  - Plumbing done (`--judge SPEC`); the agreement analysis remains
 
-- [ ] **Metrics logging** — per-run: iterations used, verdict per cycle, tool calls, wall time
-  - Export to CSV for analysis
-  - Include sandbox cold-start measurement (supports the no-pool decision)
+- [x] **Metrics logging** — per-run: iterations used, verdict per cycle, tool calls, wall time
+  - `src/modules/metrics.py`: `track_run()` collector (ContextVar, no-op outside
+    benchmarks) fed by emit points in governance, worker, judge, and memory;
+    exported as `results/<ts>.csv`
+  - Sandbox cold-start measured (`scripts/bench_cold_start.py`): ~0.21s container,
+    ~2.4s full session under gVisor — supports the no-pool decision
 
 ---
 

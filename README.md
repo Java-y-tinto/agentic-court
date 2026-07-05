@@ -139,7 +139,7 @@ For development without gVisor, `SANDBOX_RUNTIME=runc uv run python main.py` fal
 | **Done** | Core platform | Agent + tribunal loop, gVisor sandbox, governance, MCP skill system (auto-allowed sandbox tools, file/PDF/image tools), host-side web search, Gradio approval prototype |
 | **1** | Finish prototype | Real-time turn streaming + file drag-and-drop in the UI ✅ |
 | **2** | Memory & persistence | ChromaDB long-term memory for agent + tribunal, rolling conversation compression ✅ |
-| **3** | Evaluation | Benchmark suite, single-agent baseline, metrics export |
+| **3** | Evaluation | Benchmark suite, single-agent baseline, metrics export — harness + telemetry + starter tasks in place; task set and grading methodology to finalize |
 | **4** | Desktop app | Tauri UI replacing Gradio |
 
 See [ROADMAP.md](ROADMAP.md) for detail.
@@ -148,7 +148,7 @@ See [ROADMAP.md](ROADMAP.md) for detail.
 
 ## Research context
 
-The thesis evaluates whether the tribunal pattern (adversarial multi-agent loop) outperforms a single agent of equal capability. The benchmark will measure:
+The thesis evaluates whether the tribunal pattern (adversarial multi-agent loop) outperforms a single agent of equal capability. `scripts/benchmark.py` runs the comparison headless (task × condition × repetition, metrics to CSV, outputs to JSONL; memory off by default so runs stay independent) over the task set in `benchmarks/tasks.py`. The benchmark measures:
 
 - **Correctness** — does the output satisfy the task requirements?
 - **Hallucination rate** — factual or logical errors per task

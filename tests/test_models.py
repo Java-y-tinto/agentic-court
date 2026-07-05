@@ -20,13 +20,20 @@ from src.modules.models import (
 # --- parse_spec -------------------------------------------------------------
 
 @pytest.mark.parametrize("spec,expected", [
-    ("qwen2.5", ("ollama", "qwen2.5")),
-    ("ollama:qwen2.5", ("ollama", "qwen2.5")),
-    ("openai:gpt-4o-mini", ("openai", "gpt-4o-mini")),
-    ("Anthropic:claude-sonnet-5", ("anthropic", "claude-sonnet-5")),
+    ("qwen2.5", ("ollama", "qwen2.5", {})),
+    ("ollama:qwen2.5", ("ollama", "qwen2.5", {})),
+    ("openai:gpt-4o-mini", ("openai", "gpt-4o-mini", {})),
+    ("Anthropic:claude-sonnet-5", ("anthropic", "claude-sonnet-5", {})),
     # Ollama tags contain colons; only known provider prefixes split.
-    ("deepseek-r1:14b", ("ollama", "deepseek-r1:14b")),
-    ("ollama:qwen2.5:7b", ("ollama", "qwen2.5:7b")),
+    ("deepseek-r1:14b", ("ollama", "deepseek-r1:14b", {})),
+    ("ollama:qwen2.5:7b", ("ollama", "qwen2.5:7b", {})),
+    # Query-string params become constructor kwargs, values coerced by type.
+    ("qwen2.5?temperature=0.2", ("ollama", "qwen2.5", {"temperature": 0.2})),
+    ("deepseek-r1:14b?temperature=0&num_ctx=8192",
+     ("ollama", "deepseek-r1:14b", {"temperature": 0, "num_ctx": 8192})),
+    ("openai:gpt-4o-mini?temperature=0.0&verbose=true&reasoning_effort=low",
+     ("openai", "gpt-4o-mini",
+      {"temperature": 0.0, "verbose": True, "reasoning_effort": "low"})),
 ])
 def test_parse_spec(spec, expected):
     assert parse_spec(spec) == expected
@@ -45,6 +52,16 @@ def test_builds_ollama_model_with_base_url(monkeypatch):
 
 def test_same_spec_shares_an_instance():
     assert build_chat_model("qwen2.5") is build_chat_model("qwen2.5")
+
+
+def test_spec_params_land_on_the_model():
+    llm = build_chat_model("some-model?temperature=0.25&num_ctx=4096")
+    assert llm.temperature == 0.25
+    assert llm.num_ctx == 4096
+
+
+def test_specs_with_different_params_are_different_instances():
+    assert build_chat_model("qwen2.5?temperature=0") is not build_chat_model("qwen2.5?temperature=1")
 
 
 @pytest.mark.skipif(

@@ -2,6 +2,7 @@ import re
 
 from src.modules.logger import logger
 from src.modules.memory import format_recalls, get_memory
+from src.modules.metrics import emit_cycle, emit_verdict
 from src.modules.models import active_selection, chat_model
 
 from src.tools.load_image import vision_tools
@@ -118,6 +119,7 @@ def worker(state: TribunalState) -> dict:
             {"role": "user", "content": _task_content(state)},
         ]
         iterations_delta = 1
+        emit_cycle()
         logger.info("Worker — cycle %d/%d", state.get("iterations", 0) + 1, state.get("max_iterations", 3))
 
     response = _worker_llm(tools).invoke(llm_messages)
@@ -199,6 +201,7 @@ def judge(state: TribunalState) -> dict:
     ]
     response = chat_model("judge").invoke(messages)
     verdict = parse_verdict(response.content)
+    emit_verdict(verdict)
     logger.info("Judge — verdict: %s", verdict)
 
     # Memory writes: accepted solutions are the vetted knowledge future workers
