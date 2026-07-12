@@ -135,6 +135,15 @@ _Goal: empirical evidence for the thesis_
   - `src/modules/metrics.py`: `track_run()` collector (ContextVar, no-op outside
     benchmarks) fed by emit points in governance, worker, judge, and memory;
     exported as `results/<ts>.csv`
+  - LLM telemetry via `timed_invoke()` at every chat-model call site: calls,
+    input/output tokens (LangChain `usage_metadata`), and latency, attributed
+    per role (worker/inspector/judge/agent/summarizer)
+  - Hallucination signals, measured automatically (`benchmarks/grading.py`):
+    `fabricated_tool_calls` (calls to tools not in the policy registry),
+    `ungrounded_claims` (numbers asserted in the answer that appear in neither
+    the task nor any tool output), `confabulated` (checker-refuted answer
+    asserted without escalating — the failure mode the tribunal exists to
+    catch, so tribunal-vs-single on this column is a headline thesis number)
   - Sandbox cold-start measured (`scripts/bench_cold_start.py`): ~0.21s container,
     ~2.4s full session under gVisor — supports the no-pool decision
 

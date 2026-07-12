@@ -27,3 +27,6 @@ class PolicyEngine:
     
     def get_fn(self, name: str) -> Callable:
         return self._tools[name].fn
+
+    def knows(self, name: str) -> bool:
+        return name in self._tools

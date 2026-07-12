@@ -12,7 +12,7 @@ from langgraph.types import interrupt  # Interrupt the graph and ask the user fo
 
 from src.classes import ToolCall, Verdict, PolicyEngine
 from .logger import logger
-from .metrics import emit_tool_call
+from .metrics import emit_fabricated_tool, emit_tool_call
 
 
 def _to_content(result) -> str | list:
@@ -54,6 +54,8 @@ class Governance:
     def _handle(self, policy: PolicyEngine, call: ToolCall, verdict: Verdict, reason: str, decision: str | None) -> str | list:
         if verdict == Verdict.AUTO_DENY:
             emit_tool_call(call.name, "denied")
+            if not policy.knows(call.name):
+                emit_fabricated_tool()  # hallucinated capability, not a policy block
             logger.warning(f"[Governance] Blocked {call.name} for: {reason} | {call.to_json()}")
             return f"Blocked by Governance: {reason}"
 

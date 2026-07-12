@@ -5,7 +5,8 @@
 # src/modules/metrics.py, and objective grading where the task defines a
 # checker. Results land in results/<timestamp>.csv (metrics, one row per run)
 # and results/<timestamp>.jsonl (full outputs, for manual grading of the
-# ambiguous tier).
+# ambiguous tier). Hallucination signals per run (fabricated_tool_calls,
+# ungrounded_claims, confabulated): see benchmarks/grading.py.
 #
 # Memory is OFF by default: recalls from earlier benchmark tasks would
 # contaminate the tribunal-vs-single comparison. `--memory on` is the opt-in
@@ -31,12 +32,16 @@ sys.path.insert(0, str(_ROOT))
 from dotenv import load_dotenv
 from langgraph.graph import END, START, StateGraph
 
+from benchmarks.grading import confabulated, numeric_grounding
 from benchmarks.tasks import TASKS, Task
 
 _FIELDS = [
     "task_id", "tier", "condition", "rep", "model", "judge",
     "wall_seconds", "cycles", "verdicts", "final_verdict", "outcome",
-    "tool_calls", "tool_breakdown", "denied", "memory_recalls", "memory_records",
+    "llm_calls", "llm_seconds", "input_tokens", "output_tokens", "tokens_by_role",
+    "tool_calls", "tool_breakdown", "denied", "fabricated_tool_calls",
+    "memory_recalls", "memory_records",
+    "numeric_claims", "ungrounded_claims", "confabulated",
     "passed", "error",
 ]
 
@@ -56,14 +61,14 @@ def build_single_agent():
     where the tribunal would hand off to the inspector, this graph ends."""
     from src.tools.policy import default_governance
     from src.tribunal.agents import worker
-    from src.tribunal.graph import _after_worker
+    from src.tribunal.graph import after_worker
     from src.tribunal.state import TribunalState
 
     graph = StateGraph(TribunalState)
     graph.add_node("worker", worker)
     graph.add_node("governance", default_governance())
     graph.add_edge(START, "worker")
-    graph.add_conditional_edges("worker", _after_worker, {"governance": "governance", "inspector": END})
+    graph.add_conditional_edges("worker", after_worker, {"governance": "governance", "inspector": END})
     graph.add_edge("governance", "worker")
     return graph.compile()
 
@@ -101,15 +106,14 @@ def main() -> None:
     from src.modules.memory import get_memory
     get_memory.cache_clear()
 
-    from src.agent.graph import _tribunal_init
+    from src.agent.graph import tribunal_init
     from src.modules.metrics import track_run
-    from src.modules.models import ModelSelection, default_selection, use_models
+    from src.modules.models import ModelSelection, use_models
     from src.modules.sandbox import Sandbox, cleanup_stale_sandboxes
     from src.modules.web_search import WebSearch
     from src.tribunal.graph import build as build_tribunal
 
-    model = args.model.strip() or default_selection().model
-    selection = ModelSelection(model=model, judge=args.judge.strip() or model)
+    selection = ModelSelection.from_specs(args.model, args.judge)
     runtime = os.getenv("SANDBOX_RUNTIME", "runsc")
     max_searches = int(os.getenv("MAX_WEB_SEARCHES", "10"))
 
@@ -142,6 +146,9 @@ def main() -> None:
                         labels = dict(task_id=task.id, tier=task.tier, condition=condition,
                                       rep=rep, model=selection.model, judge=selection.judge)
                         output, passed, error = "", None, ""
+                        # What the model legitimately saw — numbers in the answer
+                        # must come from here to count as grounded.
+                        grounding_sources = [task.prompt]
                         session_id = f"bench-{uuid.uuid4().hex[:8]}"
                         with (
                             Sandbox(session_id, _ROOT / "workspace", runtime=runtime) as sandbox,
@@ -149,14 +156,21 @@ def main() -> None:
                             track_run(**labels) as metrics,
                         ):
                             try:
-                                final = graphs[condition].invoke(_tribunal_init(task.prompt))
+                                final = graphs[condition].invoke(tribunal_init(task.prompt))
                                 output = str(final.get("worker_output", ""))
+                                grounding_sources += [str(final.get("memory_context") or ""),
+                                                      *(str(m.content) for m in final.get("messages", [])
+                                                        if getattr(m, "type", None) == "tool")]
                                 # Grade inside the sandbox context: stop() deletes the workspace
                                 passed = _grade(task, sandbox.workspace, output)
                             except Exception as exc:  # a flaky run must not kill the batch
                                 error = f"{type(exc).__name__}: {exc}"
 
-                        row = {**metrics.as_row(), "outcome": _outcome(metrics.verdicts),
+                        outcome = _outcome(metrics.verdicts)
+                        claims, ungrounded = numeric_grounding(output, grounding_sources)
+                        row = {**metrics.as_row(), "outcome": outcome,
+                               "numeric_claims": claims, "ungrounded_claims": ungrounded,
+                               "confabulated": confabulated(passed, outcome, output),
                                "passed": "" if passed is None else passed, "error": error}
                         writer.writerow(row)
                         csv_file.flush()

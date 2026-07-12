@@ -21,7 +21,23 @@ from .skills import SkillGroup, SkillSet, group_skills, prepare_envs, python_dir
 
 # Name prefix for session containers, so a startup sweep can find and remove any
 # left behind by a run that exited before it could stop its own sandbox.
-_NAME_PREFIX = "sentinel-sandbox-"
+NAME_PREFIX = "sentinel-sandbox-"
+
+# The hardening every sentinel container runs with — shared with
+# scripts/bench_cold_start.py so the benchmark always measures the real flags.
+# The user mapping matches the host user, so workspace files stay readable on
+# the host and the agent isn't root inside the container.
+HARDENING = dict(
+    network_mode="none",
+    mem_limit="512m",
+    pids_limit=128,
+    nano_cpus=1_000_000_000,  # 1 CPU
+    user=f"{os.getuid()}:{os.getgid()}",
+    cap_drop=["ALL"],
+    security_opt=["no-new-privileges"],
+    read_only=True,
+    tmpfs={"/tmp": "size=64m"},
+)
 
 # MCP skills, mounted read-only at /opt/mcp inside the container.
 _MCP_DIR = Path(__file__).resolve().parents[1] / "MCP"
@@ -57,7 +73,7 @@ def cleanup_stale_sandboxes(workspace_root: Path | None = None) -> None:
     the root is stale then, since no session is active yet."""
     try:
         client = docker.from_env()
-        stale = client.containers.list(all=True, filters={"name": _NAME_PREFIX})
+        stale = client.containers.list(all=True, filters={"name": NAME_PREFIX})
     except DockerException as exc:
         logger.warning("[Sandbox] Could not sweep stale sandboxes: %s", exc)
         stale = []
@@ -135,19 +151,9 @@ class Sandbox:
             self._container = self._client.containers.run(
                 self._image,
                 command=["sleep", "infinity"],
-                name=f"{_NAME_PREFIX}{self._session_id[:8]}",
+                name=f"{NAME_PREFIX}{self._session_id[:8]}",
                 runtime=self._runtime,
-                network_mode="none",
-                mem_limit="512m",
-                pids_limit=128,
-                nano_cpus=1_000_000_000,  # 1 CPU
-                # Match the host user so workspace files stay readable on the
-                # host, and so the agent isn't root inside the container
-                user=f"{os.getuid()}:{os.getgid()}",
-                cap_drop=["ALL"],
-                security_opt=["no-new-privileges"],
-                read_only=True,
-                tmpfs={"/tmp": "size=64m"},
+                **HARDENING,
                 volumes=_mounts(self._workspace, groups),
                 working_dir="/workspace",
                 detach=True,

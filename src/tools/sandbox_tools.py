@@ -6,6 +6,26 @@ worker on the next session."""
 
 from src.modules.sandbox import get_active
 
+# Shared tail of the agent and worker system prompts (commit 511ab0f added it to
+# both): the one-tool-at-a-time discipline is deliberately identical for every
+# role that binds session tools, so it lives once, next to describe_tools.
+TOOL_DISCIPLINE = (
+    "Call ONE tool at a time and read its result before deciding the next step; "
+    "only combine calls in a single turn when neither depends on the other's "
+    "result. Use only the tools listed at the end of this prompt — never assume "
+    "another tool exists. The sandbox Python has the standard library only: do "
+    "not import third-party packages."
+)
+
+
+def with_tool_list(system: str, tools: list) -> str:
+    """A system prompt with the session's discovered tools appended. Weak local
+    models trust prompt text over bound schemas, so the names ride in both."""
+    tool_list = describe_tools(tools)
+    if not tool_list:
+        return system
+    return f"{system}\n\nThe definitive list of tools available this session:\n{tool_list}"
+
 
 def sandbox_tool_schemas() -> list[dict]:
     """Tool schemas in the shape bind_tools accepts, one per discovered MCP tool."""

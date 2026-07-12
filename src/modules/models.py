@@ -35,6 +35,12 @@ _DEFAULT_SPEC = "qwen2.5"
 Role = Literal["agent", "worker", "inspector", "judge"]
 
 
+def ollama_base_url() -> str:
+    """The one place the Ollama endpoint default lives; every module that talks
+    to Ollama (chat, embeddings, capability probes) resolves it here."""
+    return os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+
+
 def _coerce(value: str) -> int | float | bool | str:
     for cast in (int, float):
         try:
@@ -77,7 +83,7 @@ def build_chat_model(spec: str) -> BaseChatModel:
         ) from exc
     kwargs: dict = dict(params)
     if provider == "ollama":
-        kwargs.setdefault("base_url", os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"))
+        kwargs.setdefault("base_url", ollama_base_url())
     return getattr(module, class_name)(model=model, **kwargs)
 
 
@@ -89,6 +95,13 @@ class ModelSelection:
 
     model: str
     judge: str
+
+    @classmethod
+    def from_specs(cls, model_spec: str | None, judge_spec: str | None) -> "ModelSelection":
+        """User-typed specs (UI dropdowns, CLI flags) as a selection: a blank
+        model falls back to the env default, a blank judge follows the model."""
+        model = (model_spec or "").strip() or default_selection().model
+        return cls(model=model, judge=(judge_spec or "").strip() or model)
 
 
 def default_selection() -> ModelSelection:

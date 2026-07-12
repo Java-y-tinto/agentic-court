@@ -28,7 +28,6 @@ class MCPSession:
         self._ready = threading.Event()
         self._closing: asyncio.Event | None = None
         self._runner = None
-        self._tools: list[MCPTool] | None = None
 
     def start(self) -> None:
         self._thread.start()
@@ -57,10 +56,9 @@ class MCPSession:
         return asyncio.run_coroutine_threadsafe(coro, self._loop).result(timeout=_CALL_TIMEOUT)
 
     def tools(self) -> list[MCPTool]:
-        """The server's tools, discovered once per session."""
-        if self._tools is None:
-            self._tools = self._call(self._session.list_tools()).tools
-        return self._tools
+        """The server's tools. SkillSet caches the aggregate, so this is called
+        once per session."""
+        return self._call(self._session.list_tools()).tools
 
     def call_tool(self, name: str, args: dict) -> str:
         result = self._call(self._session.call_tool(name, args))

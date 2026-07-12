@@ -1,6 +1,5 @@
 import os
 
-from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from src.modules.logger import logger
@@ -21,7 +20,7 @@ _governance = default_governance()
 _MAX_TOOL_ROUNDS = int(os.getenv("MAX_TOOL_ROUNDS", "8"))
 
 
-def _after_worker(state: TribunalState) -> str:
+def after_worker(state: TribunalState) -> str:
     messages = state.get("messages", [])
     if not (messages and getattr(messages[-1], "tool_calls", None)):
         return "inspector"
@@ -48,10 +47,12 @@ def _route_verdict(state: TribunalState) -> str:
     return "escalate"
 
 
-def build(checkpointer=MemorySaver()):
-    # checkpointer=None compiles the tribunal as an embeddable subgraph: it then
-    # inherits the parent graph's checkpointer, which is what lets a governance
-    # interrupt raised inside a delegated run surface and resume at the top level.
+def build(checkpointer=None):
+    # No checkpointer by default: the tribunal runs as an embeddable subgraph
+    # (or headless in the benchmark) and inherits the parent graph's
+    # checkpointer, which is what lets a governance interrupt raised inside a
+    # delegated run surface and resume at the top level. A standalone run that
+    # needs its own persistence passes one in (e.g. MemorySaver()).
     graph = StateGraph(TribunalState)
 
     graph.add_node("worker", worker)
@@ -61,7 +62,7 @@ def build(checkpointer=MemorySaver()):
     graph.add_node("escalate", escalate)
 
     graph.add_edge(START, "worker")
-    graph.add_conditional_edges("worker", _after_worker, {"governance": "governance", "inspector": "inspector"})
+    graph.add_conditional_edges("worker", after_worker, {"governance": "governance", "inspector": "inspector"})
     graph.add_edge("governance", "worker")
     graph.add_edge("inspector", "judge")
     graph.add_conditional_edges("judge", _route_verdict, {"accept": END, "retry": "worker", "escalate": "escalate"})

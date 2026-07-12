@@ -4,9 +4,6 @@ from src.tools.load_image import vision_tools
 from src.tools.sandbox_tools import sandbox_tool_schemas
 from src.tools.web_search import web_search
 
-# Threshold below which the model should just answer / use a sandbox tool, and
-# above which it should delegate — kept in the prompt, not enforced here.
-
 DELEGATE_TOOL_NAME = "delegate_to_tribunal"
 
 

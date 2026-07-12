@@ -254,6 +254,19 @@ def _streaming(history: list[dict], session: Session):
     )
 
 
+def _idle(history: list[dict], session: Session):
+    """The resting UI state between turns: approval panel hidden, input
+    unlocked, workspace file list refreshed."""
+    return (
+        history,
+        session,
+        gr.update(visible=False),
+        "",
+        gr.update(interactive=True, value=None),
+        _workspace_files(session),
+    )
+
+
 def _advance(history: list[dict], session: Session):
     """Render the next UI state after a graph run: either an approval gate (graph
     is paused) or the final assistant reply (graph is done)."""
@@ -275,14 +288,7 @@ def _advance(history: list[dict], session: Session):
         )
 
     history = history + [{"role": "assistant", "content": _assistant_reply(session)}]
-    return (
-        history,
-        session,
-        gr.update(visible=False),
-        "",
-        gr.update(interactive=True, value=None),
-        _workspace_files(session),
-    )
+    return _idle(history, session)
 
 
 def _run(history: list[dict], session: Session, graph_input):
@@ -296,24 +302,9 @@ def _run(history: list[dict], session: Session, graph_input):
                 yield _streaming(history, session)
     except Exception as exc:
         history = history + [{"role": "assistant", "content": f"Error during the run: {exc}"}]
-        yield (
-            history,
-            session,
-            gr.update(visible=False),
-            "",
-            gr.update(interactive=True, value=None),
-            _workspace_files(session),
-        )
+        yield _idle(history, session)
         return
     yield _advance(history, session)
-
-
-def _selection_from_ui(model_spec: str | None, judge_spec: str | None) -> ModelSelection:
-    """The dropdown values as a ModelSelection; blanks fall back to env defaults
-    (and a blank judge follows the chosen model, like JUDGE_MODEL does)."""
-    model = (model_spec or "").strip() or default_selection().model
-    judge = (judge_spec or "").strip() or model
-    return ModelSelection(model=model, judge=judge)
 
 
 def on_submit(
@@ -342,21 +333,14 @@ def on_submit(
 
     # Re-read on every turn: switching models mid-session takes effect on the
     # next message. Approve/Reject resume with the same session's selection.
-    session.selection = _selection_from_ui(model_spec, judge_spec)
+    session.selection = ModelSelection.from_specs(model_spec, judge_spec)
 
     added = _import_uploads(session, uploads)
     history = history + [{"role": "user", "content": text or f"(uploaded {', '.join(added)})"}]
 
     if not text:  # files only: nothing to run, just confirm the copy
         history = history + [{"role": "assistant", "content": f"Added to /workspace: {', '.join(added)}"}]
-        yield (
-            history,
-            session,
-            gr.update(visible=False),
-            "",
-            gr.update(value=None),
-            _workspace_files(session),
-        )
+        yield _idle(history, session)
         return
 
     prompt = text

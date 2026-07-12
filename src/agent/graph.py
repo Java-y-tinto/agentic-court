@@ -24,7 +24,7 @@ _MAX_ITERATIONS = int(os.getenv("MAX_ITERATIONS", "3"))
 _tribunal = build_tribunal(checkpointer=None)
 
 
-def _tribunal_init(task: str) -> dict:
+def tribunal_init(task: str) -> dict:
     return {
         "task": task,
         "messages": [],
@@ -73,7 +73,7 @@ def delegate(state: AgentState) -> dict:
         if call["name"] == DELEGATE_TOOL_NAME and not handled:
             task = call["args"]["task"]
             logger.info("Delegate — running tribunal for: %s", task)
-            final = _tribunal.invoke(_tribunal_init(task))
+            final = _tribunal.invoke(tribunal_init(task))
             content = _summarize(final)
             handled = True
         else:

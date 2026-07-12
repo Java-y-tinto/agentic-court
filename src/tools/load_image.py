@@ -6,13 +6,12 @@
 # the shared surface, and nothing leaves the host — so AUTO_ALLOW.
 
 import base64
-import os
 from functools import cache
 
 from langchain_core.tools import tool
 
 from src.modules.logger import logger
-from src.modules.models import active_selection, parse_spec
+from src.modules.models import active_selection, ollama_base_url, parse_spec
 from src.modules.sandbox import get_active
 
 _MIME = {
@@ -71,5 +70,4 @@ def vision_tools() -> list:
     provider, model, _ = parse_spec(active_selection().model)
     if provider != "ollama":
         return [load_image]
-    base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-    return [load_image] if _supports_vision(model, base_url) else []
+    return [load_image] if _supports_vision(model, ollama_base_url()) else []

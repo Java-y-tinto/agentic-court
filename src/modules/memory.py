@@ -27,6 +27,7 @@ from uuid import uuid4
 
 from .logger import logger
 from .metrics import emit_memory
+from .models import ollama_base_url
 
 # Cosine-distance ceiling: recalls farther than this are noise, not memories —
 # a novel task should inject nothing rather than garbage.
@@ -55,7 +56,7 @@ class Memory:
         )
 
         embed = embedding_function or OllamaEmbeddingFunction(
-            url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+            url=ollama_base_url(),
             model_name=os.getenv("EMBEDDING_MODEL", "nomic-embed-text"),
         )
         client = chromadb.PersistentClient(path=str(path))

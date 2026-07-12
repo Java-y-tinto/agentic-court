@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import docker
 
-from src.modules.sandbox import _NAME_PREFIX, Sandbox
+from src.modules.sandbox import HARDENING, NAME_PREFIX, Sandbox
 
 
 def time_container(client: docker.DockerClient, image: str, runtime: str) -> float:
@@ -34,18 +34,10 @@ def time_container(client: docker.DockerClient, image: str, runtime: str) -> flo
     container = client.containers.run(
         image,
         command=["sleep", "infinity"],
-        # _NAME_PREFIX so a crashed bench run gets swept at next app startup
-        name=f"{_NAME_PREFIX}bench-{uuid.uuid4().hex[:8]}",
+        # NAME_PREFIX so a crashed bench run gets swept at next app startup
+        name=f"{NAME_PREFIX}bench-{uuid.uuid4().hex[:8]}",
         runtime=runtime,
-        network_mode="none",
-        mem_limit="512m",
-        pids_limit=128,
-        nano_cpus=1_000_000_000,
-        user=f"{os.getuid()}:{os.getgid()}",
-        cap_drop=["ALL"],
-        security_opt=["no-new-privileges"],
-        read_only=True,
-        tmpfs={"/tmp": "size=64m"},
+        **HARDENING,
         detach=True,
     )
     try:
