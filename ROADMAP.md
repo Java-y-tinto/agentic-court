@@ -13,9 +13,13 @@
   `AUTO_DENY` defense-in-depth layer. Egress is the exception to a per-call prompt:
   approving every web search is impractical friction for a day-to-day agent, so web
   search runs host-side under **hard controls** — credential-blind, search-only (no
-  arbitrary URL fetch/POST), per-session rate-limited, and logged — with a hardened
-  system prompt as defense-in-depth against prompt-injected exfiltration, not as the sole
-  control. (Earlier this was an approval gate; the hard-controls model replaced it.)
+  arbitrary URL fetch/POST), and logged — with a hardened system prompt as
+  defense-in-depth against prompt-injected exfiltration, not as the sole control.
+  (Earlier this was an approval gate; the hard-controls model replaced it. The
+  per-session rate limit was also a hard control until 2026-07: it was removed for
+  usability — searches are now unlimited, counted in the status bar, and logged in the
+  egress panel. Worth acknowledging in the thesis: the cap was what bounded repeated-
+  query exfiltration.)
 - **Agent + tribunal, both untrusted.** A conversational agent handles day-to-day work and
   delegates complex or correctness-critical tasks to the tribunal. The agent is *not* a
   trusted supervisor: its tool calls run in the same sandbox and pass through the same
@@ -38,7 +42,7 @@
 - [x] Human-in-the-loop governance with interrupt / approve flow
 - [x] Single governance policy shared by the agent and the tribunal (`src/tools/policy.py`)
 - [x] Tool registry: `run_python`, `run_shell`, `web_search` (superseded — the registry is now discovered per session from the MCP skill servers; see Dynamic MCP tooling under Phase 1)
-- [x] Host-side web search (Tavily backend, pluggable): credential-blind, search-only, per-session rate-limited, logged; `AUTO_ALLOW` under hard controls rather than a per-call approval gate (`src/modules/web_search.py`)
+- [x] Host-side web search (Tavily backend, pluggable): credential-blind, search-only, logged; `AUTO_ALLOW` under hard controls rather than a per-call approval gate (`src/modules/web_search.py`); the per-session rate limit was removed 2026-07 (counted + logged, not capped)
 - [x] Shell-command regex blocklist enforced as `AUTO_DENY` governance rules
 - [x] Structured logging: per-run timestamped files, DEBUG to file / INFO to console
 - [x] Governance phase 1: `PolicyEngine` with per-tool `Rule` lists and `AUTO_ALLOW` / `REQUIRE_APPROVAL` / `AUTO_DENY` verdicts
@@ -46,7 +50,7 @@
 - [x] gVisor runtime (`runsc`) as default; `SANDBOX_RUNTIME=runc` escape hatch for dev
 - [x] Container hardening: non-root user, `cap_drop=ALL`, `no-new-privileges`, read-only rootfs, tmpfs `/tmp`, resource limits
 - [x] Two-phase governance node (interrupts before execution — no double-execution on LangGraph replay)
-- [x] Configurable via env vars: `MODEL`, `OLLAMA_BASE_URL`, `JUDGE_MODEL`, `MAX_ITERATIONS`, `MAX_TOOL_ROUNDS`, `MAX_WEB_SEARCHES`, `SANDBOX_RUNTIME` (plus `TAVILY_API_KEY` and provider API keys in `.env`, host-side only)
+- [x] Configurable via env vars: `MODEL`, `OLLAMA_BASE_URL`, `JUDGE_MODEL`, `MAX_ITERATIONS`, `MAX_TOOL_ROUNDS`, `SANDBOX_RUNTIME` (plus `TAVILY_API_KEY` and provider API keys in `.env`, host-side only)
 - [x] Model factory (`src/modules/models.py`) — every LLM is built from a `provider:model` spec (bare name = local Ollama; OpenAI/Anthropic/Google/Groq/Mistral as opt-in extras, imported lazily). Selection is per-session (same ContextVar pattern as sandbox/web search), judge kept separate, model + judge dropdowns in the Gradio UI
 - [x] Gradio approval-flow UI prototype — chat + Approve/Reject buttons over the same graph, per-session sandbox lifecycle (`app.py`)
 - [x] Test suite: policy engine, blocklist, verdict parsing/routing, agent routing, web search, skill grouping/mounts (`uv run pytest`)
@@ -149,13 +153,26 @@ _Goal: empirical evidence for the thesis_
 
 ---
 
-## Phase 4 — Tauri desktop app
-_Goal: production-quality UI replacing Gradio for the thesis deliverable_
+## Phase 4 — Desktop app (PySide6)
+_Goal: production-quality UI replacing Gradio for the thesis deliverable. Tauri was
+dropped in favor of PySide6: native Qt widgets run in-process with the Python/LangGraph
+backend, so there is no Rust/JS layer and no IPC bridge to the agent (`src/ui/`,
+`uv run python -m src.ui`; mockup in `docs/ui-mockup.html`)_
 
-- [ ] Tauri app (Rust backend + native WebView)
-  - Rust backend manages the Python orchestrator's process lifecycle and streams its events to the UI
-  - Smaller binary and attack surface than Electron — directly relevant for a security-focused project
-  - Replaces Gradio; all UI features carried over (drag-and-drop, approval buttons, symlink-safe output handling)
+- [x] Main window: multi-chat sidebar (blank draft reused, right-click delete with
+  confirm), per-chat workspace panel (drag files in, double-click to export, symlinks
+  skipped), streaming transcript with collapsible tool chips (sandbox/host badge,
+  allowed/approved/blocked status, ✓/✗ result mark), tribunal cards with per-cycle
+  detail, status bar (runtime, search/egress counters, context budget, Stop), log drawer
+- [x] Security surfaces as dialogs: approval (once/session grants, untrusted-content
+  provenance shown), Models (connection manager — Ollama, llama.cpp, KoboldCpp,
+  OpenRouter, generic OpenAI-compatible — hydrating per-role model pickers), Skills,
+  Policy, Memory, Egress, Settings; persisted in `.sentinel-ui.json` (gitignored)
+- [x] Chat polish: Qt-native markdown rendering of assistant messages, typing indicator,
+  working spinner, Send disabled until a model connection exists
+- [x] Tool calls that weak local models emit as fenced JSON / `<tool_call>` text instead
+  of the tool-call API are recovered and routed through governance like real calls
+- [x] Offscreen smoke test: window + every dialog construct without sandbox/model/display
 
 ---
 
@@ -188,27 +205,28 @@ across the container/host boundary, without weakening the egress model_
 
 ---
 
-## Future — Persistent and resumable chats
-_Goal: list past sessions and re-enter one with its conversation — and possibly its
-workspace — intact. Deliberately out of scope for the thesis prototype: it is a whole
-feature (persistence + registry + UI), not a retention tweak, and today's ephemeral
-model is the cleaner security story (the writable host↔agent surface lives exactly as
-long as the session)_
+## Persistent and resumable chats (was Future — now mostly done)
+_Goal: list past sessions and re-enter one with its conversation and workspace intact_
 
-- [ ] **Persistent checkpointer** — replace `MemorySaver` with a durable one (e.g.
-  `SqliteSaver`; the earlier Redis idea was dropped since agents stay in-process) so
-  graph state — conversation, rolling `summary`, pending interrupts — survives restarts
-- [ ] **Session registry + UI** — persist session metadata (id, title, model selection,
-  timestamps); list past chats in the UI and re-enter one, re-creating sandbox and
-  `WebSearch` for the resumed `thread_id`
-- [ ] **Workspace retention policy** — decide per-session whether to keep
-  `workspace/<session_id>/` for resumption. Security caveat to resolve first:
-  re-mounting an old workspace lets agent-written content from a past session (a
-  potential prompt-injection payload) re-enter a future session as raw files —
-  today that class of risk is confined to the memory layer, where recalls are
-  labeled untrusted, size-capped, and similarity-gated. Cheap standalone option:
-  archive outputs to `outputs/<session_id>/` on stop (host-side, never re-mounted),
-  which retains artifacts without touching the security model
+- [x] **Chat store** — transcripts in SQLite (`src/ui/store.py`, `.sentinel-chats.db`,
+  gitignored, stdlib `sqlite3`): user messages stored on send, assistant answers on the
+  final event; chat list + transcripts restored at startup; deleting a chat from the UI
+  removes its rows, container, and workspace
+- [x] **Conversation resume (transcript replay)** — graph state still dies with the
+  process (`MemorySaver`), so a restored chat's stored transcript is replayed as prior
+  messages on its first send; the agent's rolling summarization bounds the cost.
+  Restored chats keep their `workspace/<session_id>` (workspaces persist on stop;
+  deletion is explicit)
+- [ ] **Persistent checkpointer** — replace `MemorySaver` with `SqliteSaver` for true
+  graph-state resume (pending interrupts, rolling `summary`, tool cycles); transcript
+  replay makes this optional rather than blocking
+- [ ] **Workspace retention security caveat — now live behavior, address in thesis** —
+  re-entering an old workspace lets agent-written content from a past session (a
+  potential prompt-injection payload) enter a future session as raw files; elsewhere
+  that risk class is confined to the memory layer, where recalls are labeled untrusted,
+  size-capped, and similarity-gated. Mitigations if needed: archive outputs host-side to
+  `outputs/<session_id>/` instead of re-mounting, or label restored workspaces in the
+  agent prompt
 - [ ] **Deliberate document memory** (alternative to keeping files) — an explicit
   "remember this document" action that summarizes and stores chosen content in
   ChromaDB intentionally; never a shutdown hook that auto-ingests whatever the

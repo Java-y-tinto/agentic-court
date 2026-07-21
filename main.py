@@ -12,7 +12,6 @@ from src.modules.web_search import WebSearch
 
 _WORKSPACE_ROOT = Path(__file__).parent / "workspace"
 _SANDBOX_RUNTIME = os.getenv("SANDBOX_RUNTIME", "runsc")
-_MAX_WEB_SEARCHES = int(os.getenv("MAX_WEB_SEARCHES", "10"))
 
 
 def _drain_interrupts(config: dict) -> dict:
@@ -35,7 +34,7 @@ def _drain_interrupts(config: dict) -> dict:
 
 def main():
     load_dotenv()  # TAVILY_API_KEY etc. stay host-side, never enter the sandbox
-    cleanup_stale_sandboxes(workspace_root=_WORKSPACE_ROOT)
+    cleanup_stale_sandboxes()
     print("SentinelAI — type 'exit' to quit\n")
 
     session_id = str(uuid.uuid4())
@@ -43,7 +42,7 @@ def main():
 
     with (
         Sandbox(session_id, _WORKSPACE_ROOT, runtime=_SANDBOX_RUNTIME) as sandbox,
-        WebSearch(_MAX_WEB_SEARCHES),
+        WebSearch(),
     ):
         print(f"Sandbox workspace: {sandbox.workspace} (mounted at /workspace)\n")
 

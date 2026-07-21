@@ -124,9 +124,15 @@ class SkillSet:
     """The sandbox's dynamic toolbox: one MCP server per skill group, tools
     aggregated behind a single tools()/call_tool() facade."""
 
-    def __init__(self, groups: list[SkillGroup], container_name: str):
+    def __init__(
+        self,
+        groups: list[SkillGroup],
+        container_name: str,
+        skill_env: dict[str, dict[str, str]] | None = None,
+    ):
         self._groups = groups
         self._container_name = container_name
+        self._skill_env = skill_env or {}  # skill file name -> env vars for its server
         self._sessions: list[MCPSession] = []
         self._routes: dict[str, MCPSession] = {}
         self._tools: list[MCPTool] = []
@@ -134,8 +140,12 @@ class SkillSet:
     def start(self) -> None:
         for group in self._groups:
             names = [f.name for f in group.files]
+            env: dict[str, str] = {}
+            for name in names:
+                env.update(self._skill_env.get(name, {}))
+            env_flags = [flag for key, value in env.items() for flag in ("-e", f"{key}={value}")]
             session = MCPSession([
-                "docker", "exec", "-i", self._container_name,
+                "docker", "exec", "-i", *env_flags, self._container_name,
                 str(group.python), f"{CONTAINER_MCP_DIR}/server.py", *names,
             ])
             try:

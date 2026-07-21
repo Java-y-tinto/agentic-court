@@ -92,14 +92,16 @@ def test_backend_failure_degrades_to_noop(tmp_path):
 
 def test_memory_env_off_returns_inert_stub(monkeypatch):
     monkeypatch.setenv("MEMORY", "off")
-    get_memory.cache_clear()
-    try:
-        mem = get_memory()
-        mem.record_solution("task", "output", source="agent")
-        assert mem.recall_solutions("task") == []
-        assert mem.recall_critiques("task") == []
-    finally:
-        get_memory.cache_clear()
+    mem = get_memory()
+    mem.record_solution("task", "output", source="agent")
+    assert mem.recall_solutions("task") == []
+    assert mem.recall_critiques("task") == []
+
+
+def test_memory_toggle_takes_effect_without_restart(monkeypatch):
+    from src.modules.memory import _DisabledMemory
+    monkeypatch.setenv("MEMORY", "off")
+    assert isinstance(get_memory(), _DisabledMemory)  # re-read per call, not cached at import
 
 
 # --- format_recalls -----------------------------------------------------------

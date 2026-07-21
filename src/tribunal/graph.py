@@ -12,25 +12,24 @@ from .state import TribunalState
 # so the worker can research and the inspector can adversarially check its findings.
 _governance = default_governance()
 
-# Hard ceiling on worker ↔ governance round-trips within one cycle. A model that
-# keeps re-issuing the same call (e.g. code with no print, so every result is
-# empty) would otherwise loop forever — observed with qwen2.5, and LangGraph's
-# recursion limit did not intervene. At the cap the cycle is cut to the
-# inspector, which critiques the incomplete work; the verdict path takes over.
-_MAX_TOOL_ROUNDS = int(os.getenv("MAX_TOOL_ROUNDS", "8"))
-
-
 def after_worker(state: TribunalState) -> str:
+    # Hard ceiling on worker ↔ governance round-trips within one cycle. A model
+    # that keeps re-issuing the same call (e.g. code with no print, so every
+    # result is empty) would otherwise loop forever — observed with qwen2.5, and
+    # LangGraph's recursion limit did not intervene. At the cap the cycle is cut
+    # to the inspector, which critiques the incomplete work; the verdict path
+    # takes over. Read per call so a settings change applies without a restart.
+    max_tool_rounds = int(os.getenv("MAX_TOOL_ROUNDS", "8"))
     messages = state.get("messages", [])
     if not (messages and getattr(messages[-1], "tool_calls", None)):
         return "inspector"
     rounds = sum(
         1 for m in messages[state.get("cycle_start", 0):] if getattr(m, "tool_calls", None)
     )
-    if rounds > _MAX_TOOL_ROUNDS:
+    if rounds > max_tool_rounds:
         logger.warning(
             "Worker — tool-round cap (%d) reached this cycle, cutting to inspector",
-            _MAX_TOOL_ROUNDS,
+            max_tool_rounds,
         )
         return "inspector"
     return "governance"

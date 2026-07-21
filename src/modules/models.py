@@ -18,6 +18,8 @@ from urllib.parse import parse_qsl
 
 from langchain_core.language_models.chat_models import BaseChatModel
 
+from .abort import check_abort
+
 # provider -> (integration package, chat class). Imported lazily: only the
 # selected provider's package is needed, and only Ollama's ships by default
 # (the rest are optional extras in pyproject.toml).
@@ -89,12 +91,24 @@ def build_chat_model(spec: str) -> BaseChatModel:
 
 @dataclass(frozen=True)
 class ModelSelection:
-    """The models one session runs on. `model` drives the agent, worker and
-    inspector; `judge` is selected separately to mitigate self-evaluation bias
-    (the same model judging its own output)."""
+    """The models one session runs on. `model` drives the agent; worker and
+    inspector follow it unless overridden per role; `judge` is selected
+    separately to mitigate self-evaluation bias (the same model judging its
+    own output)."""
 
     model: str
     judge: str
+    worker: str = ""  # blank = same as model
+    inspector: str = ""  # blank = same as model
+
+    def for_role(self, role: Role) -> str:
+        if role == "judge":
+            return self.judge
+        if role == "worker":
+            return self.worker or self.model
+        if role == "inspector":
+            return self.inspector or self.model
+        return self.model
 
     @classmethod
     def from_specs(cls, model_spec: str | None, judge_spec: str | None) -> "ModelSelection":
@@ -131,6 +145,8 @@ def use_models(selection: ModelSelection):
 
 def chat_model(role: Role) -> BaseChatModel:
     """The chat model a graph node should use, resolved per call so a session's
-    selection (or a mid-session change) always applies."""
-    selection = active_selection()
-    return build_chat_model(selection.judge if role == "judge" else selection.model)
+    selection (or a mid-session change) always applies. Every graph node calls
+    this right before invoking, which makes it the one choke point for the
+    cooperative run abort."""
+    check_abort()
+    return build_chat_model(active_selection().for_role(role))

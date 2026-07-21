@@ -2,7 +2,9 @@ import pytest
 from langchain_core.messages import AIMessage, ToolMessage
 
 from src.tribunal.agents import parse_verdict
-from src.tribunal.graph import _MAX_TOOL_ROUNDS, after_worker, _route_verdict
+from src.tribunal.graph import after_worker, _route_verdict
+
+_MAX_TOOL_ROUNDS = 8  # the env default after_worker reads per call
 
 
 @pytest.mark.parametrize("text,expected", [

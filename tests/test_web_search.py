@@ -27,13 +27,13 @@ def test_no_results_message():
     assert WebSearch(client=FakeClient([])).search("q") == "No results."
 
 
-def test_rate_limit_enforced():
+def test_searches_counted_and_logged():
     fake = FakeClient(_results(1))
-    web = WebSearch(max_searches=2, client=fake)
-    assert "T0" in web.search("a")
-    assert "T0" in web.search("b")
-    assert "budget exhausted" in web.search("c")
-    assert len(fake.calls) == 2  # the over-budget call never reached the client
+    web = WebSearch(client=fake)
+    web.search("a")
+    web.search("b")
+    assert web.count == 2
+    assert len(web.egress) == 2  # every query lands in the egress log
 
 
 def test_unavailable_without_key(monkeypatch):

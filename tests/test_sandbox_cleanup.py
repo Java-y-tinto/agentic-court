@@ -1,5 +1,6 @@
-# Workspace lifecycle: a session's workspace directory is removed with the
-# session, and the startup sweep clears whatever a hard-killed run left behind.
+# Workspace lifecycle: workspaces persist across sessions (a new chat must
+# never destroy the user's files); removal only happens when explicitly asked,
+# and the startup sweep touches containers, not workspaces.
 
 from docker.errors import DockerException
 
@@ -12,41 +13,45 @@ def _sandbox(monkeypatch, session_id, root):
     return Sandbox(session_id, root)
 
 
-def test_stop_removes_workspace_with_contents(monkeypatch, tmp_path):
+def test_stop_keeps_workspace_by_default(monkeypatch, tmp_path):
     sb = _sandbox(monkeypatch, "sess1", tmp_path)
     sb._workspace.mkdir(parents=True)
     (sb._workspace / "out.txt").write_text("result")
 
     sb.stop()
 
+    assert (sb._workspace / "out.txt").read_text() == "result"
+
+
+def test_explicit_remove_deletes_workspace_with_contents(monkeypatch, tmp_path):
+    sb = _sandbox(monkeypatch, "sess1", tmp_path)
+    sb._workspace.mkdir(parents=True)
+    (sb._workspace / "out.txt").write_text("result")
+
+    sb.stop(remove_workspace=True)
+
     assert not sb._workspace.exists()
 
 
-def test_stop_removes_symlinks_without_following_them(monkeypatch, tmp_path):
+def test_explicit_remove_deletes_symlinks_without_following_them(monkeypatch, tmp_path):
     target = tmp_path / "host-file.txt"
     target.write_text("host data")
     sb = _sandbox(monkeypatch, "sess2", tmp_path / "ws")
     sb._workspace.mkdir(parents=True)
     (sb._workspace / "link").symlink_to(target)
 
-    sb.stop()
+    sb.stop(remove_workspace=True)
 
     assert not sb._workspace.exists()
     assert target.read_text() == "host data"  # the agent-planted link, not its target
 
 
-def test_startup_sweep_removes_leftover_workspaces(monkeypatch, tmp_path):
+def test_startup_sweep_survives_docker_down(monkeypatch):
     def no_docker():
         raise DockerException("unreachable")
 
     monkeypatch.setattr(sandbox_mod.docker, "from_env", no_docker)
-    leftover = tmp_path / "old-session"
-    leftover.mkdir()
-    (leftover / "artifact.txt").write_text("x")
-
-    cleanup_stale_sandboxes(workspace_root=tmp_path)  # docker being down must not stop the sweep
-
-    assert not leftover.exists()
+    cleanup_stale_sandboxes()  # must not raise
 
 
 class _DummyDocker:
@@ -56,14 +61,12 @@ class _DummyDocker:
             return []
 
 
-def test_startup_sweep_skips_symlinked_dirs(monkeypatch, tmp_path):
+def test_startup_sweep_leaves_workspaces_alone(monkeypatch, tmp_path):
     monkeypatch.setattr(sandbox_mod.docker, "from_env", lambda: _DummyDocker())
-    real = tmp_path / "real-dir-outside-root"
-    real.mkdir()
-    root = tmp_path / "workspace"
-    root.mkdir()
-    (root / "planted-link").symlink_to(real)
+    leftover = tmp_path / "old-session"
+    leftover.mkdir()
+    (leftover / "artifact.txt").write_text("x")
 
-    cleanup_stale_sandboxes(workspace_root=root)
+    cleanup_stale_sandboxes()
 
-    assert real.exists()  # never traversed or removed through the link
+    assert (leftover / "artifact.txt").exists()

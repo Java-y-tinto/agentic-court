@@ -103,8 +103,8 @@ def main() -> None:
         os.environ["MEMORY_DIR"] = str(results_dir / f"{stamp}-memory")  # cold store per run
 
     # Imported after the env is settled; get_memory reads it on first call.
-    from src.modules.memory import get_memory
-    get_memory.cache_clear()
+    from src.modules.memory import reset_memory
+    reset_memory()  # cold store per run: drop any store built for a prior MEMORY_DIR
 
     from src.agent.graph import tribunal_init
     from src.modules.metrics import track_run

@@ -18,6 +18,12 @@ logs/
 # Per-session sandbox workspaces
 workspace/
 
+# Desktop UI settings (may hold API keys)
+.sentinel-ui.json
+
+# Desktop UI chat history
+.sentinel-chats.db
+
 # Reference documents
 *.pdf
 

@@ -66,11 +66,11 @@ class SandboxNotActive(RuntimeError):
     pass
 
 
-def cleanup_stale_sandboxes(workspace_root: Path | None = None) -> None:
-    """Remove session containers — and, when `workspace_root` is given, session
-    workspace directories — left over from a previous run (e.g. one killed
-    before it could stop its sandbox). Call at startup only: every entry under
-    the root is stale then, since no session is active yet."""
+def cleanup_stale_sandboxes() -> None:
+    """Remove session containers left over from a previous run (e.g. one killed
+    before it could stop its sandbox). Workspace directories are deliberately
+    NOT swept: workspaces persist across sessions so a new chat never destroys
+    the user's files."""
     try:
         client = docker.from_env()
         stale = client.containers.list(all=True, filters={"name": NAME_PREFIX})
@@ -83,10 +83,6 @@ def cleanup_stale_sandboxes(workspace_root: Path | None = None) -> None:
             logger.info("[Sandbox] Swept stale container %s", container.name)
         except APIError as exc:
             logger.warning("[Sandbox] Failed to remove %s: %s", container.name, exc)
-    if workspace_root is not None and workspace_root.exists():
-        for entry in workspace_root.iterdir():
-            if entry.is_dir() and not entry.is_symlink():
-                _remove_workspace(entry)
 
 
 def _remove_workspace(path: Path) -> None:
@@ -116,11 +112,13 @@ class Sandbox:
         workspace_root: Path,
         image: str = "python:3.13-slim",
         runtime: str = "runsc",
+        skill_env: dict[str, dict[str, str]] | None = None,
     ):
         self._session_id = session_id
         self._workspace = workspace_root / session_id
         self._image = image
         self._runtime = runtime
+        self._skill_env = skill_env or {}
         self._client = docker.from_env()
         self._container = None
         self._skills: SkillSet | None = None
@@ -172,10 +170,13 @@ class Sandbox:
             f"(runtime={self._runtime}, workspace={self._workspace})"
         )
 
-        self._skills = SkillSet(groups, self._container.name)
+        self._skills = SkillSet(groups, self._container.name, skill_env=self._skill_env)
         self._skills.start()
 
-    def stop(self) -> None:
+    def stop(self, *, remove_workspace: bool = False) -> None:
+        """Stop the container. The workspace is kept by default — it survives
+        the session (and app restarts) so a new chat never destroys the user's
+        files; pass remove_workspace=True to discard it explicitly."""
         if self._skills is not None:
             self._skills.stop()
             self._skills = None
@@ -187,9 +188,7 @@ class Sandbox:
                 logger.warning(f"[Sandbox] Failed to remove container: {e}")
             finally:
                 self._container = None
-        # The workspace goes with the session: collect outputs (UI download
-        # panel / CLI) before the session ends.
-        if self._workspace.exists():
+        if remove_workspace and self._workspace.exists():
             _remove_workspace(self._workspace)
 
     @contextmanager

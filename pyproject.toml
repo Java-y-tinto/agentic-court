@@ -11,6 +11,7 @@ dependencies = [
     "langchain-ollama>=1.0.1",
     "langgraph>=1.1.2",
     "mcp>=1.28.1",
+    "pyside6>=6.11.1",
     "python-dotenv>=1.2.2",
     "tavily>=1.1.0",
 ]
