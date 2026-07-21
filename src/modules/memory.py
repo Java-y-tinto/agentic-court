@@ -20,7 +20,6 @@
 import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from functools import cache
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
@@ -46,6 +45,18 @@ class Recalled:
     payload: str  # the past output or critique
     source: str
     distance: float
+
+
+@dataclass(frozen=True)
+class MemoryEntry:
+    """One stored memory, for the UI's memory browser."""
+
+    id: str
+    kind: str  # "solution" | "critique"
+    task: str
+    payload: str
+    source: str
+    at: str
 
 
 class Memory:
@@ -80,6 +91,35 @@ class Memory:
 
     def recall_critiques(self, task: str, k: int = _DEFAULT_K) -> list[Recalled]:
         return self._query(self._critiques, task, k, "critique")
+
+    def entries(self) -> list[MemoryEntry]:
+        """Everything in the store, newest first — the memory browser's data."""
+        out: list[MemoryEntry] = []
+        for collection, kind, payload_key in (
+            (self._solutions, "solution", "output"),
+            (self._critiques, "critique", "critique"),
+        ):
+            try:
+                res = collection.get()
+            except Exception as exc:
+                logger.warning("[Memory] Listing %s failed: %s", collection.name, exc)
+                continue
+            for entry_id, doc, meta in zip(res["ids"], res["documents"], res["metadatas"]):
+                out.append(MemoryEntry(
+                    id=entry_id, kind=kind, task=doc,
+                    payload=str(meta.get(payload_key, "")),
+                    source=str(meta.get("source", "tribunal")),
+                    at=str(meta.get("at", "")),
+                ))
+        return sorted(out, key=lambda e: e.at, reverse=True)
+
+    def delete(self, kind: str, entry_id: str) -> None:
+        collection = self._solutions if kind == "solution" else self._critiques
+        try:
+            collection.delete(ids=[entry_id])
+            logger.info("[Memory] Deleted %s entry %s", kind, entry_id)
+        except Exception as exc:
+            logger.warning("[Memory] Delete from %s failed: %s", collection.name, exc)
 
     def _add(self, collection, task: str, metadata: dict) -> None:
         try:
@@ -129,17 +169,37 @@ class _DisabledMemory:
     def recall_critiques(self, *args, **kwargs) -> list[Recalled]:
         return []
 
+    def entries(self) -> list[MemoryEntry]:
+        return []
 
-@cache
+    def delete(self, *args, **kwargs) -> None:
+        pass
+
+
+_store: "Memory | None" = None
+
+
 def get_memory() -> Memory | _DisabledMemory:
+    """The MEMORY flag is re-read on every call so a UI toggle takes effect
+    without a restart; the ChromaDB store itself is built once and reused (its
+    client is expensive). MEMORY_DIR is read only at first build — call
+    reset_memory() to pick up a new directory."""
+    global _store
     if os.getenv("MEMORY", "on").strip().lower() in ("off", "0", "false"):
-        logger.info("[Memory] Disabled via MEMORY env var")
         return _DisabledMemory()
-    try:
-        return Memory(Path(os.getenv("MEMORY_DIR", ".memory")))
-    except Exception as exc:
-        logger.warning("[Memory] Init failed, running without memory: %s", exc)
-        return _DisabledMemory()
+    if _store is None:
+        try:
+            _store = Memory(Path(os.getenv("MEMORY_DIR", ".memory")))
+        except Exception as exc:
+            logger.warning("[Memory] Init failed, running without memory: %s", exc)
+            return _DisabledMemory()
+    return _store
+
+
+def reset_memory() -> None:
+    """Drop the cached store (test hook, and after a MEMORY_DIR change)."""
+    global _store
+    _store = None
 
 
 def format_recalls(recalls: list[Recalled], payload_label: str) -> str:

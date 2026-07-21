@@ -1,15 +1,37 @@
 # Host-side web search. Boundary tools execute in the governance layer, never in
 # the sandbox, so the API key stays on the host (credential blindness). Egress is
-# bounded here by hard controls — search-only, rate-limited, logged — rather than
-# by a per-call approval prompt. The backend is pluggable (Tavily today; SearXNG
+# bounded here by hard controls — search-only, logged — rather than by a
+# per-call approval prompt. The backend is pluggable (Tavily today; SearXNG
 # or DuckDuckGo are drop-in replacements behind SearchClient).
 
 import os
 from contextlib import contextmanager
 from contextvars import ContextVar
+from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Protocol
 
 from .logger import logger
+
+# The only network destination web search talks to (Tavily backend).
+TAVILY_HOST = "api.tavily.com"
+
+# Soft egress signal. The hard per-session cap was removed for usability, so
+# there is no longer anything bounding repeated-query exfiltration; past this
+# many searches the UI flags the counter and a warning is logged once. It is
+# detective, not preventive — surfacing the pattern, not blocking it.
+# ponytail: soft warn only; reinstate a hard cap if exfil risk outweighs UX.
+SEARCH_WARN_THRESHOLD = 20
+
+
+@dataclass(frozen=True)
+class EgressEvent:
+    """One thing that left the machine: when, through which tool, to where."""
+
+    at: str  # HH:MM:SS
+    tool: str
+    dest: str
+    what: str
 
 
 class SearchClient(Protocol):
@@ -40,35 +62,47 @@ class WebSearch:
 
     def __init__(
         self,
-        max_searches: int = 10,
         *,
         client: SearchClient | None = None,
         max_results: int = 5,
     ):
-        self._max_searches = max_searches
         self._max_results = max_results
         self._count = 0
         self._client = client if client is not None else _build_tavily_client()
+        self.egress: list[EgressEvent] = []  # everything that left the machine
+        self.taint: str = ""  # where untrusted external content entered, if anywhere
+
+    @property
+    def count(self) -> int:
+        return self._count
 
     def search(self, query: str) -> str:
         if self._client is None:
             return "Web search is unavailable: TAVILY_API_KEY is not configured."
-        if self._count >= self._max_searches:
-            return f"Web search budget exhausted ({self._max_searches} searches per session)."
         self._count += 1
-        logger.info("[WebSearch] (%d/%d) query=%r", self._count, self._max_searches, query)
+        logger.info("[WebSearch] (%d) query=%r", self._count, query)
+        if self._count == SEARCH_WARN_THRESHOLD:
+            logger.warning(
+                "[WebSearch] %d searches this session — high egress volume, "
+                "check for repeated-query exfiltration", self._count,
+            )
+        self.egress.append(EgressEvent(
+            at=datetime.now().strftime("%H:%M:%S"),
+            tool="web_search", dest=TAVILY_HOST, what=f"query {query!r}",
+        ))
         try:
             response = self._client.search(query, max_results=self._max_results)
         except Exception as exc:  # external API boundary
             logger.warning("[WebSearch] query failed: %s", exc)
             return f"Web search failed: {exc}"
+        self.taint = f"web_search ({TAVILY_HOST})"
         return _format_results(response)
 
     @contextmanager
     def activate(self):
         """Bind this web-search session as active for the current context. For
         server/UI use, where ContextVars don't cross threads: create once per
-        session (the search budget is per-instance), activate() around each
+        session (the search counter is per-instance), activate() around each
         request."""
         token = _active.set(self)
         try:

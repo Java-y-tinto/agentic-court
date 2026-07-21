@@ -15,8 +15,6 @@ from .tools import DELEGATE_TOOL_NAME
 # The agent and the delegated tribunal share one governance (the same policy).
 _governance = default_governance()
 
-_MAX_ITERATIONS = int(os.getenv("MAX_ITERATIONS", "3"))
-
 # The tribunal as an embeddable subgraph: no checkpointer of its own, so it
 # inherits this graph's checkpointer and its governance interrupts surface and
 # resume at the top level. It runs in the same active sandbox session as the
@@ -32,7 +30,9 @@ def tribunal_init(task: str) -> dict:
         "inspector_critique": "",
         "judge_verdict": "",
         "iterations": 0,
-        "max_iterations": _MAX_ITERATIONS,
+        # Read per delegation, not at import, so a settings change applies to
+        # the next run without a restart.
+        "max_iterations": int(os.getenv("MAX_ITERATIONS", "3")),
         "cycle_start": 0,
         "memory_context": "",
     }

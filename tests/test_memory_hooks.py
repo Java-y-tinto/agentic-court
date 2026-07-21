@@ -160,7 +160,7 @@ def test_agent_compresses_old_turns_over_budget(monkeypatch):
     mem = FakeMemory()
     llm = FakeLLM("the summary", "new answer")  # first invoke summarizes, second answers
     _patch_agent(monkeypatch, mem, llm)
-    monkeypatch.setattr(aagent, "_MAX_CONTEXT_TOKENS", 10)
+    monkeypatch.setenv("MAX_CONTEXT_TOKENS", "10")
     messages = [
         HumanMessage(content="first question " + "x" * 100, id="h1"),
         AIMessage(content="first answer " + "y" * 100, id="a1"),

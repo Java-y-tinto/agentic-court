@@ -46,7 +46,6 @@ load_dotenv()  # TAVILY_API_KEY etc. stay host-side, never enter the sandbox
 
 _WORKSPACE_ROOT = Path(__file__).parent / "workspace"
 _SANDBOX_RUNTIME = os.getenv("SANDBOX_RUNTIME", "runsc")
-_MAX_WEB_SEARCHES = int(os.getenv("MAX_WEB_SEARCHES", "10"))
 
 # Step contents are for orientation, not archival — long tool output stays in the
 # graph state; the chat shows enough to follow along.
@@ -59,7 +58,7 @@ _live_sessions: set["Session"] = set()
 
 
 class Session:
-    """One browser session: a live sandbox, a web-search budget, and a graph thread
+    """One browser session: a live sandbox, a web-search session, and a graph thread
     keyed by the same id. Created lazily on the first message; closed via the
     gr.State delete_callback when Gradio drops the session."""
 
@@ -67,7 +66,7 @@ class Session:
         self.id = str(uuid.uuid4())
         self.config = {"configurable": {"thread_id": self.id}}
         self.sandbox = Sandbox(self.id, _WORKSPACE_ROOT, runtime=_SANDBOX_RUNTIME)
-        self.web_search = WebSearch(_MAX_WEB_SEARCHES)
+        self.web_search = WebSearch()
         self.selection = default_selection()  # updated from the UI on each submit
         self.sandbox.start()
         _live_sessions.add(self)
@@ -415,8 +414,8 @@ def build_ui() -> gr.Blocks:
 
 
 if __name__ == "__main__":
-    # Clear any containers and session workspaces a previous run left behind
-    cleanup_stale_sandboxes(workspace_root=_WORKSPACE_ROOT)
+    # Clear any containers a previous run left behind (workspaces persist)
+    cleanup_stale_sandboxes()
     atexit.register(_shutdown)
     signal.signal(signal.SIGTERM, _handle_sigterm)
     build_ui().launch()

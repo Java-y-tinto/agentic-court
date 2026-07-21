@@ -1,4 +1,6 @@
+import json
 import os
+import re
 
 from langchain_core.messages import RemoveMessage
 
@@ -45,7 +47,9 @@ _AGENT_SYSTEM = (
 # Rough transcript budget (~4 chars/token heuristic — exact counts are
 # model-specific). Above it, turns before the current one are folded into a
 # rolling summary so the conversation can grow without eating the window.
-_MAX_CONTEXT_TOKENS = int(os.getenv("MAX_CONTEXT_TOKENS", "8000"))
+# Read per call so a settings change applies without a restart.
+def _max_context_tokens() -> int:
+    return int(os.getenv("MAX_CONTEXT_TOKENS", "8000"))
 
 _SUMMARIZE_SYSTEM = (
     "Compress the following conversation into a concise briefing for the "
@@ -53,6 +57,31 @@ _SUMMARIZE_SYSTEM = (
     "was done and its outcome, key facts and values, file paths in /workspace, "
     "and any unresolved threads. Plain text, no preamble."
 )
+
+
+# Fenced ```json blocks and qwen-style <tool_call> tags, the two shapes local
+# models fall back to when they try to call several tools in one turn.
+_CALL_BLOCK_RE = re.compile(r"```(?:json)?\s*(.*?)```|<tool_call>(.*?)</tool_call>", re.S)
+
+
+def _recover_tool_calls(content: str, tool_names: set[str]) -> list[dict]:
+    """Tool calls a model wrote as markdown/tagged JSON in its message text
+    instead of the tool-call API. Only calls naming a real tool are recovered;
+    anything else stays plain text."""
+    calls: list[dict] = []
+    for match in _CALL_BLOCK_RE.finditer(content):
+        try:
+            data = json.loads((match.group(1) or match.group(2)).strip())
+        except json.JSONDecodeError:
+            continue
+        for item in data if isinstance(data, list) else [data]:
+            if not isinstance(item, dict):
+                continue
+            args = item.get("arguments") or item.get("args") or item.get("parameters")
+            if item.get("name") in tool_names and isinstance(args, dict):
+                calls.append({"name": item["name"], "args": args,
+                              "id": f"recovered_{len(calls)}", "type": "tool_call"})
+    return calls
 
 
 def _text(content) -> str:
@@ -97,7 +126,7 @@ def agent(state: AgentState) -> dict:
     # The cut is at the last human message, so an in-flight tool cycle is never
     # split from its AIMessage.
     removals: list[RemoveMessage] = []
-    if _estimate_tokens(messages) > _MAX_CONTEXT_TOKENS:
+    if _estimate_tokens(messages) > _max_context_tokens():
         cut = _last_human_index(messages)
         if cut:
             summary = _summarize(summary, messages[:cut])
@@ -124,6 +153,12 @@ def agent(state: AgentState) -> dict:
     llm_messages += messages
 
     response = timed_invoke("agent", chat_model("agent").bind_tools(tools), llm_messages)
+    if not getattr(response, "tool_calls", None):
+        names = {t["name"] if isinstance(t, dict) else t.name for t in tools}
+        recovered = _recover_tool_calls(_text(response.content), names)
+        if recovered:
+            response.tool_calls = recovered
+            logger.info("Agent — recovered %d tool call(s) from message text", len(recovered))
     if getattr(response, "tool_calls", None):
         logger.info("Agent — requested %d tool call(s)", len(response.tool_calls))
     else:
