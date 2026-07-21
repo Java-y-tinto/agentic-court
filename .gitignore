@@ -32,3 +32,8 @@ CLAUDE.md
 .skill-envs/
 .memory/
 results/
+
+docs
+.python-version
+
+*.yml
