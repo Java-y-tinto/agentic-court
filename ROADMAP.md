@@ -52,7 +52,7 @@
 - [x] Two-phase governance node (interrupts before execution — no double-execution on LangGraph replay)
 - [x] Configurable via env vars: `MODEL`, `OLLAMA_BASE_URL`, `JUDGE_MODEL`, `MAX_ITERATIONS`, `MAX_TOOL_ROUNDS`, `SANDBOX_RUNTIME` (plus `TAVILY_API_KEY` and provider API keys in `.env`, host-side only)
 - [x] Model factory (`src/modules/models.py`) — every LLM is built from a `provider:model` spec (bare name = local Ollama; OpenAI/Anthropic/Google/Groq/Mistral as opt-in extras, imported lazily). Selection is per-session (same ContextVar pattern as sandbox/web search), judge kept separate, model + judge dropdowns in the Gradio UI
-- [x] Gradio approval-flow UI prototype — chat + Approve/Reject buttons over the same graph, per-session sandbox lifecycle (`app.py`)
+- [x] Gradio approval-flow UI prototype — chat + Approve/Reject buttons over the same graph, per-session sandbox lifecycle (`gradio_prototype.py`; superseded by the PySide6 desktop app, Phase 4)
 - [x] Test suite: policy engine, blocklist, verdict parsing/routing, agent routing, web search, skill grouping/mounts (`uv run pytest`)
 
 ---
