@@ -1,0 +1,3 @@
+task_id,tier,condition,rep,model,judge,wall_seconds,cycles,verdicts,final_verdict,tool_calls,tool_breakdown,denied,memory_recalls,memory_records,passed,error
+fizzbuzz-16,simple,tribunal,0,qwen2.5?temperature=0.2,qwen2.5?temperature=0.2,38.827,3,retry|retry|retry,retry,18,run_python:10|write_file:8,0,0,0,False,
+fizzbuzz-16,simple,single,0,qwen2.5?temperature=0.2,qwen2.5?temperature=0.2,3.246,1,,,2,run_python:1|write_file:1,0,0,0,True,

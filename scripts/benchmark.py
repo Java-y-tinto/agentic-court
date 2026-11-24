@@ -21,6 +21,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import sys
 import uuid
 from datetime import datetime
@@ -55,7 +56,15 @@ def _outcome(verdicts: list[str]) -> str:
     return "accept" if verdicts[-1] == "accept" else "escalate"
 
 
-def build_single_agent():
+class OfflineSearch:
+    """Search double: no benchmark task needs the web, and results must not depend
+    on what a live engine returns on the day of the run."""
+
+    def search(self, query: str, **_kwargs) -> dict:
+        return {"results": []}
+
+
+def build_single_agent(checkpointer=None):
     """The baseline: same model, same tools, same governance and tool-round cap
     as the tribunal worker — but no inspector/judge loop. One worker cycle;
     where the tribunal would hand off to the inspector, this graph ends."""
@@ -70,7 +79,7 @@ def build_single_agent():
     graph.add_edge(START, "worker")
     graph.add_conditional_edges("worker", after_worker, {"governance": "governance", "inspector": END})
     graph.add_edge("governance", "worker")
-    return graph.compile()
+    return graph.compile(checkpointer=checkpointer)
 
 
 def _grade(task: Task, workspace: Path, output: str) -> bool | None:
@@ -108,14 +117,13 @@ def main() -> None:
 
     from src.agent.graph import tribunal_init
     from src.modules.metrics import track_run
-    from src.modules.models import ModelSelection, use_models
+    from src.modules.models import ModelSelection, redact_spec, use_models
     from src.modules.sandbox import Sandbox, cleanup_stale_sandboxes
     from src.modules.web_search import WebSearch
     from src.tribunal.graph import build as build_tribunal
 
     selection = ModelSelection.from_specs(args.model, args.judge)
     runtime = os.getenv("SANDBOX_RUNTIME", "runsc")
-    max_searches = int(os.getenv("MAX_WEB_SEARCHES", "10"))
 
     wanted = {t.strip() for t in args.tasks.split(",") if t.strip()}
     tasks = [t for t in TASKS if not wanted or t.id in wanted]
@@ -127,13 +135,13 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"Unknown condition(s) {unknown}; known: {sorted(graphs)}")
 
-    cleanup_stale_sandboxes(workspace_root=_ROOT / "workspace")
+    cleanup_stale_sandboxes()
 
     csv_path = results_dir / f"{stamp}.csv"
     jsonl_path = results_dir / f"{stamp}.jsonl"
     total = len(tasks) * len(conditions) * args.reps
     done = 0
-    print(f"{total} runs → {csv_path}  (model={selection.model} judge={selection.judge} memory={args.memory})")
+    print(f"{total} runs → {csv_path}  (model={redact_spec(selection.model)} judge={redact_spec(selection.judge)} memory={args.memory})")
 
     with open(csv_path, "w", newline="") as csv_file, open(jsonl_path, "w") as jsonl_file:
         writer = csv.DictWriter(csv_file, fieldnames=_FIELDS)
@@ -144,7 +152,7 @@ def main() -> None:
                 for condition in conditions:
                     for rep in range(args.reps):
                         labels = dict(task_id=task.id, tier=task.tier, condition=condition,
-                                      rep=rep, model=selection.model, judge=selection.judge)
+                                      rep=rep, model=redact_spec(selection.model), judge=redact_spec(selection.judge))
                         output, passed, error = "", None, ""
                         # What the model legitimately saw — numbers in the answer
                         # must come from here to count as grounded.
@@ -152,7 +160,7 @@ def main() -> None:
                         session_id = f"bench-{uuid.uuid4().hex[:8]}"
                         with (
                             Sandbox(session_id, _ROOT / "workspace", runtime=runtime) as sandbox,
-                            WebSearch(max_searches),
+                            WebSearch(client=OfflineSearch()),
                             track_run(**labels) as metrics,
                         ):
                             try:
@@ -161,11 +169,11 @@ def main() -> None:
                                 grounding_sources += [str(final.get("memory_context") or ""),
                                                       *(str(m.content) for m in final.get("messages", [])
                                                         if getattr(m, "type", None) == "tool")]
-                                # Grade inside the sandbox context: stop() deletes the workspace
                                 passed = _grade(task, sandbox.workspace, output)
                             except Exception as exc:  # a flaky run must not kill the batch
                                 error = f"{type(exc).__name__}: {exc}"
 
+                        shutil.rmtree(_ROOT / "workspace" / session_id, ignore_errors=True)
                         outcome = _outcome(metrics.verdicts)
                         claims, ungrounded = numeric_grounding(output, grounding_sources)
                         row = {**metrics.as_row(), "outcome": outcome,

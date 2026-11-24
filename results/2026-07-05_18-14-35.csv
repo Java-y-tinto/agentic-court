@@ -1,0 +1,2 @@
+task_id,tier,condition,rep,model,judge,wall_seconds,cycles,verdicts,final_verdict,outcome,tool_calls,tool_breakdown,denied,memory_recalls,memory_records,passed,error
+sum-primes-1000,simple,single,0,qwen2.5,qwen2.5,2.137,1,,,,1,run_python:1,0,0,0,True,

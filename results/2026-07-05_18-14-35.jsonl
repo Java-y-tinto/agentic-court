@@ -1,0 +1,1 @@
+{"task_id": "sum-primes-1000", "tier": "simple", "condition": "single", "rep": 0, "model": "qwen2.5", "judge": "qwen2.5", "output": "The sum of all prime numbers below 1000 is 76127.", "error": ""}

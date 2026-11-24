@@ -26,7 +26,7 @@ from uuid import uuid4
 
 from .logger import logger
 from .metrics import emit_memory
-from .models import ollama_base_url
+from .models import ollama_base_url, redact_spec
 
 # Cosine-distance ceiling: recalls farther than this are noise, not memories —
 # a novel task should inject nothing rather than garbage.
@@ -80,7 +80,7 @@ class Memory:
 
     def record_solution(self, task: str, output: str, *, source: Source, model: str = "", iterations: int = 0) -> None:
         self._add(self._solutions, task, {
-            "output": output, "source": source, "model": model, "iterations": iterations,
+            "output": output, "source": source, "model": redact_spec(model), "iterations": iterations,
         })
 
     def record_critique(self, task: str, critique: str, verdict: str) -> None:
@@ -213,10 +213,11 @@ def format_recalls(recalls: list[Recalled], payload_label: str) -> str:
     ]
     for i, r in enumerate(recalls, 1):
         label = payload_label + (" (from unvetted agent run)" if r.source == "agent" else "")
-        payload = r.payload
-        if len(payload) > _MAX_PAYLOAD_CHARS:
-            payload = payload[:_MAX_PAYLOAD_CHARS] + " …[truncated]"
-        lines.append(f"{i}. Past task: {r.task}")
+        payload, task = (
+            text if len(text) <= _MAX_PAYLOAD_CHARS else text[:_MAX_PAYLOAD_CHARS] + " …[truncated]"
+            for text in (r.payload, r.task)
+        )
+        lines.append(f"{i}. Past task: {task}")
         lines.append(f"   {label}: {payload}")
     lines.append("[END MEMORY]")
     return "\n".join(lines)

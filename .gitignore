@@ -31,9 +31,13 @@ workspace/
 CLAUDE.md
 .skill-envs/
 .memory/
-results/
+# results/
 
-docs
+# docs
 .python-version
 
 *.yml
+
+.vscode
+
+*.docx

@@ -71,6 +71,10 @@ QLineEdit, QSpinBox, QComboBox {{ background: {PANEL3}; border: 1px solid {BORDE
   border-radius: 8px; padding: 7px 10px; color: {TEXT}; }}
 QLineEdit:focus, QSpinBox:focus, QComboBox:focus {{ border: 1px solid rgba(63,208,176,115); }}
 QLineEdit:disabled {{ color: {FAINT}; }}
+QPlainTextEdit[cls="composer-input"] {{ background: {PANEL3}; border: 1px solid {BORDER};
+  border-radius: 8px; padding: 3px 6px; color: {TEXT}; }}
+QPlainTextEdit[cls="composer-input"]:focus {{ border: 1px solid rgba(63,208,176,115); }}
+QPlainTextEdit[cls="composer-input"]:disabled {{ color: {FAINT}; }}
 QComboBox QAbstractItemView {{ background: {PANEL3}; color: {TEXT};
   selection-background-color: {ACCENT_DIM}; selection-color: {ACCENT}; border: 1px solid {BORDER}; }}
 
@@ -84,7 +88,8 @@ QListWidget::item:selected {{ background: {ACCENT_DIM}; color: {ACCENT}; }}
 QScrollArea {{ background: {BG}; border: none; }}
 QWidget[cls="transcript"] {{ background: {BG}; }}
 QLabel[cls="role"] {{ color: {FAINT}; font-size: 11px; font-weight: 700; letter-spacing: 1px; }}
-QLabel[cls="role-user"] {{ color: {ACCENT}; font-size: 11px; font-weight: 700; letter-spacing: 1px; }}
+QLabel[cls="bubble-user"] {{ background: {PANEL3}; border: 1px solid {BORDER}; border-radius: 14px;
+  padding: 9px 14px; }}
 QFrame[cls="chip"] {{ background: {PANEL2}; border: 1px solid {BORDER_STRONG}; border-radius: 10px; }}
 QFrame[cls="tribunal"] {{ background: {PANEL2}; border: 1px solid rgba(63,208,176,77); border-radius: 12px; }}
 QToolButton {{ background: transparent; border: none; color: {TEXT}; padding: 6px 10px; }}

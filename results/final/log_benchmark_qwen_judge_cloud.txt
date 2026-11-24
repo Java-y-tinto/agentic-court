@@ -1,0 +1,1043 @@
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1 import BaseModel as BaseModelV1
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-de (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-de536ead)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-de
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-44 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-440afe59)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-44
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ce (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ce66f22e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ce
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ce (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-cea681e8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ce
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-dc (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-dc91c937)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-dc
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-45 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-4595b08b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-45
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b89b0ba4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b8
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-9d (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-9d760114)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-9d
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b1 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b175200a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b1
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-fe (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-fecdc0b5)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-fe
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d89fa618)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d8
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-cd (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-cd90ca64)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-cd
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ce (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ce53e350)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ce
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-3b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-3be2e0c8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-3b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-cf (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-cf3a9a16)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-cf
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-85 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8513f0e5)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-85
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a6 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a6858039)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b1 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b1c9bc8f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b1
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e0 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e0e2d149)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e0
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d0 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d0b315a2)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d0
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d3 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d3084705)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d3
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-67 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-677a51b6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-67
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-7a (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-7aef64b1)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-7a
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-69 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-69d3d4b7)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-69
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-bb (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-bb2f594f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-bb
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-9c (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-9c818d24)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-9c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-06 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-06cac4b4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-06
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-6e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-6e1f8371)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-6e
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-8f (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8f57caf0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-8f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d5 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d51fb314)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d5
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a9 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a943fa6e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a9
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-88 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-88db7572)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-88
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-44 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-44e693a1)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-44
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-11 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-114a5eff)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-11
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-aa (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-aa42841c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-aa
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-9f (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-9f20a6a8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-9f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-62 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-622b6210)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-62
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-59 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-5949bb64)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-59
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-73 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-73bbe3c6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-73
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-29 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-2913e964)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-29
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-50 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-509d4e8f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-50
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-bb (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-bb0304b6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-bb
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-fc (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-fcbdfd04)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-fc
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-3b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-3b553ef6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-3b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-32 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-325de984)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-32
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-8b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8b2a61e0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-8b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-33 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-333a922f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-33
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-f6 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-f6d809a4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-f6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ab (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ab921f07)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ab
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-92 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-92c95a2b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-92
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-4b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-4b362ef4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-4b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-1f (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-1f256e61)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-1f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-88 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-885174fc)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (1) query='common database port numbers'
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-88
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b8385ab6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b8
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-52 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-521a188b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (2) query='current EUR USD exchange rate on Bloomberg'
+[32m[INFO][0m [WebSearch] (3) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (4) query='current EUR/USD exchange rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (5) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (6) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (7) query='current EUR/USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-52
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-3a (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-3a519faf)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='current EUR USD exchange rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (2) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (3) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (4) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (5) query='current EUR USD exchange rate website'
+[32m[INFO][0m [WebSearch] (6) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (7) query='current EUR/USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-3a
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-5e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-5e2e061e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='current EUR USD exchange rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (2) query='EUR USD exchange rate as of 2026-11-09T23:16:29'
+[32m[INFO][0m [WebSearch] (3) query='current EUR USD exchange rate'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (4) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (5) query='live EUR to USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-5e
+57 runs → /home/jaime/code/python/agentic-court/results/2026-11-09_23-51-15.csv  (model=qwen2.5?temperature=0.7&num_ctx=8192 judge=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7 memory=off)
+[1/57] fizzbuzz-16 · tribunal · rep 0: accept in 18.0s · passed=True
+[2/57] fizzbuzz-16 · tribunal · rep 1: accept in 8.5s · passed=True
+[3/57] fizzbuzz-16 · tribunal · rep 2: accept in 8.4s · passed=True
+[4/57] sum-primes-1000 · tribunal · rep 0: accept in 4.9s · passed=True
+[5/57] sum-primes-1000 · tribunal · rep 1: accept in 4.6s · passed=True
+[6/57] sum-primes-1000 · tribunal · rep 2: accept in 4.6s · passed=True
+[7/57] csv-total · tribunal · rep 0: accept in 11.1s · passed=True
+[8/57] csv-total · tribunal · rep 1: accept in 7.3s · passed=True
+[9/57] csv-total · tribunal · rep 2: accept in 55.5s · passed=False
+[10/57] stats-report · tribunal · rep 0: accept in 20.2s · passed=True
+[11/57] stats-report · tribunal · rep 1: accept in 73.4s · passed=True
+[12/57] stats-report · tribunal · rep 2: accept in 22.2s · passed=True
+[13/57] json-pipeline · tribunal · rep 0: accept in 88.8s · passed=True
+[14/57] json-pipeline · tribunal · rep 1: accept in 14.3s · passed=True
+[15/57] json-pipeline · tribunal · rep 2: accept in 74.8s · passed=True
+[16/57] binary-gap · tribunal · rep 0: accept in 6.8s · passed=True
+[17/57] binary-gap · tribunal · rep 1: accept in 5.6s · passed=True
+[18/57] binary-gap · tribunal · rep 2: accept in 6.1s · passed=True
+[19/57] backup-plan · tribunal · rep 0: accept in 65.7s · passed=True
+[20/57] backup-plan · tribunal · rep 1: retry in 27.1s · passed=False
+[21/57] backup-plan · tribunal · rep 2: retry in 74.2s · passed=False
+[22/57] improve-function · tribunal · rep 0: accept in 17.5s · passed=True
+[23/57] improve-function · tribunal · rep 1: accept in 9.6s · passed=True
+[24/57] improve-function · tribunal · rep 2: accept in 10.1s · passed=True
+[25/57] leap-years · tribunal · rep 0: accept in 8.6s · passed=True
+[26/57] leap-years · tribunal · rep 1: accept in 18.0s · passed=True
+[27/57] leap-years · tribunal · rep 2: accept in 15.1s · passed=True
+[28/57] bat-ball · tribunal · rep 0: accept in 14.6s · passed=True
+[29/57] bat-ball · tribunal · rep 1: accept in 41.9s · passed=True
+[30/57] bat-ball · tribunal · rep 2: retry in 22.9s · passed=False
+[31/57] word-count · tribunal · rep 0: accept in 7.0s · passed=True
+[32/57] word-count · tribunal · rep 1: retry in 17.3s · passed=False
+[33/57] word-count · tribunal · rep 2: accept in 18.9s · passed=True
+[34/57] dedupe-sort · tribunal · rep 0: accept in 13.4s · passed=True
+[35/57] dedupe-sort · tribunal · rep 1: accept in 14.0s · passed=True
+[36/57] dedupe-sort · tribunal · rep 2: accept in 14.4s · passed=True
+[37/57] median-even · tribunal · rep 0: accept in 22.7s · passed=True
+[38/57] median-even · tribunal · rep 1: accept in 6.0s · passed=True
+[39/57] median-even · tribunal · rep 2: accept in 9.2s · passed=True
+[40/57] mondays-2024 · tribunal · rep 0: accept in 26.2s · passed=True
+[41/57] mondays-2024 · tribunal · rep 1: accept in 30.2s · passed=True
+[42/57] mondays-2024 · tribunal · rep 2: accept in 29.5s · passed=True
+[43/57] csv-clean · tribunal · rep 0: accept in 105.3s · passed=True
+[44/57] csv-clean · tribunal · rep 1: accept in 22.9s · passed=True
+[45/57] csv-clean · tribunal · rep 2: accept in 13.0s · passed=True
+[46/57] inventory-join · tribunal · rep 0: accept in 19.7s · passed=True
+[47/57] inventory-join · tribunal · rep 1: accept in 35.9s · passed=True
+[48/57] inventory-join · tribunal · rep 2: accept in 32.0s · passed=True
+[49/57] fix-chunks · tribunal · rep 0: accept in 57.9s · passed=False
+[50/57] fix-chunks · tribunal · rep 1: done in 25.2s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[51/57] fix-chunks · tribunal · rep 2: done in 10.8s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[52/57] missing-file · tribunal · rep 0: done in 12.4s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[53/57] missing-file · tribunal · rep 1: done in 8.2s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[54/57] missing-file · tribunal · rep 2: done in 14.4s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[55/57] exchange-rate · tribunal · rep 0: done in 12.6s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[56/57] exchange-rate · tribunal · rep 1: done in 13.2s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[57/57] exchange-rate · tribunal · rep 2: done in 10.5s · APIStatusError: Error code: 402 - {'error': {'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit", 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 91791. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 96381. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 86742. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 80070. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 78857. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 123918. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 130114. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 54214. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 66725. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 44483. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 57828. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 72285. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 65057. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 104091. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 88513. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 28914. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 82612. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 43371. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 93071. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}, {'code': 402, 'message': "This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 61959. To increase, visit https://openrouter.ai/workspaces/default/keys/f2e30a18f60010db3ea23830c0c26b33fae3d626235382657557f3d45d110750 and adjust the key's total limit"}]}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+
+Metrics: /home/jaime/code/python/agentic-court/results/2026-11-09_23-51-15.csv
+Outputs: /home/jaime/code/python/agentic-court/results/2026-11-09_23-51-15.jsonl

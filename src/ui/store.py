@@ -26,6 +26,11 @@ class ChatStore:
     def add_message(self, chat_id: str, role: str, text: str) -> None:
         self._db.execute("INSERT INTO messages VALUES (?, ?, ?)", (chat_id, role, text))
 
+    def drop_last(self, chat_id: str, role: str) -> None:
+        self._db.execute(
+            "DELETE FROM messages WHERE rowid = (SELECT MAX(rowid) FROM messages "
+            "WHERE chat_id = ? AND role = ?)", (chat_id, role))
+
     def delete_chat(self, chat_id: str) -> None:
         self._db.execute("DELETE FROM messages WHERE chat_id = ?", (chat_id,))
         self._db.execute("DELETE FROM chats WHERE id = ?", (chat_id,))

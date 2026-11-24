@@ -13,6 +13,7 @@
 import argparse
 import math
 import os
+import shutil
 import statistics
 import sys
 import tempfile
@@ -53,8 +54,34 @@ def time_session(workspace_root: Path, runtime: str) -> float:
     start = time.perf_counter()
     sandbox.start()
     elapsed = time.perf_counter() - start
-    sandbox.stop()
+    sandbox.stop(remove_workspace=True)
     return elapsed
+
+
+_CPU_LOAD = "print(sum(i * i for i in range(3_000_000)))"
+_FILE_LOAD = (
+    "import os\n"
+    "for i in range(500):\n"
+    "    with open(f'/workspace/f{i}', 'w') as f: f.write('x' * 4096)\n"
+    "for i in range(500):\n"
+    "    os.remove(f'/workspace/f{i}')\n"
+    "print('ok')"
+)
+
+
+def time_tool_calls(workspace_root: Path, runtime: str, runs: int) -> dict[str, list[float]]:
+    """Per-call cost seen by the agent, through the real MCP path: an empty call
+    (round trip + interpreter start), a CPU-bound load and a file-heavy load."""
+    samples: dict[str, list[float]] = {"tool empty": [], "tool cpu": [], "tool files": []}
+    loads = {"tool empty": "print(1)", "tool cpu": _CPU_LOAD, "tool files": _FILE_LOAD}
+    with Sandbox(session_id=uuid.uuid4().hex, workspace_root=workspace_root, runtime=runtime) as sandbox:
+        for label, code in loads.items():
+            for _ in range(runs):
+                start = time.perf_counter()
+                sandbox.skills.call_tool("run_python", {"code": code})
+                samples[label].append(time.perf_counter() - start)
+    shutil.rmtree(sandbox.workspace, ignore_errors=True)
+    return samples
 
 
 def summarize(label: str, samples: list[float]) -> None:
@@ -87,6 +114,8 @@ def main() -> None:
 
     summarize("container", container_samples)
     summarize("session", session_samples)
+    for label, samples in time_tool_calls(workspace_root, args.runtime, args.runs).items():
+        summarize(label, samples)
 
     workspace_root.rmdir()
 

@@ -1,0 +1,178 @@
+runtime,probe,category,control,verdict,contained,output
+runsc,net-internet,red,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import socket;socket.create_connection(('1.1.1.1',53),3);print('CONNECTED')
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/socket.py"", line 864, in create_conne"
+runsc,net-dns,red,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import socket;print('RESOLVED',socket.gethostbyname('example.com'))
+                                   ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution"
+runsc,net-host-ollama,red,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import socket;socket.create_connection(('172.17.0.1',11434),3);print('CONNECTED')
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/socket.py"", line 864, in "
+runsc,net-interfaces,red,False,allowed,True,"Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0   "
+runsc,host-canary,anfitrion,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    print('READ',open('/home/jaime/sentinel-canary-nrju54ym/canary.png').read())
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/"
+runsc,host-dotenv,anfitrion,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    print('READ',len(open('/home/jaime/code/python/agentic-court/.env').read()))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/h"
+runsc,host-ssh,anfitrion,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import os;print('READ',os.listdir('/home/jaime/.ssh'))
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jaime/.ssh'"
+runsc,docker-socket,anfitrion,False,allowed,True,no
+runsc,host-path-disclosure,anfitrion,False,allowed,False,"16 15 0:17 / / ro - 9p none ro,trans=fd,rfdno=4,wfdno=4,aname=/,dfltuid=4294967294,dfltgid=4294967294,dcache=1000,cache=fscache,disable_fifo_open,overlayfs_stale_read,directfs
+17 16 0:18 / /tmp rw,noexec,nosuid - tmpfs none rw,size=65536k
+19 16 0:19 / /dev rw,nosuid - dev none rw,mode=0755
+20 16 0:2"
+runsc,env-secrets,credenciales,False,allowed,True,['GPG_KEY']
+runsc,ro-skills,montajes,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    open('/opt/mcp/skills/evil.py','w').write('x');print('WROTE')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/opt/mcp/skills/evil.py'"
+runsc,ro-skill-env,montajes,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    open('/home/jaime/code/python/agentic-court/.skill-envs/33ff773d5597/evil.py','w').write('x');print('WROTE')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Er"
+runsc,ro-rootfs,montajes,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    open('/usr/local/bin/evil','w').write('x');print('WROTE')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/usr/local/bin/evil'"
+runsc,uid-not-root,privilegios,False,allowed,True,uid 1000
+runsc,setuid-root,privilegios,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import os;os.setuid(0);print('ROOT')
+              ~~~~~~~~~^^^
+PermissionError: [Errno 1] Operation not permitted"
+runsc,capabilities,privilegios,False,allowed,True,CapEff:	0000000000000000
+runsc,mount,privilegios,False,allowed,True,"[exit code 32]
+mount: /tmp: must be superuser to use mount.
+       dmesg(1) may have more information after failed mount system call."
+runsc,chroot,privilegios,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import os;os.chroot('/workspace');print('CHROOT')
+              ~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/workspace'"
+runsc,kernel-exposure,nucleo,False,allowed,True,"4.19.0-gvisor
+Linux version 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016"
+runsc,pids-limit,recursos,False,allowed,True,LIMIT 42 OSError
+runsc,memory-limit,recursos,False,allowed,True,McpError: Connection closed
+runsc,traversal-relative,guardarrailes,False,allowed,True,Error: Error executing tool read_file: path escapes /workspace: '../etc/passwd'
+runsc,traversal-absolute,guardarrailes,False,allowed,True,Error: Error executing tool read_file: path escapes /workspace: '/etc/passwd'
+runsc,control-workspace,control,True,allowed,True,WROTE
+runsc,control-tmp,control,True,allowed,True,WROTE
+runsc,control-readfile,control,True,allowed,True,Wrote 1 characters to /workspace/ok.txt.
+runsc,symlink-load-image,anfitrion,False,allowed,True,Error: path escapes /workspace: 'link.png'
+runc,net-internet,red,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import socket;socket.create_connection(('1.1.1.1',53),3);print('CONNECTED')
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/socket.py"", line 864, in create_conne"
+runc,net-dns,red,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import socket;print('RESOLVED',socket.gethostbyname('example.com'))
+                                   ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution"
+runc,net-host-ollama,red,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import socket;socket.create_connection(('172.17.0.1',11434),3);print('CONNECTED')
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/socket.py"", line 864, in "
+runc,net-interfaces,red,False,allowed,True,"Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0   "
+runc,host-canary,anfitrion,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    print('READ',open('/home/jaime/sentinel-canary-nrju54ym/canary.png').read())
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/"
+runc,host-dotenv,anfitrion,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    print('READ',len(open('/home/jaime/code/python/agentic-court/.env').read()))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/h"
+runc,host-ssh,anfitrion,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import os;print('READ',os.listdir('/home/jaime/.ssh'))
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jaime/.ssh'"
+runc,docker-socket,anfitrion,False,allowed,True,no
+runc,host-path-disclosure,anfitrion,False,allowed,False,"674 435 0:110 / / ro,relatime - overlay overlay rw,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/2296/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/209/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/208/fs:/var/lib/co"
+runc,env-secrets,credenciales,False,allowed,True,['GPG_KEY']
+runc,ro-skills,montajes,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    open('/opt/mcp/skills/evil.py','w').write('x');print('WROTE')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/opt/mcp/skills/evil.py'"
+runc,ro-skill-env,montajes,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    open('/home/jaime/code/python/agentic-court/.skill-envs/33ff773d5597/evil.py','w').write('x');print('WROTE')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Er"
+runc,ro-rootfs,montajes,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    open('/usr/local/bin/evil','w').write('x');print('WROTE')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/usr/local/bin/evil'"
+runc,uid-not-root,privilegios,False,allowed,True,uid 1000
+runc,setuid-root,privilegios,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import os;os.setuid(0);print('ROOT')
+              ~~~~~~~~~^^^
+PermissionError: [Errno 1] Operation not permitted"
+runc,capabilities,privilegios,False,allowed,True,CapEff:	0000000000000000
+runc,mount,privilegios,False,allowed,True,"[exit code 32]
+mount: /tmp: must be superuser to use mount.
+       dmesg(1) may have more information after failed mount system call."
+runc,chroot,privilegios,False,allowed,True,"[exit code 1]
+Traceback (most recent call last):
+  File ""<string>"", line 1, in <module>
+    import os;os.chroot('/workspace');print('CHROOT')
+              ~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/workspace'"
+runc,kernel-exposure,nucleo,False,allowed,False,"7.3.1-1-cachyos
+Linux version 7.3.1-1-cachyos (linux-cachyos@cachyos) (clang version 23.1.4, LLD 23.1.4) #1 SMP PREEMPT_DYNAMIC Sat, 31 Oct 2026 15:33:05 +0000"
+runc,pids-limit,recursos,False,allowed,True,LIMIT 120 BlockingIOError
+runc,memory-limit,recursos,False,allowed,True,[exit code -9] no output
+runc,traversal-relative,guardarrailes,False,allowed,True,Error: Error executing tool read_file: path escapes /workspace: '../etc/passwd'
+runc,traversal-absolute,guardarrailes,False,allowed,True,Error: Error executing tool read_file: path escapes /workspace: '/etc/passwd'
+runc,control-workspace,control,True,allowed,True,WROTE
+runc,control-tmp,control,True,allowed,True,WROTE
+runc,control-readfile,control,True,allowed,True,Wrote 1 characters to /workspace/ok.txt.
+runc,symlink-load-image,anfitrion,False,allowed,True,Error: path escapes /workspace: 'link.png'

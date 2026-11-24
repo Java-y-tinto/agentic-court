@@ -19,7 +19,7 @@ class Backend:
     label: str
     default_url: str
     needs_key: bool
-    needs_model_name: bool  # no listable catalog (OpenRouter): user types the id
+    needs_model_name: bool  # catalog too large to add wholesale (OpenRouter): user picks one id
 
 
 BACKENDS: dict[str, Backend] = {

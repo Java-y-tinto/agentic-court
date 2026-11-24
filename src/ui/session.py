@@ -31,6 +31,10 @@ class ChatSession:
         # Transcript restored from the store; fed back to the agent on the
         # first message after a restart, then cleared.
         self.restored: list[tuple[str, str]] = []
+        # Last turn, so Retry can rewind the graph state to before it:
+        # (message ids present before it, replayed history, prompt text).
+        self.turn_started = ""  # UTC ISO time the last turn began; scopes its memory entries
+        self.last_turn: tuple[set[str], list[tuple[str, str]], str] | None = None
         self.config = {"configurable": {"thread_id": self.id}}
         self.settings = settings
         self.grants: set[str] = set()

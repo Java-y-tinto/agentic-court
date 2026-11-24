@@ -6,8 +6,10 @@ import time
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QPlainTextEdit, QScrollArea, QSizePolicy,
-    QToolButton, QVBoxLayout, QWidget,
+    QPushButton, QToolButton, QVBoxLayout, QWidget,
 )
+
+from src.modules.models import display_name
 
 from . import theme
 
@@ -219,7 +221,7 @@ class AssistantBlock(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(6)
-        role = QLabel(f'ASSISTANT <span style="color:{theme.FAINT}; font-weight:500">· {model}</span>')
+        role = QLabel(f'ASSISTANT <span style="color:{theme.FAINT}; font-weight:500">· {display_name(model)}</span>')
         role.setProperty("cls", "role")
         role.setTextFormat(Qt.TextFormat.RichText)
         layout.addWidget(role)
@@ -243,12 +245,29 @@ class AssistantBlock(QWidget):
         self.body.addWidget(card)
         return card
 
+    def add_retry(self, on_click) -> QPushButton:
+        button = QPushButton("↻ Retry")
+        button.setProperty("cls", "flat")
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.clicked.connect(on_click)
+        row = QHBoxLayout()
+        row.addWidget(button)
+        row.addStretch()
+        self.body.addLayout(row)
+        return button
+
 
 class ChatView(QScrollArea):
     """One chat's transcript."""
 
+    _BUBBLE_RATIO = 0.7  # user bubbles take at most this share of the width
+    _BUBBLE_PADDING = 44  # theme bubble-user padding + border (30) plus rounding slack
+
     def __init__(self):
         super().__init__()
+        self._bubbles: list[QLabel] = []
+        self._last_user: tuple[QWidget, QLabel] | None = None
+        self._edit: QWidget | None = None
         self.setWidgetResizable(True)
         inner = QWidget()
         inner.setProperty("cls", "transcript")
@@ -288,18 +307,64 @@ class ChatView(QScrollArea):
         self._layout.insertWidget(self._layout.count() - 1, widget)
 
     def add_user(self, text: str):
-        block = QWidget()
-        layout = QVBoxLayout(block)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(6)
-        role = QLabel("YOU")
-        role.setProperty("cls", "role-user")
-        layout.addWidget(role)
-        para = QLabel(text)
-        para.setWordWrap(True)
-        para.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        layout.addWidget(para)
-        self._append(block)
+        """The user's message: a lighter rounded bubble, right-aligned."""
+        bubble = QLabel(text)
+        bubble.setProperty("cls", "bubble-user")
+        bubble.setWordWrap(True)
+        bubble.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self._bubbles.append(bubble)
+        self._fit_bubble(bubble)
+        row = QHBoxLayout()
+        row.addStretch()
+        row.addWidget(bubble)
+        container = QWidget()
+        column = QVBoxLayout(container)
+        column.setContentsMargins(0, 0, 0, 0)
+        column.setSpacing(2)
+        column.addLayout(row)
+        self._append(container)
+        self._last_user = (container, bubble)
+
+    def set_edit(self, on_edit, on_delete) -> None:
+        """Edit/Delete buttons under the latest user message (replace any earlier ones)."""
+        self.clear_edit()
+        self._edit = QWidget()
+        row = QHBoxLayout(self._edit)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.addStretch()
+        for label, callback in (("✎ Edit", on_edit), ("🗑 Delete", on_delete)):
+            button = QPushButton(label)
+            button.setProperty("cls", "flat")
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.clicked.connect(callback)
+            row.addWidget(button)
+        self._last_user[0].layout().addWidget(self._edit)
+
+    def clear_edit(self) -> None:
+        if self._edit is not None:
+            self._edit.deleteLater()
+            self._edit = None
+
+    def pop_user(self) -> None:
+        """Remove the latest user message (it is being replaced by an edit)."""
+        container, bubble = self._last_user
+        self._bubbles.remove(bubble)
+        self._edit = None
+        container.setParent(None)
+        container.deleteLater()
+
+    def _fit_bubble(self, bubble: QLabel):
+        """Hug the text up to the width cap: a word-wrapped QLabel otherwise
+        collapses to a narrow column."""
+        bubble.ensurePolished()  # measure with the stylesheet font, not the default
+        metrics = bubble.fontMetrics()
+        natural = max(metrics.horizontalAdvance(line) for line in bubble.text().split("\n"))
+        bubble.setFixedWidth(min(natural + self._BUBBLE_PADDING, int(self.viewport().width() * self._BUBBLE_RATIO)))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        for bubble in self._bubbles:
+            self._fit_bubble(bubble)
 
     def add_sys(self, text: str):
         note = QLabel(text)

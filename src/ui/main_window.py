@@ -4,19 +4,23 @@
 
 import logging
 import shutil
+from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path
 
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
 from langgraph.types import Command
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
-    QFileDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem,
-    QMainWindow, QMenu, QMessageBox, QPushButton, QSplitter, QStackedWidget,
+    QFileDialog, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
+    QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QPushButton, QSplitter, QStackedWidget,
     QVBoxLayout, QWidget,
 )
 
+from src.agent.graph import app as agent_graph
 from src.modules.logger import logger
+from src.modules.memory import get_memory
+from src.modules.models import display_name
 
 from . import theme
 from .chatview import ChatView, ToolChip
@@ -45,6 +49,36 @@ class _LogBridge(logging.Handler):
         if message.startswith("[Governance]"):
             cls = cls or "gov"
         self._emit(record.asctime if hasattr(record, "asctime") else "", cls, message)
+
+
+class _Composer(QPlainTextEdit):
+    """Chat input: Enter sends, Shift+Enter inserts a newline; grows with its
+    content up to a few lines, then scrolls."""
+
+    submitted = Signal()
+    _MAX_LINES = 6
+
+    def __init__(self):
+        super().__init__()
+        self.setProperty("cls", "composer-input")
+        self.setTabChangesFocus(True)
+        self.document().contentsChanged.connect(self._fit)
+        self._fit()
+
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            if event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
+                self.insertPlainText("\n")
+            else:
+                self.submitted.emit()
+            return
+        super().keyPressEvent(event)
+
+    def _fit(self):
+        lines = min(max(self.document().blockCount(), 1), self._MAX_LINES)
+        margins = self.contentsMargins()
+        self.setFixedHeight(self.fontMetrics().lineSpacing() * lines
+                            + int(self.document().documentMargin() * 2) + margins.top() + margins.bottom() + 6)
 
 
 class _DropList(QListWidget):
@@ -83,6 +117,8 @@ class MainWindow(QMainWindow):
         self.runner = GraphRunner(self)
         self.runner.event.connect(self._on_event)
         self._block = None            # assistant block of the turn in flight
+        self._retry_button = None     # Retry under the latest answer
+        self._editing = None          # session whose last prompt is being edited
         self._card = None             # tribunal card in flight
         self._chips: list[ToolChip] = []  # unfinished chips, FIFO per turn
         self._log_entries: list[tuple[str, str]] = []  # (cls, line)
@@ -170,10 +206,14 @@ class MainWindow(QMainWindow):
         composer.setProperty("cls", "composer")
         comp = QHBoxLayout(composer)
         comp.setContentsMargins(16, 10, 16, 12)
-        self.input = QLineEdit()
+        self.input = _Composer()
         self.input.setPlaceholderText("Type a message…  (\"delegate: …\" hands the task to the tribunal)")
-        self.input.returnPressed.connect(self._send)
+        self.input.submitted.connect(self._send)
         comp.addWidget(self.input)
+        self.cancel_edit_btn = QPushButton("Cancel edit")
+        self.cancel_edit_btn.clicked.connect(self._cancel_edit)
+        self.cancel_edit_btn.hide()
+        comp.addWidget(self.cancel_edit_btn)
         self.send_btn = QPushButton("Send")
         self.send_btn.setProperty("cls", "primary")
         self.send_btn.clicked.connect(self._send)
@@ -309,6 +349,8 @@ class MainWindow(QMainWindow):
     def _switch_chat(self, row: int):
         if not (0 <= row < len(self.sessions)):
             return
+        if self._editing is not None:
+            self._cancel_edit()
         self.stack.setCurrentWidget(self.views[self.sessions[row].id])
         self._refresh_workspace()
         self._refresh_status()
@@ -351,7 +393,7 @@ class MainWindow(QMainWindow):
     # ── send / run / events ───────────────────────────────────────────
 
     def _send(self):
-        text = self.input.text().strip()
+        text = self.input.toPlainText().strip()
         session = self.session
         if not text or session is None or self.runner.busy or not self.settings.connections:
             return
@@ -360,21 +402,99 @@ class MainWindow(QMainWindow):
             session.title = text[:38] + ("…" if len(text) > 38 else "")
             self.chat_list.currentItem().setText(f"{session.title}\n{session.created}")
         self.store.upsert_chat(session.id, session.title, session.created)
+        if self._editing is session and session.last_turn is not None:
+            # Edited resend: replace the last turn instead of adding to it.
+            self._cancel_edit(clear_input=False)
+            before, prior, _old = session.last_turn
+            rewind = self._discard_last_turn(session, drop_user=True)
+        else:
+            # First message after a restart: replay the stored transcript so the
+            # agent regains the conversation (graph state died with the process).
+            prior, session.restored = session.restored, []
+            before = {m.id for m in agent_graph.get_state(session.config).values.get("messages", [])}
+            rewind = []
         self.store.add_message(session.id, "user", text)
+        self.views[session.id].add_user(text)
+        session.last_turn = (before, prior, text)
+        self._start_turn(session, rewind)
+
+    def _discard_last_turn(self, session: ChatSession, drop_user: bool = False) -> list:
+        """Remove the last answer (and, for an edit, the prompt) from the
+        transcript and store; returns the RemoveMessages that rewind the graph
+        state to before the turn, so nothing of it reaches the model's context."""
         view = self.views[session.id]
-        view.add_user(text)
+        # Long-term memory too: entries the discarded turn recorded (one run at a time,
+        # so everything recorded since it began belongs to it).
+        memory = get_memory()
+        for entry in memory.entries():
+            if entry.at >= session.turn_started:
+                memory.delete(entry.kind, entry.id)
+        self.store.drop_last(session.id, "assistant")
+        if self._block is not None:
+            self._block.setParent(None)
+            self._block.deleteLater()
+            self._block = None
+        if drop_user:
+            self.store.drop_last(session.id, "user")
+            view.pop_user()
+        before = session.last_turn[0]
+        current = agent_graph.get_state(session.config).values.get("messages", [])
+        return [RemoveMessage(m.id) for m in current if m.id not in before]
+
+    def _retry(self):
+        """Re-run the last prompt from the state as it was before it."""
+        session = self.session
+        if session is None or session.last_turn is None or self.runner.busy:
+            return
+        self._start_turn(session, self._discard_last_turn(session))
+
+    def _edit(self):
+        """Load the last prompt into the composer; sending it replaces that turn."""
+        session = self.session
+        if session is None or session.last_turn is None or self.runner.busy:
+            return
+        self._editing = session
+        self.cancel_edit_btn.show()
+        self.input.setPlainText(session.last_turn[2])
+        self.input.setFocus()
+
+    def _cancel_edit(self, clear_input: bool = True):
+        self._editing = None
+        self.cancel_edit_btn.hide()
+        if clear_input:
+            self.input.clear()
+
+    def _delete_turn(self):
+        """Remove the last prompt and its answer from the chat and the model's context."""
+        session = self.session
+        if session is None or session.last_turn is None or self.runner.busy:
+            return
+        self._cancel_edit()
+        _before, prior, _text = session.last_turn
+        rewind = self._discard_last_turn(session, drop_user=True)
+        # History replayed with that turn (restored chat) belongs to earlier turns: put it back.
+        history = [HumanMessage(t) if role == "user" else AIMessage(t) for role, t in prior]
+        agent_graph.update_state(session.config, {"messages": [*rewind, *history]})
+        session.last_turn = None
+        self._retry_button = None
+        self._refresh_status()
+
+    def _start_turn(self, session: ChatSession, rewind: list):
+        _before, prior, text = session.last_turn
+        if self._retry_button is not None:
+            self._retry_button.deleteLater()
+            self._retry_button = None
+        session.turn_started = datetime.now(timezone.utc).isoformat()
+        view = self.views[session.id]
+        view.clear_edit()
         view.show_typing()
         session.abort.clear()
         self._block = None
         self._card = None
         self._chips = []
         self._set_working(True, "agent is working…")
-        # First message after a restart: replay the stored transcript so the
-        # agent regains the conversation (graph state died with the process).
-        prior = [HumanMessage(t) if role == "user" else AIMessage(t)
-                 for role, t in session.restored]
-        session.restored = []
-        self.runner.run(session, {"messages": [*prior, HumanMessage(text)]})
+        messages = [HumanMessage(t) if role == "user" else AIMessage(t) for role, t in prior]
+        self.runner.run(session, {"messages": [*rewind, *messages, HumanMessage(text)]})
 
     def _ensure_block(self):
         if self._block is None:
@@ -414,9 +534,8 @@ class MainWindow(QMainWindow):
         elif kind == "tribunal_result":
             if self._card:
                 selection = self.settings.selection()
-                roles = (f"worker: {selection.for_role('worker')} · "
-                         f"inspector: {selection.for_role('inspector')} · "
-                         f"judge: {selection.for_role('judge')}")
+                roles = " · ".join(f"{role}: {display_name(selection.for_role(role))}"
+                                   for role in ("worker", "inspector", "judge"))
                 self._card.finish(event["text"], roles)
                 self._card = None
             self._set_working(True, "agent is working…")
@@ -427,6 +546,8 @@ class MainWindow(QMainWindow):
             if event["text"]:
                 self._ensure_block().add_para(event["text"])
                 self.store.add_message(session.id, "assistant", event["text"])
+                self._retry_button = self._block.add_retry(self._retry)
+                view.set_edit(self._edit, self._delete_turn)
             view.hide_typing()
             self._set_working(False)
         elif kind == "stopped":
@@ -437,7 +558,10 @@ class MainWindow(QMainWindow):
             view.add_sys("stopped by user · run terminated")
             self._set_working(False)
         elif kind == "error":
-            self._ensure_block().add_para(f"Error during the run: {event['text']}")
+            block = self._ensure_block()
+            block.add_para(f"Error during the run: {event['text']}")
+            self._retry_button = block.add_retry(self._retry)
+            view.set_edit(self._edit, self._delete_turn)
             view.hide_typing()
             self._set_working(False)
         self._refresh_status()

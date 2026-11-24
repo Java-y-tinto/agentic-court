@@ -97,3 +97,14 @@ def test_selection_resets_after_context(monkeypatch):
     with use_models(ModelSelection(model="session-model", judge="session-model")):
         pass
     assert models.active_selection().model == "env-default"
+
+
+def test_redact_spec_hides_only_the_api_key():
+    spec = "openai:deepseek/x?base_url=https://openrouter.ai/api/v1&api_key=sk-or-secret"
+    assert models.redact_spec(spec) == "openai:deepseek/x?base_url=https://openrouter.ai/api/v1&api_key=***"
+    assert models.redact_spec("qwen2.5") == "qwen2.5"
+
+
+def test_display_name_is_bare_model():
+    assert models.display_name("openai:deepseek/x?base_url=https://o.ai/v1&api_key=sk") == "deepseek/x"
+    assert models.display_name("qwen2.5?temperature=0.2") == "qwen2.5"

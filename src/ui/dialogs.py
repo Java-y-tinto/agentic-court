@@ -6,12 +6,13 @@ from datetime import date
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QDialogButtonBox, QFormLayout, QFrame, QGridLayout,
+    QComboBox, QCompleter, QDialog, QDialogButtonBox, QFormLayout, QFrame, QGridLayout,
     QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QPushButton,
     QScrollArea, QSpinBox, QVBoxLayout, QWidget,
 )
 
 from src.modules.connections import BACKENDS, Connection, default_url, detect_models, model_spec
+from src.modules.models import display_name
 from src.modules.memory import get_memory
 from src.modules.skill_info import inspect_skills
 from src.tools.shell_security import BLOCKED_SHELL_PATTERNS
@@ -46,6 +47,17 @@ def _code(text: str, height: int = 0) -> QPlainTextEdit:
     if height:
         box.setFixedHeight(height)
     return box
+
+
+def _clear(layout) -> None:
+    """Empty a layout before a re-render, nested layouts included: a sub-layout's
+    widgets belong to the parent widget, so takeAt alone leaves them on screen."""
+    while layout.count():
+        item = layout.takeAt(0)
+        if item.widget():
+            item.widget().deleteLater()
+        elif item.layout():
+            _clear(item.layout())
 
 
 def _scroll_body(dialog: QDialog) -> QVBoxLayout:
@@ -127,6 +139,9 @@ class ApprovalDialog(QDialog):
 # ── Models (connections) ──────────────────────────────────────────────
 
 
+_catalogs: dict[str, list[str]] = {}  # url -> model ids, once per app run
+
+
 class ModelsDialog(QDialog):
     changed = Signal()
 
@@ -139,10 +154,7 @@ class ModelsDialog(QDialog):
         self._render()
 
     def _render(self):
-        while self.body.count():
-            item = self.body.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        _clear(self.body)
 
         self.body.addWidget(_h2("Models"))
         self.body.addWidget(_section("Connections"))
@@ -180,8 +192,14 @@ class ModelsDialog(QDialog):
         self.key = QLineEdit()
         self.key.setEchoMode(QLineEdit.EchoMode.Password)
         self.key.setPlaceholderText("sk-…")
-        self.model_name = QLineEdit()
-        self.model_name.setPlaceholderText("anthropic/claude-sonnet-4")
+        self.model_name = QComboBox()
+        self.model_name.setEditable(True)
+        self.model_name.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        self.model_name.lineEdit().setPlaceholderText("type to search, e.g. deepseek")
+        completer = self.model_name.completer()
+        completer.setFilterMode(Qt.MatchFlag.MatchContains)
+        completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+        self._catalog: list[str] = []
         form.addRow("Backend", self.backend)
         form.addRow("URL", self.url)
         self._key_label = QLabel("API key")
@@ -198,18 +216,32 @@ class ModelsDialog(QDialog):
         self.body.addWidget(add, alignment=Qt.AlignmentFlag.AlignRight)
         self.body.addWidget(_hint(
             "Local backends (Ollama, llama.cpp, KoboldCpp) need no key; models are "
-            "discovered from the server. API backends need a key; OpenRouter also "
-            "needs the exact model id. Non-Ollama backends require the openai "
+            "discovered from the server. API backends need a key; for OpenRouter, "
+            "search its catalog and add models one at a time. Non-Ollama backends require the openai "
             "extra: uv sync --extra openai."))
         self.body.addStretch()
 
     def _sync_form(self):
-        backend = BACKENDS[self.backend.currentData()]
-        self.url.setText(default_url(self.backend.currentData()))
+        key = self.backend.currentData()
+        backend = BACKENDS[key]
+        self.url.setText(default_url(key))
         for w in (self._key_label, self.key):
             w.setVisible(backend.needs_key)
         for w in (self._model_label, self.model_name):
             w.setVisible(backend.needs_model_name)
+        self._catalog = []
+        self.model_name.clear()
+        if backend.needs_model_name:
+            url = self.url.text().strip()
+            if url not in _catalogs:
+                # ponytail: synchronous fetch, same trade-off as _add's probe below.
+                try:
+                    _catalogs[url] = detect_models(key, url)
+                except Exception:
+                    pass  # offline: the field stays free-text, _add's check is skipped
+            self._catalog = _catalogs.get(url, [])
+            self.model_name.addItems(self._catalog)
+            self.model_name.setCurrentIndex(-1)
 
     def _remove(self, index: int):
         self.settings.connections.pop(index)
@@ -226,17 +258,25 @@ class ModelsDialog(QDialog):
         # a thread for a local endpoint check; move off-thread if remote adds lag.
         try:
             if BACKENDS[backend].needs_model_name:
-                models = [self.model_name.text().strip()] if self.model_name.text().strip() else []
-                if not models:
+                model = self.model_name.currentText().strip()
+                if not model or (self._catalog and model not in self._catalog):
                     self.model_name.setFocus()
+                    if model:
+                        QMessageBox.warning(self, "Unknown model", f"{model!r} is not in the {url} catalog.")
                     return
+                models = [model]
             else:
                 models = detect_models(backend, url, self.key.text().strip())
         except Exception as exc:
             QMessageBox.warning(self, "Connection failed", f"Could not reach {url}:\n{exc}")
             return
-        self.settings.connections.append(
-            Connection(backend=backend, url=url, api_key=self.key.text().strip(), models=models))
+        api_key = self.key.text().strip()
+        existing = next((c for c in self.settings.connections
+                         if (c.backend, c.url, c.api_key) == (backend, url, api_key)), None)
+        if existing:
+            existing.models = sorted(set(existing.models) | set(models))
+        else:
+            self.settings.connections.append(Connection(backend=backend, url=url, api_key=api_key, models=models))
         self.settings.save()
         self.changed.emit()
         self._render()
@@ -276,24 +316,21 @@ class SettingsDialog(QDialog):
         body.addWidget(_section("Models per role"))
         grid = QFormLayout()
         self.role_boxes: dict[str, QComboBox] = {}
-        choices = role_choices(self.settings)
         for role in ("agent", "worker", "inspector", "judge"):
             box = QComboBox()
             box.setEditable(True)  # custom provider:model specs can be typed
-            follow = "env default (MODEL)" if role == "agent" else "same as agent"
-            box.addItem(follow, "")
-            for label, spec in choices:
-                box.addItem(label, spec)
-            current = self.settings.roles.get(role, "")
-            idx = box.findData(current)
-            if idx >= 0:
-                box.setCurrentIndex(idx)
-            elif current:
-                box.setEditText(current)
+            box.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+            box.completer().setFilterMode(Qt.MatchFlag.MatchContains)
             self.role_boxes[role] = box
             grid.addRow(role.capitalize(), box)
+        self._fill_roles({role: self.settings.roles.get(role, "") for role in self.role_boxes})
         body.addLayout(grid)
-        body.addWidget(_hint("Hydrated from detected models — manage them under Models."))
+        manage = QPushButton("Manage models…")
+        manage.clicked.connect(self._open_models)
+        row = QHBoxLayout()
+        row.addWidget(_hint("Type to search. Choices come from your connections."))
+        row.addWidget(manage)
+        body.addLayout(row)
 
         body.addWidget(_section("Limits"))
         limits = QFormLayout()
@@ -352,10 +389,7 @@ class SettingsDialog(QDialog):
                 self.runtime.setCurrentIndex(0)
 
     def _render_env(self):
-        while self.env_rows.count():
-            item = self.env_rows.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        _clear(self.env_rows)
         for skill, env in self.settings.skill_env.items():
             for key in env:
                 row = QWidget()
@@ -389,10 +423,32 @@ class SettingsDialog(QDialog):
         self.settings.skill_env.get(skill, {}).pop(key, None)
         self._render_env()
 
+    def _role_spec(self, box: QComboBox) -> str:
+        """The chosen item's spec, or the typed text if it matches no item."""
+        data = box.currentData() if box.currentText() == box.itemText(box.currentIndex()) else None
+        return data if data is not None else box.currentText().strip()
+
+    def _fill_roles(self, current: dict[str, str]) -> None:
+        choices = role_choices(self.settings)
+        for role, box in self.role_boxes.items():
+            box.clear()
+            box.addItem("env default (MODEL)" if role == "agent" else "same as agent", "")
+            for label, spec in choices:
+                box.addItem(label, spec)
+            spec = current.get(role, "")
+            if spec and box.findData(spec) < 0:  # a typed spec or a removed connection's model
+                box.addItem(f"{display_name(spec)} · custom", spec)
+            box.setCurrentIndex(box.findData(spec))
+
+    def _open_models(self):
+        current = {role: self._role_spec(box) for role, box in self.role_boxes.items()}
+        models = ModelsDialog(self.settings, self)
+        models.changed.connect(lambda: self._fill_roles(current))
+        models.exec()
+
     def _save(self):
         for role, box in self.role_boxes.items():
-            data = box.currentData() if box.currentText() == box.itemText(box.currentIndex()) else None
-            self.settings.roles[role] = data if data is not None else box.currentText().strip()
+            self.settings.roles[role] = self._role_spec(box)
         self.settings.max_iterations = self.max_iter.value()
         self.settings.max_tool_rounds = self.max_rounds.value()
         self.settings.ctx_budget = self.ctx_budget.value()
@@ -416,10 +472,7 @@ class SkillsDialog(QDialog):
         self._render()
 
     def _render(self):
-        while self.body.count():
-            item = self.body.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        _clear(self.body)
         skills, ignored = inspect_skills()
         self.body.addWidget(_h2("Skills"))
         self.body.addWidget(_hint(f"{len(skills)} recognized · src/MCP/skills/ · mounted read-only in "
@@ -562,10 +615,7 @@ class MemoryDialog(QDialog):
         self._render()
 
     def _render(self):
-        while self.body.count():
-            item = self.body.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        _clear(self.body)
         self.body.addWidget(_h2("Memory"))
         self.body.addWidget(_hint("Long-term, shared across sessions. Recalled entries re-enter "
                                   "prompts labeled as untrusted reference data. Deleting an entry "

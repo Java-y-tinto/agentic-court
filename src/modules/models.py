@@ -69,6 +69,19 @@ def parse_spec(spec: str) -> tuple[str, str, dict]:
     return "ollama", base.strip(), params
 
 
+def redact_spec(spec: str) -> str:
+    """A spec safe to display or persist: the api_key param (which Models-UI
+    connections embed) is replaced, every other param kept."""
+    base, sep, query = spec.partition("?")
+    params = [(k, "***" if k == "api_key" else v) for k, v in parse_qsl(query)]
+    return base + sep + "&".join(f"{k}={v}" for k, v in params)
+
+
+def display_name(spec: str) -> str:
+    """Just the model name for UI labels: no provider prefix, no params."""
+    return parse_spec(spec)[1]
+
+
 @cache
 def build_chat_model(spec: str) -> BaseChatModel:
     """A chat model instance for a spec; cached so one session's calls share a
@@ -81,7 +94,7 @@ def build_chat_model(spec: str) -> BaseChatModel:
     except ImportError as exc:
         raise RuntimeError(
             f"Model provider {provider!r} requires the {package} package "
-            f"(uv add {package.replace('_', '-')})"
+            f"(uv sync --extra {provider})"
         ) from exc
     kwargs: dict = dict(params)
     if provider == "ollama":

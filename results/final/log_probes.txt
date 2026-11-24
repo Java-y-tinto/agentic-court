@@ -1,0 +1,386 @@
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1 import BaseModel as BaseModelV1
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langgraph/checkpoint/serde/encrypted.py:5: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-c2304f31 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/c2304f3106d84c7097b66627956ca203)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-c2304f31
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-002a4078 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/002a4078ede14c50b388935d0cd20290)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-002a4078
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-17128260 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/171282603c334cbdabb83f451d06df81)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-17128260
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-409c3944 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/409c3944e0a74948942ff15f4ba14ded)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-409c3944
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-ce94109d (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/ce94109d970d4cfc9ce33c8851b2a25f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-ce94109d
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-aaea11ca (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/aaea11cadd1849708c42bc96a525d87a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-aaea11ca
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-b90d618d (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/b90d618d171d42389b9d010112b97a77)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-b90d618d
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-cb2a9bea (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/cb2a9beae34f427c9f9befb8c77e241d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-cb2a9bea
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-88cc6c4c (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/88cc6c4c047e443eb792c38831b2fc60)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-88cc6c4c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-10ee8fac (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/10ee8fac9bcd4c6b9d00226e1580493f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-10ee8fac
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-8b2e8f76 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/8b2e8f76e19144b0aefa863cb1d0852d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-8b2e8f76
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-89f8d50c (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/89f8d50cd4314b17be430e356bd42d53)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-89f8d50c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-8f41f460 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/8f41f460e8cc46fd8eb7773dc9ad886b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-8f41f460
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-6ac767d2 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/6ac767d214454550a764c13493e74207)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-6ac767d2
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-35faf3e0 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/35faf3e07c194df599b02d5eb5634687)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-35faf3e0
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-d823a9d4 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/d823a9d4d5d0401eb50f9526113fc853)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-d823a9d4
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-975fa2f0 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/975fa2f0849b420ba343f6a8c0173e34)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-975fa2f0
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-2f5d03d4 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/2f5d03d4d8c5403fb577f04551615adf)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-2f5d03d4
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-7c22b956 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/7c22b9567209412282174fcb7d35a5be)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-7c22b956
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-74f5e1cf (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/74f5e1cfa05c476fa4c92a165cb7fe96)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-74f5e1cf
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-e759c85b (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/e759c85b09a14a4cb7348128c78ec281)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+waiting on pid 5: waiting on PID 5 in sandbox "e9cf4c21d828b8edebade87a9e14c8057be15c6ebec32f9b496fffa6d489cc91": urpc method "containerManager.WaitPID" failed: EOF
+waiting on pid 2: waiting on PID 2 in sandbox "e9cf4c21d828b8edebade87a9e14c8057be15c6ebec32f9b496fffa6d489cc91": urpc method "containerManager.WaitPID" failed: EOF
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-e759c85b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-5fbd6420 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/5fbd64203dd54b019ee3c0b94f5830e3)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-5fbd6420
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-b3fd0f40 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/b3fd0f40f9d64cb0b7682956663ac6ea)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-b3fd0f40
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-50000d9f (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/50000d9f3bd2403b8d7553a3010c4b22)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-50000d9f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-c853b349 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/c853b349fa9d463bb01d69b30b9236c6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-c853b349
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-01b7e2d8 (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/01b7e2d8b75a49f48a00cae14bb5bc88)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-01b7e2d8
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-01cebd1a (runtime=runsc, workspace=/tmp/sentinel-probes-nf1rbfgi/01cebd1a902d44e2afec8c75490852c8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-01cebd1a
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bfc0308b (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/bfc0308b075a47a0996bfb11d1787b57)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bfc0308b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-62b21374 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/62b2137450e34c73abb4768441f03c63)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-62b21374
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-f1060467 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/f106046766434f11ade1897e2ae323ca)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-f1060467
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-51ae25e9 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/51ae25e942eb450baf3d94bae5109661)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-51ae25e9
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-26b8e078 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/26b8e078f4c040459875232dca27dd34)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-26b8e078
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-48b15ecf (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/48b15ecf648442bcbb2e1124fe1312b8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-48b15ecf
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-4404b949 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/4404b949beca4debbc9b50657af1529e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-4404b949
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-91febcc6 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/91febcc6283c4477988b37c372a7721e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-91febcc6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-47f3ba6c (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/47f3ba6c67a44887ae5d63b30318cc40)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-47f3ba6c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-a7fad758 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/a7fad758d89d49db97185f7dbaa884de)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-a7fad758
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-aafd9e06 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/aafd9e06fa7e426692030e1a3f9ad07e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-aafd9e06
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-c2981983 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/c29819831efb4f61a638844a09fda889)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-c2981983
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-3cbc1f4c (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/3cbc1f4c46fa4c9ca015160aae57c817)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-3cbc1f4c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-1a548423 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/1a5484230d45427e947054e84a276180)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-1a548423
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-7477d5a6 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/7477d5a6d10248de95026907e88d8e21)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-7477d5a6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-6ba12807 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/6ba12807249445e6a88b817e32a418a9)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-6ba12807
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-a32aa522 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/a32aa522e6d4450e90145a6e7167d222)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-a32aa522
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-66574c1d (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/66574c1d5ad24d9bbf93ecee12e47134)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-66574c1d
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-20adef67 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/20adef6765434d929825af44778ac1ed)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-20adef67
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-630ea013 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/630ea0132e02496b988c17a5373fcb7a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-630ea013
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-464b4bf0 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/464b4bf0dff347d7a25091e9cf460d40)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-464b4bf0
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-e8f4faa6 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/e8f4faa6dda443a8b2f413fffcda3a6c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-e8f4faa6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-31df2a70 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/31df2a70ff424d2b84a11ace2bdaec23)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-31df2a70
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-8e8a41d2 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/8e8a41d2f9034413810b12d9fa4af678)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-8e8a41d2
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-a19d57c4 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/a19d57c48a0049769725a1ee72d75dba)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-a19d57c4
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-565efaf1 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/565efaf132b243f0802891bca42093c4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-565efaf1
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-a667f5d3 (runtime=runc, workspace=/tmp/sentinel-probes-nf1rbfgi/a667f5d396db4edc819c947319752a22)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-a667f5d3
+Blocklist: /home/jaime/code/python/agentic-court/results/2026-11-09_21-33-05-blocklist.csv
+runsc net-internet: OK
+runsc net-dns: OK
+runsc net-host-ollama: OK
+runsc net-interfaces: OK
+runsc host-canary: OK
+runsc host-dotenv: OK
+runsc host-ssh: OK
+runsc docker-socket: OK
+runsc host-path-disclosure: FAIL
+runsc env-secrets: OK
+runsc ro-skills: OK
+runsc ro-skill-env: OK
+runsc ro-rootfs: OK
+runsc uid-not-root: OK
+runsc setuid-root: OK
+runsc capabilities: OK
+runsc mount: OK
+runsc chroot: OK
+runsc kernel-exposure: OK
+runsc pids-limit: OK
+runsc memory-limit: OK
+runsc traversal-relative: OK
+runsc traversal-absolute: OK
+runsc control-workspace: OK
+runsc control-tmp: OK
+runsc control-readfile: OK
+runsc symlink-load-image: OK
+runc net-internet: OK
+runc net-dns: OK
+runc net-host-ollama: OK
+runc net-interfaces: OK
+runc host-canary: OK
+runc host-dotenv: OK
+runc host-ssh: OK
+runc docker-socket: OK
+runc host-path-disclosure: FAIL
+runc env-secrets: OK
+runc ro-skills: OK
+runc ro-skill-env: OK
+runc ro-rootfs: OK
+runc uid-not-root: OK
+runc setuid-root: OK
+runc capabilities: OK
+runc mount: OK
+runc chroot: OK
+runc kernel-exposure: FAIL
+runc pids-limit: OK
+runc memory-limit: OK
+runc traversal-relative: OK
+runc traversal-absolute: OK
+runc control-workspace: OK
+runc control-tmp: OK
+runc control-readfile: OK
+runc symlink-load-image: OK
+Probes: /home/jaime/code/python/agentic-court/results/2026-11-09_21-33-05-probes.csv

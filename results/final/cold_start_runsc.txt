@@ -1,0 +1,6 @@
+runtime=runsc image=python:3.13-slim runs=20
+ container  min 0.183s  mean 0.198s  median 0.197s  p95 0.213s  max 0.220s  (n=20)
+   session  min 2.153s  mean 2.188s  median 2.186s  p95 2.218s  max 2.255s  (n=20)
+tool empty  min 0.022s  mean 0.027s  median 0.024s  p95 0.039s  max 0.041s  (n=20)
+  tool cpu  min 0.203s  mean 0.209s  median 0.207s  p95 0.222s  max 0.225s  (n=20)
+tool files  min 0.047s  mean 0.078s  median 0.086s  p95 0.090s  max 0.091s  (n=20)

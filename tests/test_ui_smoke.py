@@ -45,3 +45,31 @@ def test_main_window_and_dialogs_construct(app, monkeypatch, tmp_path):
 
     assert ApprovalDialog({"tool": "x", "args": {}}).decision == "no"  # safe default
     window.close()
+
+
+def test_composer_enter_sends_shift_enter_newlines(app):
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+
+    from src.ui.main_window import _Composer
+
+    box, sent = _Composer(), []
+    box.submitted.connect(lambda: sent.append(box.toPlainText()))
+    QTest.keyClicks(box, "a")
+    QTest.keyClick(box, Qt.Key.Key_Return, Qt.KeyboardModifier.ShiftModifier)
+    QTest.keyClicks(box, "b")
+    QTest.keyClick(box, Qt.Key.Key_Return)
+    assert sent == ["a\nb"]
+
+
+def test_models_dialog_rerender_leaves_one_form(app, monkeypatch):
+    from PySide6.QtCore import QCoreApplication, QEvent
+    from PySide6.QtWidgets import QComboBox
+
+    settings = AppSettings()
+    monkeypatch.setattr(settings, "save", lambda: None)
+    dialog = ModelsDialog(settings)
+    for _ in range(3):
+        dialog._render()
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    assert len(dialog.findChildren(QComboBox)) == 2  # backend + model id, no stale copies

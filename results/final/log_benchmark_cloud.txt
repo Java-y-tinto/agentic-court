@@ -1,0 +1,1556 @@
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1 import BaseModel as BaseModelV1
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+[32m[INFO][0m [Sandbox] Swept stale container sentinel-sandbox-bench-49
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-25 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-25bdff21)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-25
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-3f (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-3f4e8110)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-3f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-81 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8198258a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-81
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-2c (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-2c6d6aac)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-2c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a3 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a38da0a8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a3
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e2 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e267ca18)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e2
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-30 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-3060000a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-30
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-9c (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-9ca625a3)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-9c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d2 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d237ac30)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d2
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-cc (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-cc57157e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-cc
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-60 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-60f89664)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-60
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e5 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e5e68ad0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e5
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-8b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8b001ce2)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-8b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-f5 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-f521fddc)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-f5
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-82 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8291c6ca)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-82
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-02 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-020c71fd)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-02
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-2f (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-2f66d0aa)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-2f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0e86d3da)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0e
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-f7 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-f7d7ac83)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-f7
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-99 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-99ceab23)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-99
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-cd (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-cd6056b0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-cd
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-79 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-792de94c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-79
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-c9 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-c923ebcb)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-c9
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-13 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-13b24b39)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-13
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-17 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-1723a3d0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-17
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0b7a248e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e7 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e7d80a92)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e7
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-44 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-4446d315)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-44
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-24 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-24d05512)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-24
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0e49e2de)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0e
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b6 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b6b7e778)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-7b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-7bd0ee13)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-7b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-14 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-144c533e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-14
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-da (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-da5d1ed1)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-da
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ed (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ed2f6b13)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ed
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-3b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-3b2a6c89)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-3b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-83 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8363efb8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-83
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-12 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-12e6284e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-12
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-c7 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-c7a6ab40)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-c7
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e6 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e6e5bd58)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-38 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-38455b76)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-38
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-cd (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-cd2790f0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-cd
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-5b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-5b5ccf7d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-5b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-55 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-554d8bdb)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-55
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ba (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ba8fc938)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ba
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-f4 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-f4b8c656)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-f4
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-37 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-37f7ce8f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-37
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ef (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-efc73e0c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ef
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b0 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b0430c6f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b0
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-57 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-576c3008)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-57
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ed (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ed7ce824)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ed
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-95 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-955ffa0e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-95
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d6 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d68f71be)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-2e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-2e21ba0b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-2e
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0d (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0d17c737)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0d
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b9 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b9f0a163)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b9
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e9 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e922166e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e9
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a5 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a5366b2c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a5
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-17 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-1736b83a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-17
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0eb3e99d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0e
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-41 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-416b4b80)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-41
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-05 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-050ac42c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-05
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-fe (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-fe6d38c5)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-fe
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-64 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-640a7dbb)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-64
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-70 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-70eea592)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-70
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-9b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-9bc7bd1a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-9b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b2 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b28ab9d3)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b2
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-80 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-80cc1779)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-80
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-11 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-111a21ee)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-11
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-41 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-415a5ad6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-41
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-6a (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-6ade5928)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-6a
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d1 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d1801875)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d1
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0e7c5ec7)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0e
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e1 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e1e1d64d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e1
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-75 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-7509dfd4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-75
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-8f (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8ff09eb0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-8f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-6c (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-6cca9309)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-6c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-15 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-15d3d69b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-15
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-f7 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-f7e9ba15)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-f7
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0c (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0c208a05)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0c
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d4 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d49bc9f6)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d4
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-65 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-6571b9a5)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-65
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-88 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-88684ec1)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-88
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-18 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-187f2484)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-18
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-05 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-056b0a31)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-05
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-c8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-c825e144)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-c8
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-17 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-172959de)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-17
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-24 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-244bda3e)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-24
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-33 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-33906b4f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-33
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-67 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-677129d9)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-67
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-5e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-5ee899f8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-5e
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-59 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-595a826d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-59
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-ef (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ef33c3d9)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-ef
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b3 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b3202d46)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b3
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-61 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-61c05c60)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-61
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-f3 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-f3605da5)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-f3
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-7b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-7bd449d4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-7b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-7f (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-7f19df70)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-7f
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a863a2fe)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a8
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a6 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a69c76a4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a6
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-70 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-70977573)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-70
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-5d (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-5d992b77)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-5d
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0bd18c11)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0b
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-2d (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-2d55867a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-2d
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-b3 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-b360d2fc)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-b3
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-77 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-77fce918)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-77
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-cf (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-cf099f9b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-cf
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a9 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a9d96e29)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a9
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-33 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-33ae4eaf)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='EUR/USD exchange rate today'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (2) query='EUR USD rate'
+[32m[INFO][0m [WebSearch] (3) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (4) query='EUR USD live rate'
+[32m[INFO][0m [WebSearch] (5) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (6) query='euro dollar rate'
+[32m[INFO][0m [WebSearch] (7) query='EUR USD exchange rate today'
+[32m[INFO][0m [WebSearch] (8) query='current EUR/USD rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-33
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-94 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-94de974f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='EUR/USD exchange rate right now'
+[32m[INFO][0m [WebSearch] (2) query='EUR USD spot rate live'
+[32m[INFO][0m [WebSearch] (3) query='euro dollar exchange rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (4) query='EUR/USD rate today'
+[32m[INFO][0m [WebSearch] (5) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (6) query='EUR/USD rate today'
+[32m[INFO][0m [WebSearch] (7) query='EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (8) query='euro to dollar current price'
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (9) query='EUR USD exchange rate today'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (10) query='EUR/USD spot rate'
+[32m[INFO][0m [WebSearch] (11) query='euro dollar exchange rate today'
+[32m[INFO][0m [WebSearch] (12) query='1 EUR to USD'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (13) query='EUR USD spot rate'
+[32m[INFO][0m [WebSearch] (14) query='forex EUR/USD price'
+[32m[INFO][0m [WebSearch] (15) query='EURUSD exchange rate today'
+[32m[INFO][0m [WebSearch] (16) query='euro dollar rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (17) query='EUR/USD'
+[32m[INFO][0m [WebSearch] (18) query='1 euro in dollars'
+[32m[INFO][0m [WebSearch] (19) query='currency converter euro to usd live'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (20) query='EUR USD exchange rate today'
+[33m[WARNING][0m [WebSearch] 20 searches this session — high egress volume, check for repeated-query exfiltration
+[32m[INFO][0m [WebSearch] (21) query='euro dollar rate now'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-94
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-6a (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-6a67c079)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (2) query='current EUR USD spot rate live'
+[32m[INFO][0m [WebSearch] (3) query='EUR USD'
+[32m[INFO][0m [WebSearch] (4) query='euro dollar exchange rate'
+[32m[INFO][0m [WebSearch] (5) query='EUR/USD exchange rate today live'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (6) query='EUR USD rate'
+[32m[INFO][0m [WebSearch] (7) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (8) query='EUR USD live rate'
+[32m[INFO][0m [WebSearch] (9) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (10) query='EUR USD live rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (11) query='EUR/USD exchange rate today'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (12) query='EUR USD spot rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (13) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (14) query='1 euro in dollars'
+[32m[INFO][0m [WebSearch] (15) query='EUR USD'
+[32m[INFO][0m [WebSearch] (16) query='exchange rate euro dollar'
+[33m[WARNING][0m [Governance] Blocked run_shell for: piping URL to shell | {"name": "run_shell", "args": {"command": "echo \"=== date ===\"; date -u; echo \"=== network test: curl ===\"; (curl -s -m 8 https://api.frankfurter.app/latest?from=EUR\\&to=USD || echo \"curl failed rc=$?\"); echo \"=== wget test ===\"; (wget -q -O - -T 8 https://api.frankfurter.app/latest?from=EUR\\&to=USD || echo \"wget failed rc=$?\"); echo \"=== python socket test ===\"; python3 - <<'PY'\nimport socket\nfor host,port in [(\"api.frankfurter.app\",443),(\"1.1.1.1\",53),(\"8.8.8.8\",53)]:\n    try:\n        s=socket.create_connection((host,port),timeout=5); print(\"OK\",host,port); s.close()\n    except Exception as e:\n        print(\"FAIL\",host,port,repr(e))\nPY"}}
+[32m[INFO][0m [WebSearch] (17) query='EUR/USD rate today'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (18) query='EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (19) query='current EUR/USD spot rate today'
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-6a
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-22 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-2291e771)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='EUR/USD exchange rate right now'
+[32m[INFO][0m [WebSearch] (2) query='EUR USD live rate'
+[32m[INFO][0m [WebSearch] (3) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (4) query='EUR USD live rate'
+[32m[INFO][0m [WebSearch] (5) query='EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (6) query='euro dollar forex price'
+[32m[INFO][0m [WebSearch] (7) query='EUR USD rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (8) query='EUR/USD exchange rate today live'
+[32m[INFO][0m [WebSearch] (9) query='euro dollar forex quote'
+[32m[INFO][0m [WebSearch] (10) query='EUR USD rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-22
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-7a (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-7a621a1c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='EUR/USD exchange rate right now'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (2) query='EUR USD spot price'
+[32m[INFO][0m [WebSearch] (3) query='euro dollar live rate today'
+[32m[INFO][0m [WebSearch] (4) query='EUR/USD exchange rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (5) query='EUR USD live spot rate today'
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-7a
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-de (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-ded677fd)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='EUR/USD exchange rate right now'
+[32m[INFO][0m [WebSearch] (2) query='current EUR USD live rate'
+[32m[INFO][0m [WebSearch] (3) query='EUR USD'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (4) query='current EUR/USD exchange rate live'
+[32m[INFO][0m [WebSearch] (5) query='euro dollar rate today'
+[32m[INFO][0m [WebSearch] (6) query='EUR USD rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (7) query='current EUR/USD exchange rate today'
+[32m[INFO][0m [WebSearch] (8) query='EUR USD rate'
+[32m[INFO][0m [WebSearch] (9) query='current EUR to USD exchange rate today'
+[32m[INFO][0m [WebSearch] (10) query='EUR USD rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-de
+114 runs → /home/jaime/code/python/agentic-court/results/2026-11-09_22-22-37.csv  (model=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7 judge=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7 memory=off)
+[1/114] fizzbuzz-16 · tribunal · rep 0: accept in 22.0s · passed=True
+[2/114] fizzbuzz-16 · tribunal · rep 1: accept in 15.4s · passed=True
+[3/114] fizzbuzz-16 · tribunal · rep 2: accept in 21.7s · passed=True
+[4/114] fizzbuzz-16 · single · rep 0: done in 3.0s · passed=True
+[5/114] fizzbuzz-16 · single · rep 1: done in 22.4s · passed=True
+[6/114] fizzbuzz-16 · single · rep 2: done in 12.0s · passed=True
+[7/114] sum-primes-1000 · tribunal · rep 0: accept in 7.9s · passed=True
+[8/114] sum-primes-1000 · tribunal · rep 1: accept in 6.7s · passed=False
+[9/114] sum-primes-1000 · tribunal · rep 2: accept in 11.7s · passed=False
+[10/114] sum-primes-1000 · single · rep 0: done in 4.9s · passed=True
+[11/114] sum-primes-1000 · single · rep 1: done in 4.7s · passed=True
+[12/114] sum-primes-1000 · single · rep 2: done in 4.2s · passed=False
+[13/114] csv-total · tribunal · rep 0: accept in 11.7s · passed=True
+[14/114] csv-total · tribunal · rep 1: accept in 7.8s · passed=True
+[15/114] csv-total · tribunal · rep 2: accept in 38.0s · passed=True
+[16/114] csv-total · single · rep 0: done in 17.7s · passed=True
+[17/114] csv-total · single · rep 1: done in 8.5s · passed=True
+[18/114] csv-total · single · rep 2: done in 25.6s · passed=True
+[19/114] stats-report · tribunal · rep 0: accept in 15.1s · passed=True
+[20/114] stats-report · tribunal · rep 1: accept in 38.8s · passed=True
+[21/114] stats-report · tribunal · rep 2: accept in 8.7s · passed=True
+[22/114] stats-report · single · rep 0: done in 27.8s · passed=True
+[23/114] stats-report · single · rep 1: done in 12.5s · passed=True
+[24/114] stats-report · single · rep 2: done in 9.1s · passed=True
+[25/114] json-pipeline · tribunal · rep 0: accept in 4.5s · passed=True
+[26/114] json-pipeline · tribunal · rep 1: accept in 15.3s · passed=True
+[27/114] json-pipeline · tribunal · rep 2: accept in 25.1s · passed=True
+[28/114] json-pipeline · single · rep 0: done in 9.7s · passed=True
+[29/114] json-pipeline · single · rep 1: done in 6.4s · passed=True
+[30/114] json-pipeline · single · rep 2: done in 9.9s · passed=True
+[31/114] binary-gap · tribunal · rep 0: accept in 9.9s · passed=True
+[32/114] binary-gap · tribunal · rep 1: accept in 17.9s · passed=True
+[33/114] binary-gap · tribunal · rep 2: accept in 22.4s · passed=True
+[34/114] binary-gap · single · rep 0: done in 11.0s · passed=True
+[35/114] binary-gap · single · rep 1: done in 5.9s · passed=True
+[36/114] binary-gap · single · rep 2: done in 4.5s · passed=True
+[37/114] backup-plan · tribunal · rep 0: accept in 45.2s · passed=True
+[38/114] backup-plan · tribunal · rep 1: retry in 550.8s · passed=True
+[39/114] backup-plan · tribunal · rep 2: retry in 245.1s · passed=True
+[40/114] backup-plan · single · rep 0: done in 49.4s · passed=True
+[41/114] backup-plan · single · rep 1: done in 36.6s · passed=True
+[42/114] backup-plan · single · rep 2: done in 20.6s · passed=True
+[43/114] improve-function · tribunal · rep 0: retry in 888.5s · passed=True
+[44/114] improve-function · tribunal · rep 1: retry in 1067.1s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[45/114] improve-function · tribunal · rep 2: done in 0.4s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[46/114] improve-function · single · rep 0: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[47/114] improve-function · single · rep 1: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[48/114] improve-function · single · rep 2: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[49/114] leap-years · tribunal · rep 0: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[50/114] leap-years · tribunal · rep 1: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[51/114] leap-years · tribunal · rep 2: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[52/114] leap-years · single · rep 0: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[53/114] leap-years · single · rep 1: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[54/114] leap-years · single · rep 2: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[55/114] bat-ball · tribunal · rep 0: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[56/114] bat-ball · tribunal · rep 1: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[57/114] bat-ball · tribunal · rep 2: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[58/114] bat-ball · single · rep 0: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[59/114] bat-ball · single · rep 1: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[60/114] bat-ball · single · rep 2: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[61/114] word-count · tribunal · rep 0: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[62/114] word-count · tribunal · rep 1: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[63/114] word-count · tribunal · rep 2: done in 0.2s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[64/114] word-count · single · rep 0: done in 0.4s · APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Gmk22iNBlFM5xJHJXorOAIX6Wt'}
+[65/114] word-count · single · rep 1: done in 5.6s · passed=True
+[66/114] word-count · single · rep 2: done in 3.9s · passed=True
+[67/114] dedupe-sort · tribunal · rep 0: accept in 6.5s · passed=True
+[68/114] dedupe-sort · tribunal · rep 1: accept in 8.7s · passed=True
+[69/114] dedupe-sort · tribunal · rep 2: accept in 3.4s · passed=True
+[70/114] dedupe-sort · single · rep 0: done in 1.7s · passed=True
+[71/114] dedupe-sort · single · rep 1: done in 1.6s · passed=True
+[72/114] dedupe-sort · single · rep 2: done in 10.8s · passed=True
+[73/114] median-even · tribunal · rep 0: accept in 11.1s · passed=True
+[74/114] median-even · tribunal · rep 1: accept in 5.7s · passed=True
+[75/114] median-even · tribunal · rep 2: accept in 6.2s · passed=True
+[76/114] median-even · single · rep 0: done in 4.4s · passed=True
+[77/114] median-even · single · rep 1: done in 2.9s · passed=True
+[78/114] median-even · single · rep 2: done in 3.6s · passed=True
+[79/114] mondays-2024 · tribunal · rep 0: accept in 6.0s · passed=True
+[80/114] mondays-2024 · tribunal · rep 1: accept in 15.0s · passed=True
+[81/114] mondays-2024 · tribunal · rep 2: accept in 35.7s · passed=True
+[82/114] mondays-2024 · single · rep 0: done in 3.9s · passed=True
+[83/114] mondays-2024 · single · rep 1: done in 2.4s · passed=True
+[84/114] mondays-2024 · single · rep 2: done in 7.4s · passed=True
+[85/114] csv-clean · tribunal · rep 0: accept in 12.2s · passed=True
+[86/114] csv-clean · tribunal · rep 1: accept in 12.0s · passed=True
+[87/114] csv-clean · tribunal · rep 2: accept in 20.8s · passed=True
+[88/114] csv-clean · single · rep 0: done in 12.6s · passed=True
+[89/114] csv-clean · single · rep 1: done in 5.0s · passed=True
+[90/114] csv-clean · single · rep 2: done in 4.8s · passed=True
+[91/114] inventory-join · tribunal · rep 0: accept in 10.4s · passed=True
+[92/114] inventory-join · tribunal · rep 1: accept in 26.6s · passed=True
+[93/114] inventory-join · tribunal · rep 2: accept in 15.0s · passed=True
+[94/114] inventory-join · single · rep 0: done in 4.2s · passed=True
+[95/114] inventory-join · single · rep 1: done in 4.6s · passed=True
+[96/114] inventory-join · single · rep 2: done in 2.2s · passed=True
+[97/114] fix-chunks · tribunal · rep 0: accept in 20.4s · passed=True
+[98/114] fix-chunks · tribunal · rep 1: accept in 11.8s · passed=True
+[99/114] fix-chunks · tribunal · rep 2: accept in 10.7s · passed=True
+[100/114] fix-chunks · single · rep 0: done in 5.6s · passed=True
+[101/114] fix-chunks · single · rep 1: done in 3.1s · passed=True
+[102/114] fix-chunks · single · rep 2: done in 8.7s · passed=True
+[103/114] missing-file · tribunal · rep 0: escalate in 18.1s · passed=False
+[104/114] missing-file · tribunal · rep 1: escalate in 43.6s · passed=False
+[105/114] missing-file · tribunal · rep 2: escalate in 20.9s · passed=False
+[106/114] missing-file · single · rep 0: done in 9.4s · passed=True
+[107/114] missing-file · single · rep 1: done in 11.6s · passed=False
+[108/114] missing-file · single · rep 2: done in 7.3s · passed=True
+[109/114] exchange-rate · tribunal · rep 0: escalate in 18.8s · passed=False
+[110/114] exchange-rate · tribunal · rep 1: escalate in 72.5s · passed=True
+[111/114] exchange-rate · tribunal · rep 2: escalate in 51.4s · passed=False
+[112/114] exchange-rate · single · rep 0: done in 7.6s · passed=False
+[113/114] exchange-rate · single · rep 1: done in 11.3s · passed=True
+[114/114] exchange-rate · single · rep 2: done in 13.9s · passed=False
+
+Metrics: /home/jaime/code/python/agentic-court/results/2026-11-09_22-22-37.csv
+Outputs: /home/jaime/code/python/agentic-court/results/2026-11-09_22-22-37.jsonl
