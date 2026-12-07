@@ -1,7 +1,7 @@
 """Model factory: spec parsing, lazy provider construction, and per-session
 role resolution."""
 
-from importlib.util import find_spec
+import sys
 
 import pytest
 from langchain_ollama import ChatOllama
@@ -64,13 +64,10 @@ def test_specs_with_different_params_are_different_instances():
     assert build_chat_model("qwen2.5?temperature=0") is not build_chat_model("qwen2.5?temperature=1")
 
 
-@pytest.mark.skipif(
-    find_spec("langchain_openai") is not None,
-    reason="provider package installed; the missing-package error cannot occur",
-)
-def test_missing_provider_package_says_how_to_install():
-    with pytest.raises(RuntimeError, match="uv add langchain-openai"):
-        build_chat_model("openai:gpt-4o-mini")
+def test_missing_provider_package_says_how_to_install(monkeypatch):
+    monkeypatch.setitem(sys.modules, "langchain_openai", None)  # makes the import fail
+    with pytest.raises(RuntimeError, match="uv sync --extra openai"):
+        build_chat_model("openai:not-installed")
 
 
 # --- selection and roles ----------------------------------------------------
