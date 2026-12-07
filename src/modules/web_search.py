@@ -23,9 +23,9 @@ SEARCH_WARN_THRESHOLD = 20
 
 
 def max_web_searches() -> int:
-    """Hard per-session search cap; 0 (the default) means unlimited. Read per
+    """Hard per-session search cap (default 20); 0 means unlimited. Read per
     call, so a settings change applies to running sessions."""
-    return int(os.getenv("MAX_WEB_SEARCHES", "0"))
+    return int(os.getenv("MAX_WEB_SEARCHES", "20"))
 
 
 @dataclass(frozen=True)

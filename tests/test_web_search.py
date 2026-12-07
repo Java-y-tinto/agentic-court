@@ -50,6 +50,15 @@ def test_cap_blocks_before_anything_leaves(monkeypatch):
     assert len(fake.calls) == 3
 
 
+def test_cap_is_on_by_default(monkeypatch):
+    monkeypatch.delenv("MAX_WEB_SEARCHES", raising=False)
+    fake = FakeClient(_results(1))
+    web = WebSearch(client=fake)
+    for i in range(21):
+        web.search(f"q{i}")
+    assert len(fake.calls) == 20
+
+
 def test_unavailable_without_key(monkeypatch):
     monkeypatch.delenv("TAVILY_API_KEY", raising=False)
     assert "unavailable" in WebSearch().search("q").lower()
