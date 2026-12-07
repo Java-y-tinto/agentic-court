@@ -29,9 +29,9 @@ Tool calls are intercepted by a **governance layer** before execution:
 
 1. A static security filter blocks known-dangerous shell patterns (fork bombs, reverse shells, disk writes, privilege escalation, piping URLs to shells) without asking.
 2. Tool calls contained by the sandbox run without a prompt — the container is the security control, and approving commands inside it adds friction, not safety.
-3. Human approval (LangGraph `interrupt`) is reserved for boundary-crossing tools — anything that touches the host. Egress is the exception to a per-call prompt: `web_search` runs host-side under hard controls — credential-blind, search-only, and logged.
+3. Human approval (LangGraph `interrupt`) is reserved for boundary-crossing tools — anything that touches the host. Egress is the exception to a per-call prompt: `web_search` runs host-side under hard controls — credential-blind, search-only, logged, and capped per session (20 searches by default, `MAX_WEB_SEARCHES`).
 
-No agent ever holds credentials or host paths directly.
+No agent ever holds credentials. Host paths are not fully hidden: skill environments are mounted at their original host paths (each one references its Python interpreter by absolute path), so the mount table inside the container shows the host username and some host paths. This is a known, low-severity limitation: it discloses information but gives no access to the host.
 
 ---
 
