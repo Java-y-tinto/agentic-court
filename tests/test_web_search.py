@@ -36,6 +36,20 @@ def test_searches_counted_and_logged():
     assert len(web.egress) == 2  # every query lands in the egress log
 
 
+def test_cap_blocks_before_anything_leaves(monkeypatch):
+    monkeypatch.setenv("MAX_WEB_SEARCHES", "2")
+    fake = FakeClient(_results(1))
+    web = WebSearch(client=fake)
+    web.search("a")
+    web.search("b")
+    assert "limit of 2" in web.search("c")
+    assert len(fake.calls) == web.count == len(web.egress) == 2
+
+    monkeypatch.setenv("MAX_WEB_SEARCHES", "0")  # 0 = unlimited, applied live
+    web.search("d")
+    assert len(fake.calls) == 3
+
+
 def test_unavailable_without_key(monkeypatch):
     monkeypatch.delenv("TAVILY_API_KEY", raising=False)
     assert "unavailable" in WebSearch().search("q").lower()

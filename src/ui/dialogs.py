@@ -336,6 +336,8 @@ class SettingsDialog(QDialog):
         limits = QFormLayout()
         self.max_iter = QSpinBox(); self.max_iter.setRange(1, 10); self.max_iter.setValue(settings.max_iterations)
         self.max_rounds = QSpinBox(); self.max_rounds.setRange(1, 50); self.max_rounds.setValue(settings.max_tool_rounds)
+        self.max_searches = QSpinBox(); self.max_searches.setRange(0, 1000); self.max_searches.setValue(settings.max_web_searches)
+        self.max_searches.setSpecialValueText("unlimited")  # shown for 0
         self.ctx_budget = QSpinBox(); self.ctx_budget.setRange(1000, 200000); self.ctx_budget.setValue(settings.ctx_budget)
         self.memory = QComboBox(); self.memory.addItems(["on", "off"])
         self.memory.setCurrentText("on" if settings.memory_on else "off")
@@ -346,6 +348,7 @@ class SettingsDialog(QDialog):
         self.runtime.currentIndexChanged.connect(self._confirm_runtime)
         limits.addRow("Max tribunal iterations", self.max_iter)
         limits.addRow("Max tool rounds / cycle", self.max_rounds)
+        limits.addRow("Max web searches / session", self.max_searches)
         limits.addRow("Context budget (tokens)", self.ctx_budget)
         limits.addRow("Long-term memory", self.memory)
         limits.addRow("Sandbox runtime", self.runtime)
@@ -451,6 +454,7 @@ class SettingsDialog(QDialog):
             self.settings.roles[role] = self._role_spec(box)
         self.settings.max_iterations = self.max_iter.value()
         self.settings.max_tool_rounds = self.max_rounds.value()
+        self.settings.max_web_searches = self.max_searches.value()
         self.settings.ctx_budget = self.ctx_budget.value()
         self.settings.memory_on = self.memory.currentText() == "on"
         self.settings.runtime = self.runtime.currentData()

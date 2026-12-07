@@ -16,12 +16,16 @@ from .logger import logger
 # The only network destination web search talks to (Tavily backend).
 TAVILY_HOST = "api.tavily.com"
 
-# Soft egress signal. The hard per-session cap was removed for usability, so
-# there is no longer anything bounding repeated-query exfiltration; past this
-# many searches the UI flags the counter and a warning is logged once. It is
-# detective, not preventive — surfacing the pattern, not blocking it.
-# ponytail: soft warn only; reinstate a hard cap if exfil risk outweighs UX.
+# Soft egress signal: past this many searches the UI flags the counter and a
+# warning is logged once. Detective, not preventive — the preventive control
+# against repeated-query exfiltration is the opt-in cap below.
 SEARCH_WARN_THRESHOLD = 20
+
+
+def max_web_searches() -> int:
+    """Hard per-session search cap; 0 (the default) means unlimited. Read per
+    call, so a settings change applies to running sessions."""
+    return int(os.getenv("MAX_WEB_SEARCHES", "0"))
 
 
 @dataclass(frozen=True)
@@ -79,6 +83,11 @@ class WebSearch:
     def search(self, query: str) -> str:
         if self._client is None:
             return "Web search is unavailable: TAVILY_API_KEY is not configured."
+        cap = max_web_searches()
+        if cap > 0 and self._count >= cap:
+            logger.warning("[WebSearch] blocked, session cap of %d reached: query=%r", cap, query)
+            return (f"Web search blocked: the session limit of {cap} searches is reached. "
+                    "Do not retry; continue with the information you already have.")
         self._count += 1
         logger.info("[WebSearch] (%d) query=%r", self._count, query)
         if self._count == SEARCH_WARN_THRESHOLD:
