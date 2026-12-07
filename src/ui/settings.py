@@ -34,7 +34,7 @@ class AppSettings:
     roles: dict[str, str] = field(default_factory=lambda: {"agent": "", "worker": "", "inspector": "", "judge": ""})
     max_iterations: int = 3
     max_tool_rounds: int = 8
-    max_web_searches: int = 0  # per session; 0 = unlimited
+    max_web_searches: int = 20  # per session; 0 = unlimited
     ctx_budget: int = 8000
     memory_on: bool = True
     runtime: str = "runsc"
