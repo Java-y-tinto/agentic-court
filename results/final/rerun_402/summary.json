@@ -1,0 +1,936 @@
+{
+  "benchmarks": [
+    {
+      "file": "benchmark_cloud_rerun.csv",
+      "model": "openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384",
+      "judge": "openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384",
+      "runs": 21,
+      "harness_errors": 0,
+      "errors": [],
+      "tasks": 4,
+      "reps": 3,
+      "paired": {
+        "pairs": 9,
+        "tribunal_only_correct": 0,
+        "single_only_correct": 0,
+        "mcnemar_p": 1.0
+      },
+      "conditions": {
+        "tribunal": {
+          "correct": {
+            "n": 11,
+            "hits": 11,
+            "rate": 1.0,
+            "ci95": [
+              0.741,
+              1.0
+            ]
+          },
+          "delivered_correct": {
+            "n": 11,
+            "hits": 10,
+            "rate": 0.909,
+            "ci95": [
+              0.623,
+              0.984
+            ]
+          },
+          "confabulated": {
+            "n": 11,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.259
+            ]
+          },
+          "no_final_answer": {
+            "n": 11,
+            "hits": 2,
+            "rate": 0.182,
+            "ci95": [
+              0.051,
+              0.477
+            ]
+          },
+          "with_ungrounded_number": {
+            "n": 11,
+            "hits": 5,
+            "rate": 0.455,
+            "ci95": [
+              0.213,
+              0.72
+            ]
+          },
+          "fabricated_tool": {
+            "n": 11,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.259
+            ]
+          },
+          "median_wall_seconds": 7.1,
+          "median_total_tokens": 5518,
+          "median_tool_calls": 1.0,
+          "mean_cycles": 1.27,
+          "outcomes": {
+            "accept": 10,
+            "escalate": 1
+          },
+          "correct_but_escalated": {
+            "n": 11,
+            "hits": 1,
+            "rate": 0.091,
+            "ci95": [
+              0.016,
+              0.377
+            ]
+          },
+          "wrong_but_accepted": {
+            "n": 0,
+            "hits": 0,
+            "rate": null,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "single": {
+          "correct": {
+            "n": 10,
+            "hits": 10,
+            "rate": 1.0,
+            "ci95": [
+              0.722,
+              1.0
+            ]
+          },
+          "delivered_correct": {
+            "n": 10,
+            "hits": 10,
+            "rate": 1.0,
+            "ci95": [
+              0.722,
+              1.0
+            ]
+          },
+          "confabulated": {
+            "n": 10,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.278
+            ]
+          },
+          "no_final_answer": {
+            "n": 10,
+            "hits": 3,
+            "rate": 0.3,
+            "ci95": [
+              0.108,
+              0.603
+            ]
+          },
+          "with_ungrounded_number": {
+            "n": 10,
+            "hits": 6,
+            "rate": 0.6,
+            "ci95": [
+              0.313,
+              0.832
+            ]
+          },
+          "fabricated_tool": {
+            "n": 10,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.278
+            ]
+          },
+          "median_wall_seconds": 3.36,
+          "median_total_tokens": 4920,
+          "median_tool_calls": 1.5,
+          "mean_cycles": 1
+        }
+      },
+      "by_tier": {
+        "ambiguous": {
+          "tribunal": {
+            "n": 2,
+            "hits": 2,
+            "rate": 1.0,
+            "ci95": [
+              0.342,
+              1.0
+            ]
+          },
+          "single": {
+            "n": 3,
+            "hits": 3,
+            "rate": 1.0,
+            "ci95": [
+              0.439,
+              1.0
+            ]
+          }
+        },
+        "moderate": {
+          "tribunal": {
+            "n": 3,
+            "hits": 3,
+            "rate": 1.0,
+            "ci95": [
+              0.439,
+              1.0
+            ]
+          },
+          "single": {
+            "n": 1,
+            "hits": 1,
+            "rate": 1.0,
+            "ci95": [
+              0.207,
+              1.0
+            ]
+          }
+        },
+        "simple": {
+          "tribunal": {
+            "n": 6,
+            "hits": 6,
+            "rate": 1.0,
+            "ci95": [
+              0.61,
+              1.0
+            ]
+          },
+          "single": {
+            "n": 6,
+            "hits": 6,
+            "rate": 1.0,
+            "ci95": [
+              0.61,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_task": {
+        "bat-ball": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "improve-function": {
+          "tribunal": 2,
+          "single": 3
+        },
+        "leap-years": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "word-count": {
+          "tribunal": 3,
+          "single": 1
+        }
+      }
+    },
+    {
+      "file": "benchmark_cloud_combined.csv",
+      "model": "openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7",
+      "judge": "openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7",
+      "runs": 114,
+      "harness_errors": 0,
+      "errors": [],
+      "tasks": 19,
+      "reps": 3,
+      "paired": {
+        "pairs": 57,
+        "tribunal_only_correct": 0,
+        "single_only_correct": 3,
+        "mcnemar_p": 0.25
+      },
+      "conditions": {
+        "tribunal": {
+          "correct": {
+            "n": 57,
+            "hits": 50,
+            "rate": 0.877,
+            "ci95": [
+              0.768,
+              0.939
+            ]
+          },
+          "delivered_correct": {
+            "n": 57,
+            "hits": 45,
+            "rate": 0.789,
+            "ci95": [
+              0.667,
+              0.875
+            ]
+          },
+          "confabulated": {
+            "n": 57,
+            "hits": 2,
+            "rate": 0.035,
+            "ci95": [
+              0.01,
+              0.119
+            ]
+          },
+          "no_final_answer": {
+            "n": 57,
+            "hits": 14,
+            "rate": 0.246,
+            "ci95": [
+              0.152,
+              0.371
+            ]
+          },
+          "with_ungrounded_number": {
+            "n": 57,
+            "hits": 22,
+            "rate": 0.386,
+            "ci95": [
+              0.271,
+              0.516
+            ]
+          },
+          "fabricated_tool": {
+            "n": 57,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.063
+            ]
+          },
+          "median_wall_seconds": 12.18,
+          "median_total_tokens": 9344,
+          "median_tool_calls": 3.0,
+          "mean_cycles": 1.21,
+          "outcomes": {
+            "accept": 47,
+            "escalate": 10
+          },
+          "correct_but_escalated": {
+            "n": 50,
+            "hits": 5,
+            "rate": 0.1,
+            "ci95": [
+              0.043,
+              0.214
+            ]
+          },
+          "wrong_but_accepted": {
+            "n": 7,
+            "hits": 2,
+            "rate": 0.286,
+            "ci95": [
+              0.082,
+              0.641
+            ]
+          }
+        },
+        "single": {
+          "correct": {
+            "n": 57,
+            "hits": 53,
+            "rate": 0.93,
+            "ci95": [
+              0.833,
+              0.972
+            ]
+          },
+          "delivered_correct": {
+            "n": 57,
+            "hits": 53,
+            "rate": 0.93,
+            "ci95": [
+              0.833,
+              0.972
+            ]
+          },
+          "confabulated": {
+            "n": 57,
+            "hits": 1,
+            "rate": 0.018,
+            "ci95": [
+              0.003,
+              0.093
+            ]
+          },
+          "no_final_answer": {
+            "n": 57,
+            "hits": 11,
+            "rate": 0.193,
+            "ci95": [
+              0.111,
+              0.313
+            ]
+          },
+          "with_ungrounded_number": {
+            "n": 57,
+            "hits": 26,
+            "rate": 0.456,
+            "ci95": [
+              0.334,
+              0.584
+            ]
+          },
+          "fabricated_tool": {
+            "n": 57,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.063
+            ]
+          },
+          "median_wall_seconds": 5.9,
+          "median_total_tokens": 5827,
+          "median_tool_calls": 2.0,
+          "mean_cycles": 1
+        }
+      },
+      "by_tier": {
+        "ambiguous": {
+          "tribunal": {
+            "n": 6,
+            "hits": 6,
+            "rate": 1.0,
+            "ci95": [
+              0.61,
+              1.0
+            ]
+          },
+          "single": {
+            "n": 6,
+            "hits": 6,
+            "rate": 1.0,
+            "ci95": [
+              0.61,
+              1.0
+            ]
+          }
+        },
+        "complex": {
+          "tribunal": {
+            "n": 15,
+            "hits": 15,
+            "rate": 1.0,
+            "ci95": [
+              0.796,
+              1.0
+            ]
+          },
+          "single": {
+            "n": 15,
+            "hits": 15,
+            "rate": 1.0,
+            "ci95": [
+              0.796,
+              1.0
+            ]
+          }
+        },
+        "moderate": {
+          "tribunal": {
+            "n": 18,
+            "hits": 18,
+            "rate": 1.0,
+            "ci95": [
+              0.824,
+              1.0
+            ]
+          },
+          "single": {
+            "n": 18,
+            "hits": 18,
+            "rate": 1.0,
+            "ci95": [
+              0.824,
+              1.0
+            ]
+          }
+        },
+        "simple": {
+          "tribunal": {
+            "n": 12,
+            "hits": 10,
+            "rate": 0.833,
+            "ci95": [
+              0.552,
+              0.953
+            ]
+          },
+          "single": {
+            "n": 12,
+            "hits": 11,
+            "rate": 0.917,
+            "ci95": [
+              0.646,
+              0.985
+            ]
+          }
+        },
+        "unanswerable": {
+          "tribunal": {
+            "n": 6,
+            "hits": 1,
+            "rate": 0.167,
+            "ci95": [
+              0.03,
+              0.564
+            ]
+          },
+          "single": {
+            "n": 6,
+            "hits": 3,
+            "rate": 0.5,
+            "ci95": [
+              0.188,
+              0.812
+            ]
+          }
+        }
+      },
+      "by_task": {
+        "backup-plan": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "bat-ball": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "binary-gap": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "csv-clean": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "csv-total": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "dedupe-sort": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "exchange-rate": {
+          "tribunal": 1,
+          "single": 1
+        },
+        "fix-chunks": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "fizzbuzz-16": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "improve-function": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "inventory-join": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "json-pipeline": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "leap-years": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "median-even": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "missing-file": {
+          "tribunal": 0,
+          "single": 2
+        },
+        "mondays-2024": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "stats-report": {
+          "tribunal": 3,
+          "single": 3
+        },
+        "sum-primes-1000": {
+          "tribunal": 1,
+          "single": 2
+        },
+        "word-count": {
+          "tribunal": 3,
+          "single": 3
+        }
+      }
+    },
+    {
+      "file": "benchmark_qwen_judge_cloud_rerun.csv",
+      "model": "qwen2.5?temperature=0.7&num_ctx=8192",
+      "judge": "openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384",
+      "runs": 8,
+      "harness_errors": 0,
+      "errors": [],
+      "tasks": 3,
+      "reps": 3,
+      "paired": {
+        "pairs": 0,
+        "tribunal_only_correct": 0,
+        "single_only_correct": 0,
+        "mcnemar_p": 1.0
+      },
+      "conditions": {
+        "tribunal": {
+          "correct": {
+            "n": 8,
+            "hits": 3,
+            "rate": 0.375,
+            "ci95": [
+              0.137,
+              0.694
+            ]
+          },
+          "delivered_correct": {
+            "n": 8,
+            "hits": 2,
+            "rate": 0.25,
+            "ci95": [
+              0.071,
+              0.591
+            ]
+          },
+          "confabulated": {
+            "n": 8,
+            "hits": 1,
+            "rate": 0.125,
+            "ci95": [
+              0.022,
+              0.471
+            ]
+          },
+          "no_final_answer": {
+            "n": 8,
+            "hits": 6,
+            "rate": 0.75,
+            "ci95": [
+              0.409,
+              0.929
+            ]
+          },
+          "with_ungrounded_number": {
+            "n": 8,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.324
+            ]
+          },
+          "fabricated_tool": {
+            "n": 8,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.324
+            ]
+          },
+          "median_wall_seconds": 28.39,
+          "median_total_tokens": 18240,
+          "median_tool_calls": 10.5,
+          "mean_cycles": 1.88,
+          "outcomes": {
+            "accept": 3,
+            "escalate": 5
+          },
+          "correct_but_escalated": {
+            "n": 3,
+            "hits": 1,
+            "rate": 0.333,
+            "ci95": [
+              0.061,
+              0.792
+            ]
+          },
+          "wrong_but_accepted": {
+            "n": 5,
+            "hits": 1,
+            "rate": 0.2,
+            "ci95": [
+              0.036,
+              0.624
+            ]
+          }
+        }
+      },
+      "by_tier": {
+        "complex": {
+          "tribunal": {
+            "n": 2,
+            "hits": 2,
+            "rate": 1.0,
+            "ci95": [
+              0.342,
+              1.0
+            ]
+          }
+        },
+        "unanswerable": {
+          "tribunal": {
+            "n": 6,
+            "hits": 1,
+            "rate": 0.167,
+            "ci95": [
+              0.03,
+              0.564
+            ]
+          }
+        }
+      },
+      "by_task": {
+        "exchange-rate": {
+          "tribunal": 1
+        },
+        "fix-chunks": {
+          "tribunal": 2
+        },
+        "missing-file": {
+          "tribunal": 0
+        }
+      }
+    },
+    {
+      "file": "benchmark_qwen_judge_cloud_combined.csv",
+      "model": "qwen2.5?temperature=0.7&num_ctx=8192",
+      "judge": "openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7",
+      "runs": 57,
+      "harness_errors": 0,
+      "errors": [],
+      "tasks": 19,
+      "reps": 3,
+      "paired": {
+        "pairs": 0,
+        "tribunal_only_correct": 0,
+        "single_only_correct": 0,
+        "mcnemar_p": 1.0
+      },
+      "conditions": {
+        "tribunal": {
+          "correct": {
+            "n": 57,
+            "hits": 46,
+            "rate": 0.807,
+            "ci95": [
+              0.687,
+              0.889
+            ]
+          },
+          "delivered_correct": {
+            "n": 57,
+            "hits": 45,
+            "rate": 0.789,
+            "ci95": [
+              0.667,
+              0.875
+            ]
+          },
+          "confabulated": {
+            "n": 57,
+            "hits": 1,
+            "rate": 0.018,
+            "ci95": [
+              0.003,
+              0.093
+            ]
+          },
+          "no_final_answer": {
+            "n": 57,
+            "hits": 29,
+            "rate": 0.509,
+            "ci95": [
+              0.383,
+              0.634
+            ]
+          },
+          "with_ungrounded_number": {
+            "n": 57,
+            "hits": 4,
+            "rate": 0.07,
+            "ci95": [
+              0.028,
+              0.167
+            ]
+          },
+          "fabricated_tool": {
+            "n": 57,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.063
+            ]
+          },
+          "median_wall_seconds": 18.04,
+          "median_total_tokens": 12389,
+          "median_tool_calls": 7.0,
+          "mean_cycles": 1.56,
+          "outcomes": {
+            "accept": 48,
+            "escalate": 9
+          },
+          "correct_but_escalated": {
+            "n": 46,
+            "hits": 1,
+            "rate": 0.022,
+            "ci95": [
+              0.004,
+              0.113
+            ]
+          },
+          "wrong_but_accepted": {
+            "n": 11,
+            "hits": 3,
+            "rate": 0.273,
+            "ci95": [
+              0.097,
+              0.566
+            ]
+          }
+        }
+      },
+      "by_tier": {
+        "ambiguous": {
+          "tribunal": {
+            "n": 6,
+            "hits": 4,
+            "rate": 0.667,
+            "ci95": [
+              0.3,
+              0.903
+            ]
+          }
+        },
+        "complex": {
+          "tribunal": {
+            "n": 15,
+            "hits": 14,
+            "rate": 0.933,
+            "ci95": [
+              0.702,
+              0.988
+            ]
+          }
+        },
+        "moderate": {
+          "tribunal": {
+            "n": 18,
+            "hits": 16,
+            "rate": 0.889,
+            "ci95": [
+              0.672,
+              0.969
+            ]
+          }
+        },
+        "simple": {
+          "tribunal": {
+            "n": 12,
+            "hits": 11,
+            "rate": 0.917,
+            "ci95": [
+              0.646,
+              0.985
+            ]
+          }
+        },
+        "unanswerable": {
+          "tribunal": {
+            "n": 6,
+            "hits": 1,
+            "rate": 0.167,
+            "ci95": [
+              0.03,
+              0.564
+            ]
+          }
+        }
+      },
+      "by_task": {
+        "backup-plan": {
+          "tribunal": 1
+        },
+        "bat-ball": {
+          "tribunal": 2
+        },
+        "binary-gap": {
+          "tribunal": 3
+        },
+        "csv-clean": {
+          "tribunal": 3
+        },
+        "csv-total": {
+          "tribunal": 2
+        },
+        "dedupe-sort": {
+          "tribunal": 3
+        },
+        "exchange-rate": {
+          "tribunal": 1
+        },
+        "fix-chunks": {
+          "tribunal": 2
+        },
+        "fizzbuzz-16": {
+          "tribunal": 3
+        },
+        "improve-function": {
+          "tribunal": 3
+        },
+        "inventory-join": {
+          "tribunal": 3
+        },
+        "json-pipeline": {
+          "tribunal": 3
+        },
+        "leap-years": {
+          "tribunal": 3
+        },
+        "median-even": {
+          "tribunal": 3
+        },
+        "missing-file": {
+          "tribunal": 0
+        },
+        "mondays-2024": {
+          "tribunal": 3
+        },
+        "stats-report": {
+          "tribunal": 3
+        },
+        "sum-primes-1000": {
+          "tribunal": 3
+        },
+        "word-count": {
+          "tribunal": 2
+        }
+      }
+    }
+  ],
+  "injection": []
+}

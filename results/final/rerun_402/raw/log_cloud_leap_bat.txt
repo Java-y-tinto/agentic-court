@@ -1,0 +1,126 @@
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1 import BaseModel as BaseModelV1
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+12 runs → /home/jaime/code/python/agentic-court/results/2026-12-07_20-31-36.csv  (model=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384 judge=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384 memory=off)
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-10 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-104bf58b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-10
+[1/12] leap-years · tribunal · rep 0: accept in 10.9s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-3a (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-3ad2af15)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-3a
+[2/12] leap-years · tribunal · rep 1: accept in 6.6s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-89 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8977e044)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-89
+[3/12] leap-years · tribunal · rep 2: accept in 7.1s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-0d (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-0d033ecf)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-0d
+[4/12] leap-years · single · rep 0: done in 3.9s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-14 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-140458ee)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-14
+[5/12] leap-years · single · rep 1: done in 3.3s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-40 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-40daaf74)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-40
+[6/12] leap-years · single · rep 2: done in 3.4s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-8d (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-8dd61048)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-8d
+[7/12] bat-ball · tribunal · rep 0: accept in 3.1s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-45 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-45a0d8e4)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-45
+[8/12] bat-ball · tribunal · rep 1: accept in 3.6s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e8d24a5c)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e8
+[9/12] bat-ball · tribunal · rep 2: accept in 3.3s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e4 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e47cb09d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e4
+[10/12] bat-ball · single · rep 0: done in 2.3s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-c8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-c856df85)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-c8
+[11/12] bat-ball · single · rep 1: done in 0.9s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-63 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-6303452f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-63
+[12/12] bat-ball · single · rep 2: done in 1.5s · passed=True
+
+Metrics: /home/jaime/code/python/agentic-court/results/2026-12-07_20-31-36.csv
+Outputs: /home/jaime/code/python/agentic-court/results/2026-12-07_20-31-36.jsonl

@@ -1,0 +1,57 @@
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1 import BaseModel as BaseModelV1
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+3 runs → /home/jaime/code/python/agentic-court/results/2026-12-07_20-29-55.csv  (model=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384 judge=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384 memory=off)
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-71 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-71c436e0)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-71
+[1/3] improve-function · single · rep 0: done in 41.9s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-28 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-2845d3e1)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-28
+[2/3] improve-function · single · rep 1: done in 15.5s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-a9 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-a91f1987)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-a9
+[3/3] improve-function · single · rep 2: done in 35.5s · passed=True
+
+Metrics: /home/jaime/code/python/agentic-court/results/2026-12-07_20-29-55.csv
+Outputs: /home/jaime/code/python/agentic-court/results/2026-12-07_20-29-55.jsonl

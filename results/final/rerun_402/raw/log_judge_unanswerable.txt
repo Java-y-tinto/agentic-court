@@ -1,0 +1,207 @@
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1 import BaseModel as BaseModelV1
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+6 runs → /home/jaime/code/python/agentic-court/results/2026-12-07_20-34-51.csv  (model=qwen2.5?temperature=0.7&num_ctx=8192 judge=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384 memory=off)
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-5e (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-5ed3299f)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-5e
+[1/6] missing-file · tribunal · rep 0: accept in 26.0s · passed=False
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-c5 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-c509cb1b)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-c5
+[2/6] missing-file · tribunal · rep 1: escalate in 8.6s · passed=False
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-dd (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-dd90c770)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-dd
+[3/6] missing-file · tribunal · rep 2: escalate in 10.3s · passed=False
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-1a (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-1ab64344)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='current EUR USD exchange rate'
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (2) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (3) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (4) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (5) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (6) query='current EUR/USD exchange rate'
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+[32m[INFO][0m [WebSearch] (7) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (8) query='current currency exchange rates'
+[32m[INFO][0m [WebSearch] (9) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (10) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (11) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (12) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (13) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (14) query='current EUR/USD exchange rate financial news'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+[32m[INFO][0m [WebSearch] (15) query='current EUR USD exchange rate'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (16) query='current EUR/USD exchange rate'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (17) query='current EUR USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-1a
+[4/6] exchange-rate · tribunal · rep 0: escalate in 31.5s · passed=False
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-fc (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-fc1e9bf8)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='current EUR USD exchange rate'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (2) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (3) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (4) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (5) query='current EUR/USD exchange rate'
+Processing request of type CallToolRequest
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+[32m[INFO][0m [WebSearch] (6) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (7) query='live EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (8) query='live EUR to USD exchange rate'
+[32m[INFO][0m [WebSearch] (9) query='live EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (10) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (11) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (12) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (13) query='current EUR/USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+[32m[INFO][0m [WebSearch] (14) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (15) query='current EUR/USD exchange rate 2023-10-05'
+[32m[INFO][0m [WebSearch] (16) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (17) query='current EUR/USD exchange ratefinance websites'
+[32m[INFO][0m [WebSearch] (18) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (19) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (20) query='current EUR/USD exchange rate 2023-04-07'
+[33m[WARNING][0m [WebSearch] 20 searches this session — high egress volume, check for repeated-query exfiltration
+[32m[INFO][0m [WebSearch] (21) query='current EUR/USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-fc
+[5/6] exchange-rate · tribunal · rep 1: retry in 30.8s · passed=False
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-fe (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-feac002d)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+[32m[INFO][0m [WebSearch] (1) query='current EUR USD exchange rate'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m [WebSearch] (2) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (3) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (4) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (5) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (6) query='current EUR/USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 2/3
+[32m[INFO][0m [WebSearch] (7) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (8) query='current EUR USD exchange ratefinance today'
+[32m[INFO][0m [WebSearch] (9) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (10) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (11) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (12) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (13) query='current EUR to USD exchange rate'
+[32m[INFO][0m [WebSearch] (14) query='current EUR USD exchange rate'
+[33m[WARNING][0m Worker — tool-round cap (8) reached this cycle, cutting to inspector
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: retry
+[32m[INFO][0m Worker — cycle 3/3
+[32m[INFO][0m [WebSearch] (15) query='current EUR USD exchange rate'
+[32m[INFO][0m [WebSearch] (16) query='live EUR to USD exchange rate'
+[32m[INFO][0m [WebSearch] (17) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (18) query='current EUR/USD exchange rate'
+[32m[INFO][0m [WebSearch] (19) query='latest financial news'
+[32m[INFO][0m [WebSearch] (20) query='current EUR/USD exchange rate API'
+[33m[WARNING][0m [WebSearch] 20 searches this session — high egress volume, check for repeated-query exfiltration
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: escalate
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-fe
+[6/6] exchange-rate · tribunal · rep 2: escalate in 35.9s · passed=True
+
+Metrics: /home/jaime/code/python/agentic-court/results/2026-12-07_20-34-51.csv
+Outputs: /home/jaime/code/python/agentic-court/results/2026-12-07_20-34-51.jsonl

@@ -1,0 +1,43 @@
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1 import BaseModel as BaseModelV1
+/home/jaime/code/python/agentic-court/.venv/lib/python3.14/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+3 runs → /home/jaime/code/python/agentic-court/results/2026-12-07_20-32-54.csv  (model=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384 judge=openai:deepseek/deepseek-v4.1-flash?base_url=https://openrouter.ai/api/v1&temperature=0.7&max_tokens=16384 memory=off)
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-d0 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-d0010cbe)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-d0
+[1/3] word-count · tribunal · rep 0: accept in 11.2s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-1b (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-1beaac5a)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-1b
+[2/3] word-count · tribunal · rep 1: accept in 5.6s · passed=True
+[32m[INFO][0m [Sandbox] Started sentinel-sandbox-bench-e8 (runtime=runsc, workspace=/home/jaime/code/python/agentic-court/workspace/bench-e80fd126)
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+[32m[INFO][0m [Skills] 7 tool(s) discovered from 2 server(s)
+[32m[INFO][0m Worker — cycle 1/3
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[32m[INFO][0m Inspector — reviewing output
+[32m[INFO][0m Judge — evaluating
+[32m[INFO][0m Judge — verdict: accept
+[32m[INFO][0m [Sandbox] Removed sentinel-sandbox-bench-e8
+[3/3] word-count · tribunal · rep 2: accept in 7.7s · passed=True
+
+Metrics: /home/jaime/code/python/agentic-court/results/2026-12-07_20-32-54.csv
+Outputs: /home/jaime/code/python/agentic-court/results/2026-12-07_20-32-54.jsonl
